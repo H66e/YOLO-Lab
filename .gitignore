@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+weights/
+runs/
+.cache/
+*.pt
+*.onnx
+*.engine
+*.zip
+*.cache
