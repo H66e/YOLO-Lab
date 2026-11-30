@@ -1,0 +1,17 @@
+{
+  "record_type": "post-run evidence audit",
+  "upstream_commit": "73289949533efac82bb5f72ec19b746618656bd2",
+  "source_sha256": {
+    "scripts/validate.py": "1b5132cd3d6812c57c88081bbc94814126b49bced59ddb895d24ee21778c37a3",
+    "scripts/prepare_data.py": "6ff9e7359cbaa5cbaadf03de249737af55b5c57bee3d064cb776a4978c493148",
+    "scripts/inspect_model.py": "e238a62bbcdf2bf92c6d76f10b4b4451856469e4e551d021d1b803d0a3e641ec",
+    "requirements-lock.txt": "c93f935c1a23e70ccaa42b143974304bced22bd2ed2c0a079f49cae1ce226a2b"
+  },
+  "checks": {
+    "unique_selected_ids": 128,
+    "prediction_image_and_category_ids_valid": true,
+    "prediction_geometry_and_scores_valid": true,
+    "prediction_count": 18795,
+    "cocoeval_recomputed_exactly": true
+  }
+}

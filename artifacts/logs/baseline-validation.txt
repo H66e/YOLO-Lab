@@ -1,0 +1,168 @@
+FlashAttention is not available on this device. Using scaled_dot_product_attention instead.
+Ultralytics 8.3.63 🚀 Python-3.11.18 torch-2.7.1+cu128 CUDA:0 (NVIDIA GeForce RTX 5070 Ti Laptop GPU, 11774MiB)
+YOLOv13n summary: 535 layers, 2,481,991 parameters, 0 gradients, 6.4 GFLOPs
+Downloading https://ultralytics.com/assets/Arial.ttf to '/home/hejin/.config/yolov13/Arial.ttf'...
+  0%|          | 0.00/755k [00:00<?, ?B/s] 17%|█▋        | 128k/755k [00:01<00:05, 127kB/s] 34%|███▍      | 256k/755k [00:03<00:06, 79.7kB/s] 51%|█████     | 384k/755k [00:05<00:05, 69.0kB/s] 68%|██████▊   | 512k/755k [00:07<00:03, 68.8kB/s] 85%|████████▍ | 640k/755k [00:08<00:01, 75.2kB/s]100%|██████████| 755k/755k [00:09<00:00, 88.4kB/s]100%|██████████| 755k/755k [00:09<00:00, 81.4kB/s]
+[34m[1mval: [0mScanning /home/hejin/yolo/data/coco/labels/val2017...:   0%|          | 0/128 [00:00<?, ?it/s][34m[1mval: [0mScanning /home/hejin/yolo/data/coco/labels/val2017... 128 images, 1 backgrounds, 0 corrupt: 100%|██████████| 128/128 [00:00<00:00, 3380.31it/s]
+[34m[1mval: [0mNew cache created: /home/hejin/yolo/data/coco/labels/val2017.cache
+                 Class     Images  Instances      Box(P          R      mAP50      mAP75  mAP50-95):   0%|          | 0/16 [00:00<?, ?it/s]                 Class     Images  Instances      Box(P          R      mAP50      mAP75  mAP50-95):   6%|▋         | 1/16 [00:00<00:08,  1.85it/s]                 Class     Images  Instances      Box(P          R      mAP50      mAP75  mAP50-95):  19%|█▉        | 3/16 [00:00<00:02,  4.73it/s]                 Class     Images  Instances      Box(P          R      mAP50      mAP75  mAP50-95):  31%|███▏      | 5/16 [00:00<00:01,  7.60it/s]                 Class     Images  Instances      Box(P          R      mAP50      mAP75  mAP50-95):  56%|█████▋    | 9/16 [00:00<00:00, 13.81it/s]                 Class     Images  Instances      Box(P          R      mAP50      mAP75  mAP50-95):  81%|████████▏ | 13/16 [00:01<00:00, 18.64it/s]                 Class     Images  Instances      Box(P          R      mAP50      mAP75  mAP50-95): 100%|██████████| 16/16 [00:01<00:00, 21.28it/s]                 Class     Images  Instances      Box(P          R      mAP50      mAP75  mAP50-95): 100%|██████████| 16/16 [00:01<00:00, 13.33it/s]
+                   all        128        842      0.743      0.561       0.66      0.529        0.5
+                person         78        265      0.907      0.629      0.748      0.581      0.538
+               bicycle          2          2      0.651        0.5      0.828      0.828      0.762
+                   car         17         45      0.987      0.422       0.64      0.451       0.42
+            motorcycle          2          2      0.455        0.5      0.499      0.499      0.499
+              airplane          3          4      0.908          1      0.995      0.995      0.965
+                   bus          7          8      0.749      0.625      0.728      0.722      0.676
+                 train          3          4      0.912          1      0.995      0.995      0.895
+                 truck          7         11      0.684      0.545      0.708      0.663      0.564
+                  boat          4          5      0.978        0.8      0.895      0.313       0.46
+         traffic light          3         10      0.497        0.3      0.183     0.0432      0.101
+          fire hydrant          2          3       0.71          1      0.995      0.995      0.995
+             stop sign          2          3          1          0      0.675      0.675       0.49
+                 bench          6         17      0.424      0.118      0.159      0.154      0.125
+                  bird          1          1      0.451          1      0.995          0      0.497
+                   cat          3          3      0.968          1      0.995      0.562      0.543
+                   dog          3          6      0.829      0.333      0.413      0.344      0.378
+                 horse          3          4      0.901          1      0.995      0.995       0.84
+                 sheep          3         39      0.913      0.537      0.757      0.621      0.559
+                   cow          4         14          1      0.753      0.857      0.849      0.731
+              elephant          1          1      0.713          1      0.995      0.995      0.995
+                 zebra          2         14      0.798      0.643      0.843       0.64      0.518
+               giraffe          2         11      0.751      0.545      0.611      0.404      0.382
+              backpack          7         12      0.691      0.191      0.405      0.142      0.243
+              umbrella          4          7          1      0.689      0.924      0.809      0.616
+               handbag          7         10          1          0      0.206      0.202      0.127
+                   tie          3          3      0.729      0.914      0.913      0.668      0.617
+              suitcase          6         21      0.887       0.19      0.423      0.331      0.296
+               frisbee          2          2      0.654          1      0.995      0.995      0.895
+                  skis          6         10       0.71        0.3      0.425      0.128      0.208
+             snowboard          2          2          1      0.972      0.995      0.995      0.945
+           sports ball          3          4          1      0.603      0.749      0.749        0.5
+                  kite          2          3      0.536      0.333      0.451      0.341      0.385
+          baseball bat          1          1          1          0      0.111      0.111     0.0774
+        baseball glove          2          7          1      0.767      0.861      0.564      0.526
+            skateboard          5         10          1      0.514      0.819      0.295      0.414
+             surfboard          5          7      0.842      0.429      0.555      0.471      0.408
+         tennis racket          4          5      0.893        0.6      0.604      0.604      0.484
+                bottle          9         15      0.853        0.4      0.585      0.462      0.409
+            wine glass          3          5      0.863        0.8      0.837      0.797       0.64
+                   cup          5          9      0.608      0.556      0.653      0.609      0.563
+                  fork          6         11          1        0.4      0.535      0.294      0.354
+                 knife          3          6      0.656      0.167      0.288      0.175      0.172
+                 spoon          1          1          1          0      0.199      0.199      0.119
+                  bowl          7         11      0.489      0.364      0.446      0.351      0.321
+                banana          1          1      0.244          1      0.995      0.166      0.332
+                 apple          2          9      0.321      0.422       0.43      0.426      0.372
+              sandwich          1          1      0.701          1      0.995      0.995      0.995
+                orange          4         18      0.101     0.0556      0.196      0.132      0.133
+              broccoli          1          2          0          0      0.199     0.0525     0.0608
+                carrot          1         13       0.29      0.308      0.171      0.159      0.148
+               hot dog          2         14      0.634      0.429      0.651      0.333      0.355
+                 donut          1          1      0.755          1      0.995      0.995      0.895
+                  cake          6          8      0.817      0.565      0.768       0.37      0.463
+                 chair         15         50      0.867      0.261      0.387      0.309      0.268
+                 couch          6         10          1      0.608      0.751      0.461      0.497
+                   bed          3          4      0.807        0.5       0.58      0.517      0.509
+          dining table          6          7      0.358      0.482      0.489      0.299      0.324
+                toilet          4          6      0.845      0.667      0.819      0.803      0.769
+                    tv          6          7      0.749      0.714      0.704      0.593      0.523
+                laptop          4          4      0.422       0.75      0.586      0.586      0.544
+                 mouse          2          2      0.873          1      0.995        0.5      0.697
+                remote          3          9      0.739      0.318      0.306     0.0668      0.124
+              keyboard          3          5      0.811        0.6      0.928      0.774      0.667
+            cell phone          4          9      0.654      0.333      0.505      0.313      0.349
+                  oven          1          1      0.446          1      0.995      0.995      0.895
+                  sink          5          5      0.782        0.4      0.432      0.408       0.29
+          refrigerator          1          1      0.714          1      0.995      0.995      0.796
+                  book          2          7      0.557      0.143      0.201      0.159      0.168
+                 clock          5          5      0.665        0.6      0.803      0.803      0.656
+                  vase          2          2          1      0.994      0.995      0.995      0.746
+              scissors          1          1      0.746          1      0.995      0.995      0.995
+            teddy bear          3          5      0.778        0.4      0.824       0.77      0.665
+            hair drier          1          1          1          0          0          0          0
+Speed: 0.3ms preprocess, 2.8ms inference, 0.0ms loss, 1.6ms postprocess per image
+Saving /home/hejin/yolo/runs/baseline/predictions.json...
+Results saved to [1m/home/hejin/yolo/runs/baseline[0m
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.01s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.31s).
+Accumulating evaluation results...
+DONE (t=0.15s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.509
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.672
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.538
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.269
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.516
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.740
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.432
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.613
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.662
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.399
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.676
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.824
+{
+  "started_at": "2026-11-30T20:59:30.852143+08:00",
+  "finished_at": "2026-11-30T20:59:50.840140+08:00",
+  "model": "official YOLOv13-N pretrained checkpoint",
+  "weights_sha256": "6653035017b0f111f80ec11ed914874ea85699b104aeac1e46e517d16889d6b7",
+  "dataset": "COCO val2017",
+  "images": 128,
+  "selection_seed": 42,
+  "protocol": {
+    "imgsz": 640,
+    "batch": 8,
+    "device": "0",
+    "half": false,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "augment": false,
+    "rect": true
+  },
+  "parameters_before_fusion": 2494151,
+  "framework_metrics": {
+    "metrics/precision(B)": 0.7434707222022685,
+    "metrics/recall(B)": 0.5614541436560314,
+    "metrics/mAP50(B)": 0.6600094357913179,
+    "metrics/mAP75(B)": 0.5285704056943882,
+    "metrics/mAP50-95(B)": 0.49986385060140986,
+    "fitness": 0.49986385060140986
+  },
+  "coco_metrics": {
+    "AP": 0.5092161554668293,
+    "AP50": 0.6724487962348664,
+    "AP75": 0.5379469391901553,
+    "AP_small": 0.26927961202652545,
+    "AP_medium": 0.5157706814553279,
+    "AP_large": 0.7398842507050324,
+    "AR1": 0.4318392746398843,
+    "AR10": 0.6134730828620798,
+    "AR100": 0.6616043620215165,
+    "AR_small": 0.39882466678763495,
+    "AR_medium": 0.6755262869087699,
+    "AR_large": 0.8244290524290525
+  },
+  "framework_speed_ms_per_image": {
+    "preprocess": 0.2766139805316925,
+    "inference": 2.7511976659297943,
+    "loss": 0.007187947630882263,
+    "postprocess": 1.5655066817998886
+  },
+  "validation_wall_seconds": 19.508958374997746,
+  "prediction_count": 18795,
+  "prediction_sha256": "d3e9280078bb5a5befe9ae5b7b9340350caa34df6c23087181c5ee8df5f5ba90",
+  "limitations": [
+    "128-image validation subset, not full COCO val2017",
+    "official pretrained weights, no training performed",
+    "framework metrics omit crowd labels; COCOeval uses original annotations",
+    "PyTorch runtime timing is not the paper TensorRT T4 benchmark"
+  ]
+}

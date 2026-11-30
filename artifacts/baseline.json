@@ -1,0 +1,58 @@
+{
+  "started_at": "2026-11-30T20:59:30.852143+08:00",
+  "finished_at": "2026-11-30T20:59:50.840140+08:00",
+  "model": "official YOLOv13-N pretrained checkpoint",
+  "weights_sha256": "6653035017b0f111f80ec11ed914874ea85699b104aeac1e46e517d16889d6b7",
+  "dataset": "COCO val2017",
+  "images": 128,
+  "selection_seed": 42,
+  "protocol": {
+    "imgsz": 640,
+    "batch": 8,
+    "device": "0",
+    "half": false,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "augment": false,
+    "rect": true
+  },
+  "parameters_before_fusion": 2494151,
+  "framework_metrics": {
+    "metrics/precision(B)": 0.7434707222022685,
+    "metrics/recall(B)": 0.5614541436560314,
+    "metrics/mAP50(B)": 0.6600094357913179,
+    "metrics/mAP75(B)": 0.5285704056943882,
+    "metrics/mAP50-95(B)": 0.49986385060140986,
+    "fitness": 0.49986385060140986
+  },
+  "coco_metrics": {
+    "AP": 0.5092161554668293,
+    "AP50": 0.6724487962348664,
+    "AP75": 0.5379469391901553,
+    "AP_small": 0.26927961202652545,
+    "AP_medium": 0.5157706814553279,
+    "AP_large": 0.7398842507050324,
+    "AR1": 0.4318392746398843,
+    "AR10": 0.6134730828620798,
+    "AR100": 0.6616043620215165,
+    "AR_small": 0.39882466678763495,
+    "AR_medium": 0.6755262869087699,
+    "AR_large": 0.8244290524290525
+  },
+  "framework_speed_ms_per_image": {
+    "preprocess": 0.2766139805316925,
+    "inference": 2.7511976659297943,
+    "loss": 0.007187947630882263,
+    "postprocess": 1.5655066817998886
+  },
+  "validation_wall_seconds": 19.508958374997746,
+  "prediction_count": 18795,
+  "prediction_sha256": "d3e9280078bb5a5befe9ae5b7b9340350caa34df6c23087181c5ee8df5f5ba90",
+  "limitations": [
+    "128-image validation subset, not full COCO val2017",
+    "official pretrained weights, no training performed",
+    "framework metrics omit crowd labels; COCOeval uses original annotations",
+    "PyTorch runtime timing is not the paper TensorRT T4 benchmark"
+  ]
+}
