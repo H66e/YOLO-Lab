@@ -55,7 +55,7 @@ def main(args):
                         augment=False, rect=True, plots=True, save_json=True,
                         project=str(ROOT / 'runs'), name='baseline', exist_ok=False)
     elapsed = time.perf_counter() - t0
-    predictions_path = model.validator.save_dir / 'predictions.json'
+    predictions_path = metrics.save_dir / 'predictions.json'
     predictions = json.loads(predictions_path.read_text())
     gt = COCO(str(annotation))
     if not predictions:
@@ -81,7 +81,7 @@ def main(args):
         'validation_wall_seconds': elapsed,
         'prediction_count': len(predictions),
         'prediction_sha256': hashlib.sha256(predictions_path.read_bytes()).hexdigest(),
-        'limitations': ['128-image validation subset, not full COCO val2017',
+        'limitations': [f'{manifest["count"]}-image validation subset, not full COCO val2017',
                         'official pretrained weights, no training performed',
                         'framework metrics omit crowd labels; COCOeval uses original annotations',
                         'PyTorch runtime timing is not the paper TensorRT T4 benchmark'],

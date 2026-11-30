@@ -1,0 +1,52 @@
+FlashAttention is not available on this device. Using scaled_dot_product_attention instead.
+{
+  "input": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "prediction": [
+    1,
+    84,
+    8400
+  ],
+  "raw_outputs": [
+    [
+      1,
+      144,
+      80,
+      80
+    ],
+    [
+      1,
+      144,
+      40,
+      40
+    ],
+    [
+      1,
+      144,
+      20,
+      20
+    ]
+  ],
+  "parameters": 2494151,
+  "gflops_at_640_thop": 6.541939200000001,
+  "hyperedges_per_generator": [
+    4,
+    4
+  ],
+  "pretrained_fullpad_gates": {
+    "model.12": 0.73291015625,
+    "model.13": -0.01343536376953125,
+    "model.14": 0.38134765625,
+    "model.18": -0.02716064453125,
+    "model.23": 0.32373046875,
+    "model.27": -0.11151123046875,
+    "model.31": -0.11187744140625
+  },
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "finite_output": true,
+  "note": "Shape/GFLOPs checks are not an accuracy or training reproduction."
+}
