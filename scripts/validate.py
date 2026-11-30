@@ -13,7 +13,7 @@ from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 from ultralytics import YOLO
 from ultralytics.models.yolo.detect.val import DetectionValidator
-from ultralytics.utils.converter import coco80_to_coco91_class
+from ultralytics.data.converter import coco80_to_coco91_class
 
 ROOT = Path(__file__).resolve().parents[1]
 WEIGHT_SHA256 = '6653035017b0f111f80ec11ed914874ea85699b104aeac1e46e517d16889d6b7'

@@ -33,6 +33,8 @@ FlashAttention is not available on this device. Using scaled_dot_product_attenti
   ],
   "parameters": 2494151,
   "gflops_at_640_thop": 6.541939200000001,
+  "fused_parameters": 2481991,
+  "fused_gflops_at_640_thop": 6.372620800000001,
   "hyperedges_per_generator": [
     4,
     4

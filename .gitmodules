@@ -1,3 +1,4 @@
 [submodule "third_party/yolov13"]
 	path = third_party/yolov13
 	url = https://github.com/iMoonLab/yolov13.git
+	ignore = untracked
