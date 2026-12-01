@@ -1,0 +1,1736 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-01T14:16:26.402709+08:00",
+  "base_commit": "533e5590db1d0cf558306ef68425a82c6f5e2bf7",
+  "scope": "directory relocation and repository tooling; no new training or evaluation metrics",
+  "unchanged_files": 342,
+  "counts": {
+    "artifacts": 301,
+    "configs": 3,
+    "lab": 4,
+    "requirements-lock.txt": 1,
+    "requirements.txt": 1,
+    "scripts": 26,
+    "tests": 6
+  },
+  "original_project_tests_passed": 28,
+  "repository_tests_passed": 10,
+  "real_cache_replay": [
+    "manual",
+    "sdpa"
+  ],
+  "upstream_commit": "73289949533efac82bb5f72ec19b746618656bd2",
+  "yoloe_status": "planned; not started",
+  "files": [
+    {
+      "old_path": "artifacts/baseline.json",
+      "new_path": "projects/yolov13/artifacts/baseline.json",
+      "sha256": "4142754aa971eb4dc6e44f8e3747d9281e960c123db58fd7da3ac258888ab95a"
+    },
+    {
+      "old_path": "artifacts/data-manifest.json",
+      "new_path": "projects/yolov13/artifacts/data-manifest.json",
+      "sha256": "7be869678ae3766fb6a76addd8827bb420e92c65179c3d99df8e214daed4f6f5"
+    },
+    {
+      "old_path": "artifacts/dataset-summary.json",
+      "new_path": "projects/yolov13/artifacts/dataset-summary.json",
+      "sha256": "0c018b675954b69cec5b7204bc311b6f6eb3800fe008cec20762da23428ae351"
+    },
+    {
+      "old_path": "artifacts/environment.json",
+      "new_path": "projects/yolov13/artifacts/environment.json",
+      "sha256": "c4594508fc9e661baa677896e8bd713506a0135f605715452df5d6d7d6f45c6f"
+    },
+    {
+      "old_path": "artifacts/figures/000000005529.jpg",
+      "new_path": "projects/yolov13/artifacts/figures/000000005529.jpg",
+      "sha256": "7f2cf18ead0d4cae38592263c02b674aaba98b74c52f1a941a9f0f71af785876"
+    },
+    {
+      "old_path": "artifacts/figures/000000009448.jpg",
+      "new_path": "projects/yolov13/artifacts/figures/000000009448.jpg",
+      "sha256": "4859bac329a90faaf572ad1eeac0e00b024f8d04d404f97250fb7623b4ced77d"
+    },
+    {
+      "old_path": "artifacts/figures/000000021167.jpg",
+      "new_path": "projects/yolov13/artifacts/figures/000000021167.jpg",
+      "sha256": "8303c26c836cacecdf4a72c5982073c29dff645ad42bcda88bae438354f08b58"
+    },
+    {
+      "old_path": "artifacts/figures/000000022705.jpg",
+      "new_path": "projects/yolov13/artifacts/figures/000000022705.jpg",
+      "sha256": "230257f2578c30a696c64e523ece23765ec688eab1a86c20a4901a1c21a2d24b"
+    },
+    {
+      "old_path": "artifacts/figures/ATTRIBUTION.md",
+      "new_path": "projects/yolov13/artifacts/figures/ATTRIBUTION.md",
+      "sha256": "1926fb3d066f2ecef4a790a1118120968ca49106655f072f5a7c9d5291a4e4a6"
+    },
+    {
+      "old_path": "artifacts/logs/architecture-tests.txt",
+      "new_path": "projects/yolov13/artifacts/logs/architecture-tests.txt",
+      "sha256": "cd770390c2ef31f9bd3d59bf6167f7b0909476d996b9964053726be7576e9697"
+    },
+    {
+      "old_path": "artifacts/logs/baseline-validation.txt",
+      "new_path": "projects/yolov13/artifacts/logs/baseline-validation.txt",
+      "sha256": "b53023c17c64ca6e5501aea3dded4309f47f7b187fe9a6dc0cff04a4fe52ecfa"
+    },
+    {
+      "old_path": "artifacts/logs/metrics-recomputed.txt",
+      "new_path": "projects/yolov13/artifacts/logs/metrics-recomputed.txt",
+      "sha256": "265556ca270e368c6ccd9114485dae5e3ab994707fa6afe919913634f6ccf2be"
+    },
+    {
+      "old_path": "artifacts/logs/model-inspection.txt",
+      "new_path": "projects/yolov13/artifacts/logs/model-inspection.txt",
+      "sha256": "5538a1c74350901a1346ed918438810e566bf5c3394f83ec9daaa2dfb48a14cf"
+    },
+    {
+      "old_path": "artifacts/model-inspection.json",
+      "new_path": "projects/yolov13/artifacts/model-inspection.json",
+      "sha256": "feaed68806a9cc3d21cae165aa991a45e9b803de0fed22620490354ba965f730"
+    },
+    {
+      "old_path": "artifacts/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/predictions.json.gz",
+      "sha256": "34556cd8f87320b94033d006498cd54c9b9cb45caca82eba03e125b17d96ef5e"
+    },
+    {
+      "old_path": "artifacts/provenance.json",
+      "new_path": "projects/yolov13/artifacts/provenance.json",
+      "sha256": "46ecba87581fc07bddd900edfbac991fd80c6a8b919120ea83c978953485b4d1"
+    },
+    {
+      "old_path": "artifacts/round3/audit.json",
+      "new_path": "projects/yolov13/artifacts/round3/audit.json",
+      "sha256": "290d8d56ec62c106a7cce32ad036c0f2f4de741679809f23ce55607c213af0b8"
+    },
+    {
+      "old_path": "artifacts/round3/audit.log.gz",
+      "new_path": "projects/yolov13/artifacts/round3/audit.log.gz",
+      "sha256": "9bbbcf136885673b4e5b46c5c6c7e19b0b39fb05c1cf11e5714fabdf7d9f977a"
+    },
+    {
+      "old_path": "artifacts/round3/cache-replay.log.gz",
+      "new_path": "projects/yolov13/artifacts/round3/cache-replay.log.gz",
+      "sha256": "696dc63ec7286eea440ceaa63406868661547899b0de213f6d6c0dac2a659f20"
+    },
+    {
+      "old_path": "artifacts/round3/checkpoint-manifest.json",
+      "new_path": "projects/yolov13/artifacts/round3/checkpoint-manifest.json",
+      "sha256": "b8948bc9194b3f37637d7cc1771870a865d9014de8662bca1aeee214439b9668"
+    },
+    {
+      "old_path": "artifacts/round3/figures/assignment-weights.png",
+      "new_path": "projects/yolov13/artifacts/round3/figures/assignment-weights.png",
+      "sha256": "6148c91142332277fccfdf78100134975854ce5b4936b9d1176051df8d3db058"
+    },
+    {
+      "old_path": "artifacts/round3/figures/full-validation.png",
+      "new_path": "projects/yolov13/artifacts/round3/figures/full-validation.png",
+      "sha256": "9ccf087e8fd0c7b35ac1bf8cfd676af93ec90ca7d579583df8911bdbe88d1f40"
+    },
+    {
+      "old_path": "artifacts/round3/figures/overfit-curves.png",
+      "new_path": "projects/yolov13/artifacts/round3/figures/overfit-curves.png",
+      "sha256": "d6a364587be2bb56a49477b9235bdd607f0252c0c8c7f20a6452b4eba36c8489"
+    },
+    {
+      "old_path": "artifacts/round3/full-data-manifest.json",
+      "new_path": "projects/yolov13/artifacts/round3/full-data-manifest.json",
+      "sha256": "64558a8139114031237357b4cdb3dc4f982c1761cb9e74ee3301174058f18664"
+    },
+    {
+      "old_path": "artifacts/round3/full-validation/console.log.gz",
+      "new_path": "projects/yolov13/artifacts/round3/full-validation/console.log.gz",
+      "sha256": "33eec8b28ca1eb4330aface4d9af3b3711e43d6f006cefc05306a32658044a3a"
+    },
+    {
+      "old_path": "artifacts/round3/full-validation/manual/cache.json",
+      "new_path": "projects/yolov13/artifacts/round3/full-validation/manual/cache.json",
+      "sha256": "1d38495e9b12e0038dcd0afa6062a58635dcdee136b318d68df3d074429acccc"
+    },
+    {
+      "old_path": "artifacts/round3/full-validation/manual/metrics.json",
+      "new_path": "projects/yolov13/artifacts/round3/full-validation/manual/metrics.json",
+      "sha256": "98ffbdee78a23fbed24af1de04540950eeaf5efe6b85fa18cb783f192d2bc0f4"
+    },
+    {
+      "old_path": "artifacts/round3/full-validation/manual/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/round3/full-validation/manual/predictions.json.gz",
+      "sha256": "4273c4f28567ec07914db672fd6d77f4a7ef60da9f07068fab9af505759e4a1b"
+    },
+    {
+      "old_path": "artifacts/round3/full-validation/sdpa/cache.json",
+      "new_path": "projects/yolov13/artifacts/round3/full-validation/sdpa/cache.json",
+      "sha256": "283bacdfb2fd03444a70834d5b0e315b89084805a0a3a51cbdaf239714c23400"
+    },
+    {
+      "old_path": "artifacts/round3/full-validation/sdpa/metrics.json",
+      "new_path": "projects/yolov13/artifacts/round3/full-validation/sdpa/metrics.json",
+      "sha256": "24ecd12d21146c16574581438d452e33250deebd4e2e75b29b0e756b130b2f2c"
+    },
+    {
+      "old_path": "artifacts/round3/full-validation/sdpa/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/round3/full-validation/sdpa/predictions.json.gz",
+      "sha256": "3e34fcec4a0c245fff447affb17bbcb981ea4f19e02bc0d6a4176d4a69e021d3"
+    },
+    {
+      "old_path": "artifacts/round3/overfit-assignment/console.log.gz",
+      "new_path": "projects/yolov13/artifacts/round3/overfit-assignment/console.log.gz",
+      "sha256": "48547393495a790bae6c92a1fa39c91d684fe59022a10f4af6a497702c190244"
+    },
+    {
+      "old_path": "artifacts/round3/overfit-assignment/results.json",
+      "new_path": "projects/yolov13/artifacts/round3/overfit-assignment/results.json",
+      "sha256": "8f13cc87e7df8fd10b0258476e26b7f01b06898fca5bb348dcb821094b12363c"
+    },
+    {
+      "old_path": "artifacts/round3/overfit-bn/console.log.gz",
+      "new_path": "projects/yolov13/artifacts/round3/overfit-bn/console.log.gz",
+      "sha256": "32eb4f806a46d92140ec8ab090e71fb38853d873986c2c163ca5c75236243617"
+    },
+    {
+      "old_path": "artifacts/round3/overfit-bn/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/round3/overfit-bn/predictions.json.gz",
+      "sha256": "91f1eaf6734aaaa5801aa2f2a7271c580e6ca1c38fd063af138b68caeceed874"
+    },
+    {
+      "old_path": "artifacts/round3/overfit-bn/results.json",
+      "new_path": "projects/yolov13/artifacts/round3/overfit-bn/results.json",
+      "sha256": "dc4a17ce9b24116ed2abea1eedb2a4f8e1cedb16686cb776829a43b46e49cfa2"
+    },
+    {
+      "old_path": "artifacts/round3/overfit-geometry/console.log.gz",
+      "new_path": "projects/yolov13/artifacts/round3/overfit-geometry/console.log.gz",
+      "sha256": "04700191bd2aefbce67215466b02c8f558431c863cad9e998741752ab172c019"
+    },
+    {
+      "old_path": "artifacts/round3/overfit-geometry/predictions-rect-false.json.gz",
+      "new_path": "projects/yolov13/artifacts/round3/overfit-geometry/predictions-rect-false.json.gz",
+      "sha256": "3c693b89f90b37aeaaa6d5d4000d898373eb88c8a08a2ee5278fdf2403e83f9b"
+    },
+    {
+      "old_path": "artifacts/round3/overfit-geometry/predictions-rect-true.json.gz",
+      "new_path": "projects/yolov13/artifacts/round3/overfit-geometry/predictions-rect-true.json.gz",
+      "sha256": "3be2166425e5f8584fdf6a98210e694a57b343d020c66bfa002aea88d05fa96b"
+    },
+    {
+      "old_path": "artifacts/round3/overfit-geometry/results.json",
+      "new_path": "projects/yolov13/artifacts/round3/overfit-geometry/results.json",
+      "sha256": "b9eb860f8c3f4b584d1849ff973f63887f7c268fe14cebfb973b999a38c55521"
+    },
+    {
+      "old_path": "artifacts/round3/overfit/args.yaml",
+      "new_path": "projects/yolov13/artifacts/round3/overfit/args.yaml",
+      "sha256": "acb152befb22c3ed1114025cb9549b3d4523d2564bd6f7e2a556301b9cb4690a"
+    },
+    {
+      "old_path": "artifacts/round3/overfit/console.log.gz",
+      "new_path": "projects/yolov13/artifacts/round3/overfit/console.log.gz",
+      "sha256": "e3a104aa0166dbba6ada2ea65d4157f51754b64d215738410556ded2a2c6d2c9"
+    },
+    {
+      "old_path": "artifacts/round3/overfit/data-manifest.json",
+      "new_path": "projects/yolov13/artifacts/round3/overfit/data-manifest.json",
+      "sha256": "e667a9007db0abd7f00a9e85f876afa1f208a18723777749fcad1a01e47946df"
+    },
+    {
+      "old_path": "artifacts/round3/overfit/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/round3/overfit/predictions.json.gz",
+      "sha256": "3be2166425e5f8584fdf6a98210e694a57b343d020c66bfa002aea88d05fa96b"
+    },
+    {
+      "old_path": "artifacts/round3/overfit/results.csv",
+      "new_path": "projects/yolov13/artifacts/round3/overfit/results.csv",
+      "sha256": "9a443cad4f4c518ad7a02b64d99b61114e4155b44126013ce6a88616a518e4b8"
+    },
+    {
+      "old_path": "artifacts/round3/overfit/run.json",
+      "new_path": "projects/yolov13/artifacts/round3/overfit/run.json",
+      "sha256": "04da214a1cccc8008154fcd422d7388e4639f2854902375d4f2fed45ff36c8c6"
+    },
+    {
+      "old_path": "artifacts/round3/summary.json",
+      "new_path": "projects/yolov13/artifacts/round3/summary.json",
+      "sha256": "67bd8022fa0005a588379a6a1e7831f8ffea29d62ad2c38abe99eb658ba97468"
+    },
+    {
+      "old_path": "artifacts/round3/tests.log.gz",
+      "new_path": "projects/yolov13/artifacts/round3/tests.log.gz",
+      "sha256": "7fce7af2356764547d2cec7d54c00f851b746dc5a05af4324a65fa8a997429f3"
+    },
+    {
+      "old_path": "artifacts/stage34/audit.json",
+      "new_path": "projects/yolov13/artifacts/stage34/audit.json",
+      "sha256": "3eae1771e26366ca1a18a8c4bbacb835b74c22cb011be6035951e1c1327b51ee"
+    },
+    {
+      "old_path": "artifacts/stage34/checkpoint-manifest.json",
+      "new_path": "projects/yolov13/artifacts/stage34/checkpoint-manifest.json",
+      "sha256": "8ff23fe209a94dc85a3adbd4aef5b2096bb1e9c49a79a384a69d2b050932d1b3"
+    },
+    {
+      "old_path": "artifacts/stage34/data-manifest.json",
+      "new_path": "projects/yolov13/artifacts/stage34/data-manifest.json",
+      "sha256": "3c12b7286049ff119b3867128396b514aa4f134d49c51554a8c6824d61a52a0b"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/official_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/official_dev320/metrics.json",
+      "sha256": "f193ed702cda34dc027c179b3b6412af4d93f16988a736e6c86187576bdddae2"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/official_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/official_dev320/predictions.json.gz",
+      "sha256": "4c3b5b8e9f4b00aa064197015e99ee25ef19673efe2971a735770f620d555e35"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/official_fullpad_off_dev640/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/official_fullpad_off_dev640/metrics.json",
+      "sha256": "c654973a715e5db4b23c583f90658c55259e2d58d6563dab4980255a1dfb00a9"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/official_fullpad_off_dev640/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/official_fullpad_off_dev640/predictions.json.gz",
+      "sha256": "b5adb24f4bb1f0f7c6b68e3dd25be843d0575b6cda841851c14530378249f439"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/official_fullpad_off_report640/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/official_fullpad_off_report640/metrics.json",
+      "sha256": "8c8300b02403ccfc403d05ce25f1f88594b825b64a5c91c01639b96085c86524"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/official_fullpad_off_report640/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/official_fullpad_off_report640/predictions.json.gz",
+      "sha256": "b99e731dc09ac4b6d4dadff8e512258e98c037582ab7ba2eb77ac3a3111eb691"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/official_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/official_report320/metrics.json",
+      "sha256": "4643a63b39701ee9a80d8a0ba655bd7c6b3bb75a6b2cd5aea291dc79008cd930"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/official_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/official_report320/predictions.json.gz",
+      "sha256": "2310ded65ae1b370c9a92d077a66e91fb7e30592e17e6b7c79c167cbc91bde56"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_manual_fp16_640_dev/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_manual_fp16_640_dev/metrics.json",
+      "sha256": "6f5ca167d3208c4d42541e4ab5167fac403b9505df14fed151762f775ba2983e"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_manual_fp16_640_dev/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_manual_fp16_640_dev/predictions.json.gz",
+      "sha256": "e359f8d42d94d499c0ffc80113af1b5b7f84556bd35d99821840f757cce6e5d5"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_manual_fp16_640_report/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_manual_fp16_640_report/metrics.json",
+      "sha256": "b5d720bb89433b6999f47170ccc9f2b6e06e4ce9eff02331e752cef5d30ac350"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_manual_fp16_640_report/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_manual_fp16_640_report/predictions.json.gz",
+      "sha256": "f8a7bc44b69560f0fa6750c51da8cc27a8635cb990b950e7cca903131a7b00bb"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_manual_fp32_640_dev/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_manual_fp32_640_dev/metrics.json",
+      "sha256": "852aa8ed03d064e6eed9e5119b9484331cf0c6f2b2108d7b029d386a9420b37c"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_manual_fp32_640_dev/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_manual_fp32_640_dev/predictions.json.gz",
+      "sha256": "edb58eab31b81aff962ba1b176308915e5062acf05a5629949f072bd961468e8"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_manual_fp32_640_report/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_manual_fp32_640_report/metrics.json",
+      "sha256": "344274af5db99603ccda4ca4c544bad389cc82a24714d4e2836ada4bc1964df5"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_manual_fp32_640_report/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_manual_fp32_640_report/predictions.json.gz",
+      "sha256": "faac5db81b82e938141254ddfb577fa267bc3981841722d4c85b4fbca735b8b2"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp16_320_dev/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp16_320_dev/metrics.json",
+      "sha256": "9e81c54300b5a132dd5f87e574b07c95faa7d81a3250393ee96236f15b4f37e9"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp16_320_dev/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp16_320_dev/predictions.json.gz",
+      "sha256": "aa9312542361e99df65e0d8f8aa179ed07336ea26a02de52f7cf8c2692374ecf"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp16_320_report/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp16_320_report/metrics.json",
+      "sha256": "741cd454fd9a2c476b7e2f0f0cdce8e90e2bbeae425b81bc3323beca60880f4e"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp16_320_report/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp16_320_report/predictions.json.gz",
+      "sha256": "a533fa43ce17314e89a3cc11b74e6a761cff83e6f8fd24760926ac56a2e861b4"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp16_640_dev/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp16_640_dev/metrics.json",
+      "sha256": "25dbafa168b6906e4ad103b9293741d77913b49878d6d8f14b9ea869b9085a7b"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp16_640_dev/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp16_640_dev/predictions.json.gz",
+      "sha256": "a397bd0cf8d60c66a2d376bc31caf2bf662d7147babce65426bcd5bd7f35ef55"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp16_640_report/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp16_640_report/metrics.json",
+      "sha256": "7d4b76904527ffacff6e42bd216859e9fde87fd8d701b96859d22baa9a7946c6"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp16_640_report/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp16_640_report/predictions.json.gz",
+      "sha256": "eed4763deefa9468034d85bdfc2711d00c90d3c57055dc351f3c303db6889245"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp32_640_dev/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp32_640_dev/metrics.json",
+      "sha256": "6aa0d0bb84a7d8ebbce3edd4c768f031b0f03343b13d5f5e631c0c4717954854"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp32_640_dev/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp32_640_dev/predictions.json.gz",
+      "sha256": "2d6c6599b16e710f07508b45dee7d9e01e049cf1668570048b66f7d3d4b44192"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp32_640_report/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp32_640_report/metrics.json",
+      "sha256": "39ad3a690c681183daa401a45d499f23a698dc390497c4ba547de3e757d8c325"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/opt_sdpa_fp32_640_report/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/opt_sdpa_fp32_640_report/predictions.json.gz",
+      "sha256": "e7c35ad738edccd676a69004018d0de01b0f58e0da461166b1c4bcfffc5a2f77"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed42_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed42_dev320/metrics.json",
+      "sha256": "51e9c1fb5bb01f31ed4c98e9b13da30bf8e3a866a681d15b4a35770cbb82a087"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed42_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed42_dev320/predictions.json.gz",
+      "sha256": "ba9b0f6cbf9ad43b66111dfc6dadd48babe9d12275490766930ca5c8e5f41688"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed42_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed42_report320/metrics.json",
+      "sha256": "5c6b14bfa5d2c0ce5556c93d8fc0716d5ae0ca98edb248b27ef8ecfb0cd51c75"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed42_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed42_report320/predictions.json.gz",
+      "sha256": "e9874a2887ef37f252ebf262dc7e712a543bdc9a4b8c61de610e2a0a86533551"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed43_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed43_dev320/metrics.json",
+      "sha256": "42aeab5bc4491bbec088c578f68905c0d5cbc5e1d266e8a31ddc54bd26e903bd"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed43_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed43_dev320/predictions.json.gz",
+      "sha256": "c382c3f285aeb9d527a644351cd5f77fe0aba4a38f5d6abf4bc810803973cbe1"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed43_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed43_report320/metrics.json",
+      "sha256": "6d7bb20fc8894de40c84bc4847a3a5aff344b3a6c1c399a9fecd865ce21fc37f"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed43_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed43_report320/predictions.json.gz",
+      "sha256": "c756e18876bc735e1ac02a27d8b3d5bde418f62247cffcc801a9150a538efd45"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed44_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed44_dev320/metrics.json",
+      "sha256": "0e84449dcc8a65480816ecc4a09d5f857105990ffab33e8af6cd265703b4ac97"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed44_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed44_dev320/predictions.json.gz",
+      "sha256": "164e09b35828387cba0b8c8af5acc0979ed2cc9e544ec832f34a1757e5600a4c"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed44_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed44_report320/metrics.json",
+      "sha256": "87565e5b061743277a309774ae3b0b40c4d5f8ccbe07f9baea0451c9811fc5d4"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e3_seed44_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e3_seed44_report320/predictions.json.gz",
+      "sha256": "6d83442f68f85c2e8274d4c113bf0af89c85516093c5d3b0c6a66346a4c4dfaa"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed42_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed42_dev320/metrics.json",
+      "sha256": "e620b1727cae070fd7885c9fe95e2c220ca3a89eabcae91258d59bd30ee5ca2c"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed42_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed42_dev320/predictions.json.gz",
+      "sha256": "b4a3ccc23090042fdc0f455bb9bf4e93be00bd51316aedb31982410ee4250a96"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed42_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed42_report320/metrics.json",
+      "sha256": "5fb5772d7462d88b50f63d5a255127f60d81a60d1be19ba55e561787d2bd45dc"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed42_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed42_report320/predictions.json.gz",
+      "sha256": "38b534ff49460255cc6ac1a05bc4243e98681864eca6f90ea43e8a877f98d7b5"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed43_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed43_dev320/metrics.json",
+      "sha256": "275cae679758ef286b9a8846c704f2778cf488d68e3d412632c4a6eddd6f113c"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed43_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed43_dev320/predictions.json.gz",
+      "sha256": "000dc36447794c676aa387655fdc8ac9f514fd95e8617bfc924a83ba761911a5"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed43_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed43_report320/metrics.json",
+      "sha256": "0279258bac151e5c51d3ef2102d3b5ea42b2c82abde90a0ca437c14470482d73"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed43_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed43_report320/predictions.json.gz",
+      "sha256": "9bfa97f7b47eab849cf7cb7fde3f99e69891b28807162d9aa520eac58e3cb2ea"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed44_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed44_dev320/metrics.json",
+      "sha256": "75697274094d87fa9096a0cec0c61320e2675601078cc793726f6b633be84587"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed44_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed44_dev320/predictions.json.gz",
+      "sha256": "569040bf03b3515ad10a0f3e69cdf4820e99d66facb2924911b4c65205fa26f3"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed44_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed44_report320/metrics.json",
+      "sha256": "42875dfd827758194657ee627a0bff4a4e27362e87207c155379f5f6e6347962"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_lr1e4_seed44_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_lr1e4_seed44_report320/predictions.json.gz",
+      "sha256": "014a3a5752132e01cde3f8e6394c7187c9e4547663b8b9322a7f6bca1a0fccb7"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed42_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed42_dev320/metrics.json",
+      "sha256": "93e198df5ae7bb2247d1429b6ace55e3edaf0dd8839c46f304321ea9b54fccf1"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed42_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed42_dev320/predictions.json.gz",
+      "sha256": "1ff803c1596a78e04f6bcebfc284eea262f16e8fa1fda8ef2f6a23ce939ffdb7"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed42_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed42_report320/metrics.json",
+      "sha256": "ce97a843d5b0e04e1d4581f53fbdd453c79bf5765d09c464362b79716b1914c1"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed42_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed42_report320/predictions.json.gz",
+      "sha256": "008e4772bbec24855474549363d43181acd4dbd4eb9ec54d26482f928f0b5d4e"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed43_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed43_dev320/metrics.json",
+      "sha256": "9725fad1b9ff38f9ff06d5a0e8c6275edadf6f8a001c2b4f6831932db0f23244"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed43_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed43_dev320/predictions.json.gz",
+      "sha256": "60db00f0c3a7d5c9e61fc151d8c02a6188387843dbb95323d85f7596eeffc8d3"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed43_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed43_report320/metrics.json",
+      "sha256": "c8e541500df86f7df0e642706b6c878a2a91008ff464cb8fb490d783af134631"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed43_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed43_report320/predictions.json.gz",
+      "sha256": "c20e3581ec5c0ba3fa636f23dd4f3354ae41b162c5e98bc2dad2a995760d653e"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed44_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed44_dev320/metrics.json",
+      "sha256": "9071a26315dbdb5785f497376993f935becfa38a1bb398b2f0199683f611f1d7"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed44_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed44_dev320/predictions.json.gz",
+      "sha256": "2cfeff709c7e0dac8570290b1ebdb09023ce15893c419abc4009e0bfe132652b"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed44_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed44_report320/metrics.json",
+      "sha256": "321f5c177e2aa4cc2ba1ed0e302209414b3e5f9b00b0a75c0d2c4091c40f24ec"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/pretrained_seed44_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/pretrained_seed44_report320/predictions.json.gz",
+      "sha256": "d0b1393c5a9ba7eaf778e2cf656895cbb2b867e9adfc4a5a1d38af8c454510cd"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed42_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed42_dev320/metrics.json",
+      "sha256": "b25a9b98debdade64d453d32e9e14203638c126eb005b45cfe7a93cf47da490d"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed42_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed42_dev320/predictions.json.gz",
+      "sha256": "8bef4f7e185d97ed2b5bc6a90a72f88eef9ec1a27ad64494dbb4ffde6074da6f"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed42_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed42_report320/metrics.json",
+      "sha256": "4a7eb7fe3a8b2057c8e7660a7759c14865c5facd79a8042a406954a4d4a0e8c4"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed42_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed42_report320/predictions.json.gz",
+      "sha256": "47f2b578ef343a5c3873f118e71719e6c46683309d52c24f71fd7c50f3103d41"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed43_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed43_dev320/metrics.json",
+      "sha256": "05445efb16ddbe7b7345a519bf1a5917fb6a1328ea52e366d53cfabed3379f8e"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed43_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed43_dev320/predictions.json.gz",
+      "sha256": "3b2032be5c3340c131fa00c86295b09cb6a36bbba75b888f3775682e8fe41aee"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed43_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed43_report320/metrics.json",
+      "sha256": "de109126f741c5ac4af0388895b8d1294cc5a08d92871b44cf813abac4735dbf"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed43_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed43_report320/predictions.json.gz",
+      "sha256": "5b6e9786bc64561d842ec576116b561781e45c5a33c0063f2c971330ed22f1f4"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed44_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed44_dev320/metrics.json",
+      "sha256": "8a5b01d846d64655a4fe07eaab7b47514791bee93df4d5db9347a4eea3baca2c"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed44_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed44_dev320/predictions.json.gz",
+      "sha256": "96ca15306e16940104cf46b82c480d2a6e1177f8a0e4bdbcd1404eae52056994"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed44_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed44_report320/metrics.json",
+      "sha256": "fe27d5553db7640630f082c1e84372474704382bce735fb8ee7d51fe43419b2f"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_no_fullpad_seed44_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_no_fullpad_seed44_report320/predictions.json.gz",
+      "sha256": "ea672018c7a14639b2a78eb8231ebb2a0ffd804d34e8a9a0c3f46cfae1c761f7"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed42_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed42_dev320/metrics.json",
+      "sha256": "66a9ff844438f87593010a9b327453cf0511634c66c62e596a7e3782c7b6993e"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed42_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed42_dev320/predictions.json.gz",
+      "sha256": "20a4c21c5c3e55741f2eec9038511e52df4d2d76169baaa8419f324926c13012"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed42_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed42_report320/metrics.json",
+      "sha256": "ae79eafdc01d2ed0f0d7e3f43d6a318cedf6bab8a409823a3cc822811ca8c352"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed42_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed42_report320/predictions.json.gz",
+      "sha256": "9bdcc31f51053bb51f02e5bd106c482bcfbc5432887498e685ec2a00438de996"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed43_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed43_dev320/metrics.json",
+      "sha256": "9db3c9b571a0c1797be180877bf2698f6df8c34f15a393814c950b287ef6137e"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed43_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed43_dev320/predictions.json.gz",
+      "sha256": "41496cdbac5444c0b46d6606613240f381042ed0b286827e0df1cea2acd3327e"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed43_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed43_report320/metrics.json",
+      "sha256": "743359695a1c47c63375faa550054cb859c87de5664c5bb4a1eddb909a97a07c"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed43_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed43_report320/predictions.json.gz",
+      "sha256": "197df3face70fe0177949fe18384d1eec4eee51bdd4d1687dd43eca3c1f851cd"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed44_dev320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed44_dev320/metrics.json",
+      "sha256": "c1931d831d9a22742a9715bfde8b30d4034fb44c3f57b1c51fc87d20ed25497d"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed44_dev320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed44_dev320/predictions.json.gz",
+      "sha256": "c4e0f6b854ba823210c14bf97fa2856c7d03659bddff8f612ed7cc458f190ed6"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed44_report320/metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed44_report320/metrics.json",
+      "sha256": "8631679883b2312e28d6d62efd8c31a5e5c7ad6d99251861be815b8b454c41ac"
+    },
+    {
+      "old_path": "artifacts/stage34/evaluations/scratch_seed44_report320/predictions.json.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/evaluations/scratch_seed44_report320/predictions.json.gz",
+      "sha256": "f663981cd0794653f5229a2e632b17645e706a60752fd283f934936abc85442a"
+    },
+    {
+      "old_path": "artifacts/stage34/figures/inference-tradeoffs.png",
+      "new_path": "projects/yolov13/artifacts/stage34/figures/inference-tradeoffs.png",
+      "sha256": "9f57eb2b0bdb9c7ee8627578295d69054666f8d3229640dd5f26e4922bebad61"
+    },
+    {
+      "old_path": "artifacts/stage34/figures/training-curves.png",
+      "new_path": "projects/yolov13/artifacts/stage34/figures/training-curves.png",
+      "sha256": "f15b4cb92a45fe68118f386279fe22f80771de4b08894414ef7d80bd7cace346"
+    },
+    {
+      "old_path": "artifacts/stage34/optimization-environment.json",
+      "new_path": "projects/yolov13/artifacts/stage34/optimization-environment.json",
+      "sha256": "9240989b7d9831f187ff0495f72cf146ec5776151a1ae2fa3140beda3978b6da"
+    },
+    {
+      "old_path": "artifacts/stage34/optimization-selection.json",
+      "new_path": "projects/yolov13/artifacts/stage34/optimization-selection.json",
+      "sha256": "4bea3a8fbcfea49b6eab117b186b661aedd950abbaf9815016e3460228960f03"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/README.md",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/README.md",
+      "sha256": "c0dbba5c59661da5c8084a495848bf609cb2adc365525b936af436b8c0f10798"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/evaluation-metrics.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/evaluation-metrics.json",
+      "sha256": "9099d463843368785d236d8e1225ffe939dec25dba40a6f58d771e36073dcfa3"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training-selection.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training-selection.json",
+      "sha256": "dad8f530293c2ce7ab28f82eba9b3ce046207894f63fe83139d457239ef2af8d"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed42/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed42/args.yaml",
+      "sha256": "64f68c7c172edfc8970a40c7aa319eb59c8c366b64b3cf9fa2b79130e568c26a"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed42/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed42/gate-history.json",
+      "sha256": "844ac5479d8a0bb2de9181aa6da9f343be7ee0e3f59761db2b8f59b59ae8bb36"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed42/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed42/results.csv",
+      "sha256": "592d1b895ef66a1a30b2e13d2185a2cd05400dbb5f7ae4c1fefe595e848acfc7"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed42/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed42/run.json",
+      "sha256": "fe49c95205abbacb1ab7072595aea7cc17c2e0211261f279ca296e6a79092cb4"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed42/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed42/training.log.gz",
+      "sha256": "b60335b3dda29e81086294496ce6ac14a94b2b63d4e78ff6f778a27412c99ff1"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed43/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed43/args.yaml",
+      "sha256": "091167afb241c1aac23cf98769c0f44d94224eb3a33813f10b7134c9ae6bf592"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed43/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed43/gate-history.json",
+      "sha256": "844ac5479d8a0bb2de9181aa6da9f343be7ee0e3f59761db2b8f59b59ae8bb36"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed43/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed43/results.csv",
+      "sha256": "b79ad425d8a9711bf856ac06226a894dfd416c9d4d7caee2248de718e57dedec"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed43/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed43/run.json",
+      "sha256": "4fa771ba37fe372aca541ce63b935f64a8c69a5bbb58f896c21bdc6e5a2be6d1"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed43/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed43/training.log.gz",
+      "sha256": "40d27fad707081319468c3cb01e020640e9198b929c7779b81eb1e3e8c44c548"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed44/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed44/args.yaml",
+      "sha256": "b7583041efe0794989bc107ff1bb78b3eea0101cd380343a5da82e19136c4aa0"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed44/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed44/gate-history.json",
+      "sha256": "844ac5479d8a0bb2de9181aa6da9f343be7ee0e3f59761db2b8f59b59ae8bb36"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed44/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed44/results.csv",
+      "sha256": "23967bbee796649919376c52f446a0f91f1b2de5c62bad8646e1c331211a1da5"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed44/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed44/run.json",
+      "sha256": "80419783b5e1c351f25cb79344ebd0e30d8801068b0f8ae25ad522b54e20aad5"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed44/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e3_seed44/training.log.gz",
+      "sha256": "8866180c1f83af349640280c1ae736d0af01a48c3349aa9831a5f9500207cf5d"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed42/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed42/args.yaml",
+      "sha256": "8b326face9291629e6041378829601ad30a4314eacad3c6c14dcdae460e4328f"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed42/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed42/gate-history.json",
+      "sha256": "a4bc4b41b9d60b212ac55ed21ae7d261feeed2c66429c7cbe5407b740e672d41"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed42/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed42/results.csv",
+      "sha256": "bc4142a71e20171e86610a92840e524a9098e1c1dc6a49ea415ad86b6fd90a6a"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed42/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed42/run.json",
+      "sha256": "b65550491d84202c1f01fb525db0adcfd7e8cc55a5f51c2de647701aabcb4042"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed42/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed42/training.log.gz",
+      "sha256": "87effd2648cee9b19fb7dd92a28b570567bd0217e61453227ebc7d974b153472"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed43/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed43/args.yaml",
+      "sha256": "a43b29f02a8c14e2595c7f54973a26151cd68972192b574347b4ab2e8b6eebb0"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed43/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed43/gate-history.json",
+      "sha256": "a4bc4b41b9d60b212ac55ed21ae7d261feeed2c66429c7cbe5407b740e672d41"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed43/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed43/results.csv",
+      "sha256": "9dc06ce2275c2edbbcbfdde9ebcbc43d68a7903be0f88f9d50f9bc99f32a4851"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed43/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed43/run.json",
+      "sha256": "831490f52f5d34de81b351d256786bf66a4e5506df17694765a204dc56624e25"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed43/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed43/training.log.gz",
+      "sha256": "3eddeaab8a5dcba11c589d786b0a2b7d5dd453151bebb112f0b045f3df0f581a"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed44/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed44/args.yaml",
+      "sha256": "7e9885d3f6ee5a5a063dad518e945268101a549dab61ba4622d5ad067fa575dc"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed44/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed44/gate-history.json",
+      "sha256": "a4bc4b41b9d60b212ac55ed21ae7d261feeed2c66429c7cbe5407b740e672d41"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed44/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed44/results.csv",
+      "sha256": "6d8839958f4ff3e4b77cbd56fd154fab1f20c4019fb8965d1041156a500cb3b5"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed44/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed44/run.json",
+      "sha256": "93ff4790cfc892fb6567e58b3648a28db3ed3fb9ae22c5376ae7ce6fc8bdc149"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed44/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_lr1e4_seed44/training.log.gz",
+      "sha256": "6b755a801b6391f28bf03742111d48fb8be01f2c5efce716ab0bebec904aa5bb"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed42/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed42/args.yaml",
+      "sha256": "168dea59f3b1e63cdc151a2071496acff521a08baab908adcebf7b2b3e5e627d"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed42/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed42/gate-history.json",
+      "sha256": "d683ff3440823070e403095e52320d32d889f5495558bf42752c7710ab8d2d91"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed42/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed42/results.csv",
+      "sha256": "65a30bfc8880fec120f16b0ebadaf0d5f7f88b81d19c6278de290c4c2c863deb"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed42/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed42/run.json",
+      "sha256": "ac9e29841397a45b4c7ee68a6ffd0b1887b4df5eae0c0a708a7fe7335329a7fc"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed42/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed42/training.log.gz",
+      "sha256": "da1f81f7ce49fc358e025f34f1aa21d9a0179f0cd3555c3ad81ccf6f6749c08d"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed43/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed43/args.yaml",
+      "sha256": "1d1ff31c970e701c3358fff5274e3a4951adacfea242452471a282425a7aadf0"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed43/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed43/gate-history.json",
+      "sha256": "d683ff3440823070e403095e52320d32d889f5495558bf42752c7710ab8d2d91"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed43/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed43/results.csv",
+      "sha256": "0dc6a0d0c4c23cf766c2a6fd11c8f75a95082f2ea9eb2f9fbff3caa77c8e1be7"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed43/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed43/run.json",
+      "sha256": "9162247890c1e2646e79435f19971b10f6f2d629bd7580214e2ee7d499c5defb"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed43/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed43/training.log.gz",
+      "sha256": "b4da16b3556bdece3de5ad357f631dec2145f4c0df496e158d11ca4824725d63"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed44/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed44/args.yaml",
+      "sha256": "d23e1b780819e4650ba6734bcbfe89c52098322ecfce8311f7de63113d42f73c"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed44/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed44/gate-history.json",
+      "sha256": "d683ff3440823070e403095e52320d32d889f5495558bf42752c7710ab8d2d91"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed44/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed44/results.csv",
+      "sha256": "4fd08ed411e11045e8dcf67d8efe32718fcdf2d6485eccf4087e3b3f24100555"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed44/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed44/run.json",
+      "sha256": "8a63557383452401e29c7f86193beb012764843b59db1dcb9f470fa8cb21e501"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/pretrained_seed44/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/pretrained_seed44/training.log.gz",
+      "sha256": "5566b6d829a5cd6d674979854032d37b941d888f50bf36a5ca28b48e7739ce80"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed42/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed42/args.yaml",
+      "sha256": "4f17c1766fe00ddcd0330ea79383a11ea6f6db45d6a896b067d61953f45082f5"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed42/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed42/gate-history.json",
+      "sha256": "edf4d70f13d37b5115ce5d45834189a1a0b81077f4909865b4701c3309e085aa"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed42/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed42/results.csv",
+      "sha256": "ccd1fdebb10ebd3ca185f374de1542e96624f74c7e5ba38388d3c58067a31c5f"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed42/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed42/run.json",
+      "sha256": "2218b3cdcda1bde37b18f1fed86006e0cfe02929a0ba11ae230a5f1ead09afb3"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed42/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed42/training.log.gz",
+      "sha256": "89746103765cd97f189c67eeed68e9b39e4daa0fedb9ce4efa1b8b11b5d248b9"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed43/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed43/args.yaml",
+      "sha256": "eb06dce43d65d6d47a71574dce35d66df6e266448defea52de44e150a8346ed6"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed43/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed43/gate-history.json",
+      "sha256": "edf4d70f13d37b5115ce5d45834189a1a0b81077f4909865b4701c3309e085aa"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed43/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed43/results.csv",
+      "sha256": "9152f2a8ec267462bc4425fe4e91113588def6ed1ce49f2479aabf24d33451a8"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed43/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed43/run.json",
+      "sha256": "078fcebfc2ddb8203e08fa00800b94b4321782cb8c7f5dd405cd43875d1c69ca"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed43/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed43/training.log.gz",
+      "sha256": "bc2d01aad77e46d16cbcbd6ee3e664dcd019d1d761300c86b42b1b3f050c7f7c"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed44/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed44/args.yaml",
+      "sha256": "b6ff65f6c3e718217ebd7ffffa68d1359d95b38cee7ffd26f38c45374882e014"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed44/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed44/gate-history.json",
+      "sha256": "edf4d70f13d37b5115ce5d45834189a1a0b81077f4909865b4701c3309e085aa"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed44/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed44/results.csv",
+      "sha256": "77e063b8c5f6977e0f9ce9743210e9c29e47da0983626c648712f717ed7045ab"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed44/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed44/run.json",
+      "sha256": "f08c73c42ba578f37a7c5a422ad0e27463f498fbbdab230fd568a999293fa0dc"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed44/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_no_fullpad_seed44/training.log.gz",
+      "sha256": "a01e9d70f5aaf9fcd962a063f89cd74798de9dd6683591a031456540975304b7"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed42/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed42/args.yaml",
+      "sha256": "2741b741a8b94dca3e7f9a1253e1d178d8e86533a2845cee04ba4aa09b7a1df4"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed42/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed42/gate-history.json",
+      "sha256": "1fde7094e89322621c6f2a6dc9c013e6a9aa0eb5940f26b70f9d327592c121ab"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed42/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed42/results.csv",
+      "sha256": "b9cb069f1c73ca6c0b768143ec36535b71d930643cc0bb932df5736e866feb09"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed42/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed42/run.json",
+      "sha256": "1d27df99efca07d6dc43bbd63d5717219d985cbb1eed7678a4063795ec72f9de"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed42/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed42/training.log.gz",
+      "sha256": "bb2ca622ef1d9b43b9b8bd89f9de4a2d6687ed9fccc0e7cb59fa52206a95259d"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed43/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed43/args.yaml",
+      "sha256": "18cf94c641025b0c186a8e487ce89cc9c066c3560171e5249c1703f818e0cfcc"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed43/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed43/gate-history.json",
+      "sha256": "6bbb0a5afffc173eb89d9c8326e34b89838cda20ce685015cf29791db9216a05"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed43/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed43/results.csv",
+      "sha256": "ba4db05fc7bce504e02485d7767ab8c1cea71c280954386d4bcf038dd6a7f1ab"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed43/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed43/run.json",
+      "sha256": "a2817d22e4e2b337aa1d80b73657a2d8d4d8dbfb63d4aad49b2ae1de6bc68994"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed43/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed43/training.log.gz",
+      "sha256": "1df65ede25ed62e824eba4df7798bf1776393ce1920bc53583bf8e8dadbea8d7"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed44/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed44/args.yaml",
+      "sha256": "a82a85b97569dfa890f2be4ba12e42ef18df6e86f1188df65be2f5ef977fa3fb"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed44/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed44/gate-history.json",
+      "sha256": "5bbd2270695734d50c3f67e4a66eb5c2f817490e218691c193db3c350b6be6b2"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed44/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed44/results.csv",
+      "sha256": "6e4f16bc3102639decdc1309359b61c491cd4ee4e7f0632fa80fc54b1bef1bb7"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed44/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed44/run.json",
+      "sha256": "9beb5352cc7bf2838361d64a87cd96de86be44be758d8534b9d9828b2dae8f08"
+    },
+    {
+      "old_path": "artifacts/stage34/pilot-fixed-loader/training/scratch_seed44/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/pilot-fixed-loader/training/scratch_seed44/training.log.gz",
+      "sha256": "48dd0817e7c7c8b1609f02d089babba94b7114393ec306701a9fec216c79b30f"
+    },
+    {
+      "old_path": "artifacts/stage34/tests.txt",
+      "new_path": "projects/yolov13/artifacts/stage34/tests.txt",
+      "sha256": "5358d73cc4bca0ba68dfde9fdd3176cb70b54a7c9d168aa41469b3a140a2d2e7"
+    },
+    {
+      "old_path": "artifacts/stage34/timing.json",
+      "new_path": "projects/yolov13/artifacts/stage34/timing.json",
+      "sha256": "74da3520846a4f73a1e6d8bfbeed30f19823067bd5ad8e1dec342aafca949ae8"
+    },
+    {
+      "old_path": "artifacts/stage34/training-results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training-results.csv",
+      "sha256": "c9841b38e5e7690c0925b7cf44e8ea6fcf1a362e460f0f1ef5c42e5d111fdcc7"
+    },
+    {
+      "old_path": "artifacts/stage34/training-selection.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training-selection.json",
+      "sha256": "761e4cea9d4fea6378eb18333188a4dab861e76aad556f61e3efcd1a0c2bda2a"
+    },
+    {
+      "old_path": "artifacts/stage34/training-summary.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training-summary.json",
+      "sha256": "9fe31643ea1d73c2e8c7b3ee0e9137956ac43a31b3aed6af8803d4e4174c12dc"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed42/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed42/args.yaml",
+      "sha256": "015f8365c388cb2253de8c4c56de3ae7202d2b1aa78fc1f0e1660482d42449eb"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed42/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed42/gate-history.json",
+      "sha256": "cf3322fe367fac228d7fcfe9fdf75c872d47208ce8a771c329b4fa2c077e81bf"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed42/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed42/results.csv",
+      "sha256": "a7b5cde253434da2b342c9b861124514ffda41f6cb7ba02d640b76d7c073732b"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed42/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed42/run.json",
+      "sha256": "910964a07deead23b719d1134601da725c7a28f851896f0ebc2217c921f68ce6"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed42/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed42/training.log.gz",
+      "sha256": "5fea515481cfd6d0a7d8ed503c6e3edec060b24fa8ccada94bc3bf68091053a3"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed43/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed43/args.yaml",
+      "sha256": "1c2f95afa77b403405f42e59535b25c11bc3c3efe9e1cfd403670f94cd10ec64"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed43/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed43/gate-history.json",
+      "sha256": "5fc9cf7a674af5a08a84d17343f1116f3f2ecfc53cb3848f55cf69ca2f62edc5"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed43/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed43/results.csv",
+      "sha256": "9ba3b8231f9227b1f0201d5f46aad82b1a8190fe08771eeee4623dce3d8b8dfd"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed43/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed43/run.json",
+      "sha256": "039eeff4e6f65900da08eaf1e43c48416c05cdc75fd5c822a11e946bad652164"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed43/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed43/training.log.gz",
+      "sha256": "5483ce97052f85f725ed442ebc4c1b59f269769df97b74d4e1eb8790309e1ecc"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed44/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed44/args.yaml",
+      "sha256": "1a0905e3cdd0a88822878e4758e8101cb196e6b0c462c142f9adfb04ee6b4c1f"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed44/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed44/gate-history.json",
+      "sha256": "c818ae44a0be0a2fe76feb5f97d80cf4e48f9fbe82d57170c873cec55612839e"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed44/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed44/results.csv",
+      "sha256": "9815d7a3c4d2c2dac7c1bc2e1f2e5e45a66aa9e48d6a7324904817b094052d3e"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed44/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed44/run.json",
+      "sha256": "a5013ba18b518620ed588c2a4418f4df5048560bab2776b0586aefd060506d80"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e3_seed44/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e3_seed44/training.log.gz",
+      "sha256": "63dc0c8f76f8c4f7e9823761b73b7c38fc051f97d31d0e941d73b7f7db0d55bc"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed42/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed42/args.yaml",
+      "sha256": "01857d9f28408942543d52f816d40eb46455429c3fd1d5384da16cac92ae1b5e"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed42/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed42/gate-history.json",
+      "sha256": "dfa2ebab9ed2c76d4fcadf9a1eace6645b6effae1a012c59f657ba163918e1ad"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed42/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed42/results.csv",
+      "sha256": "6751f2655077d547211d7a02de57dda442f64ac4c7599b70290f0f676e7b6d11"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed42/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed42/run.json",
+      "sha256": "75c3a22bfcfc1f2baf738686f979c2e13cab9e00889ef9942a0187f83a7b5aee"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed42/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed42/training.log.gz",
+      "sha256": "0c8504f72dbb474da74a0c4c3d6510d9947c26bb92955bf473696f8fbba78585"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed43/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed43/args.yaml",
+      "sha256": "a95cf623d25a2f5b4b0f5a902d5ad8168ddbe4ccc733b988047a0b24eb533826"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed43/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed43/gate-history.json",
+      "sha256": "4d6168e75609634fdd32ad0e97cb0487877dfef34a64b137ada8c1e199c2a805"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed43/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed43/results.csv",
+      "sha256": "047b9fde9c4ab39a6dbbd7bf5153ec04c836809c6d988590aac38c6e72977db8"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed43/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed43/run.json",
+      "sha256": "9ed5611094090911f8ec53885a9689586e4e563c99141176971e26fcd724a127"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed43/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed43/training.log.gz",
+      "sha256": "e4585ba53e00eb1676cb4886512f30a15a3187ace4d39b8244672e4ae7a353e7"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed44/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed44/args.yaml",
+      "sha256": "1d8741c6fe8cf7cfa30621e0cf14f23ac674ced5464cdfeafd3e4486c3af101f"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed44/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed44/gate-history.json",
+      "sha256": "89cee7e8403b385678c54fc9eda95300b9184d963cc4029ca1ec9dc2b647be29"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed44/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed44/results.csv",
+      "sha256": "fdae297b3a341631c421cf52fd8d49efd19aa99d136b838140100c59e1ffe610"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed44/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed44/run.json",
+      "sha256": "e130db1548c3b51c80d092905738706f5cf0b8e472edfd947cd50e69c94ca321"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_lr1e4_seed44/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_lr1e4_seed44/training.log.gz",
+      "sha256": "52ebe05428c514e0434bb7ddac052c217cfe01e78a87d4bb4b2385b740dceb32"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed42/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed42/args.yaml",
+      "sha256": "91c10c8c23591b2458dc888388a76d9e32bc619fd1b6310373824d70c83b3933"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed42/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed42/gate-history.json",
+      "sha256": "95b81238bcdd68349273f4e35145bc18948975766076951966289b2e91bac901"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed42/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed42/results.csv",
+      "sha256": "20df51d5d4f02050a12eb7b30eba2dfeb9d87c4d5106e419376197375a45a752"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed42/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed42/run.json",
+      "sha256": "5e72f8b736f0ae2a6097017087815050de7f5f4d93c713f358e784bb32aaedf0"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed42/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed42/training.log.gz",
+      "sha256": "80365ca0c3a9b2b9a371e723427889ace920b0270a916969b6222aa97ec41aa5"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed43/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed43/args.yaml",
+      "sha256": "0d80fe203585a635bdf0a3ef9328c80407610572a16dd173a969b5bde9c46dfa"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed43/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed43/gate-history.json",
+      "sha256": "2beb6b100a1a30918871945771013c7958155e975210ab20916b47ce79025f6a"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed43/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed43/results.csv",
+      "sha256": "0e2a9a28e4c8d27733af05864f20ed97c6026b4bb5eb6f8253138f69ea157bc5"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed43/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed43/run.json",
+      "sha256": "cceb455606d9cc6460d28e22f49bd331d8392aa99767dd7d98e44f35ca8ae9c5"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed43/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed43/training.log.gz",
+      "sha256": "4509b6b19917bcd6db8dad966b1d987773197da9c45a4bd6ff96b5e3e638a290"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed44/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed44/args.yaml",
+      "sha256": "a39b199bfed3b5f7804a1d79546a4f5345010f1dd28a7422e5704ed7d230fdea"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed44/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed44/gate-history.json",
+      "sha256": "b5e1a4b0834a8833f888f99a4a52169c14e00f34671252dda228bb22f7e83d9d"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed44/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed44/results.csv",
+      "sha256": "c3be3e099f9a0edc4cb5e729a809104274e40deda140b01661d59bd094aff349"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed44/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed44/run.json",
+      "sha256": "dca83ff35cdef319acc58bdb2aa7a269762bc91e186be7a7667816d82154ed4f"
+    },
+    {
+      "old_path": "artifacts/stage34/training/pretrained_seed44/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/pretrained_seed44/training.log.gz",
+      "sha256": "b46df8f933768a15087e8934201ef2a464a2f2a05bf8168951d62a7470f90809"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed42/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed42/args.yaml",
+      "sha256": "ea5f8c5c91b637bd9f7dab6a28af69592ff7092c9b1629ea66195b4f251f6b67"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed42/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed42/gate-history.json",
+      "sha256": "edf4d70f13d37b5115ce5d45834189a1a0b81077f4909865b4701c3309e085aa"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed42/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed42/results.csv",
+      "sha256": "0e62192ed8f65a13417ded252b6d2bc48bee5f99b21e6831ad1d09e31705ad19"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed42/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed42/run.json",
+      "sha256": "7411f01e77afe396ed6b95ccb2a3c712022556e55a0522f1d0b79bee5c8b33fa"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed42/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed42/training.log.gz",
+      "sha256": "d966265f1078f46fc46a09f87cdfa73e9001de29241795d784ac53850683dd98"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed43/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed43/args.yaml",
+      "sha256": "67b25a75c644171107ce86a5e71046c66998b79b571d96f2ffea1a764eee51e2"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed43/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed43/gate-history.json",
+      "sha256": "edf4d70f13d37b5115ce5d45834189a1a0b81077f4909865b4701c3309e085aa"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed43/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed43/results.csv",
+      "sha256": "433fa606bfae32a77a89657ec48e26515b66daaa4aa9c4bd935917adb095104b"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed43/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed43/run.json",
+      "sha256": "ecd55ede6cb85e4867e058ee3ec0cb2308b1ff898d6baf423db9e9300f67155e"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed43/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed43/training.log.gz",
+      "sha256": "dc0b07d33d518ea3a40fcd63a7c74fa59433406268f2a382c13519aebb69b70f"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed44/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed44/args.yaml",
+      "sha256": "5bdd9dc9c6b9ddef7071a978168c3214098aaf3c9d7cdefb1c2a4c99d69c37d2"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed44/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed44/gate-history.json",
+      "sha256": "edf4d70f13d37b5115ce5d45834189a1a0b81077f4909865b4701c3309e085aa"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed44/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed44/results.csv",
+      "sha256": "9c2d9e5081019bad5fb04328f90a4918e6ce4dc0770cb25e523b27b7e29dfd35"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed44/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed44/run.json",
+      "sha256": "4ac9ebba4d63e84838ed2e733580f8c8a0fceba394aa81d6f8dc33dc01188e7e"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_no_fullpad_seed44/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_no_fullpad_seed44/training.log.gz",
+      "sha256": "2a26a823948deb9eb7c830c63dafc1408fb658b64aa4b495e4d97052e58d0517"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed42/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed42/args.yaml",
+      "sha256": "bcc5651a1de2f44abde9962303697289402bf41945511a93ce1c323de8dc50b0"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed42/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed42/gate-history.json",
+      "sha256": "a72735a3f1fa83c975c9d3e22edf442f22ee8849e37965f608de091ab58d315a"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed42/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed42/results.csv",
+      "sha256": "b0b76841805c151434bfa499f1a13adc6ad0b3ac16caf316a3aca8fb72cc8c32"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed42/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed42/run.json",
+      "sha256": "81d0346c6d225a02e72a3d86baaa67f8eea1ffa160accf578bfe39c7856b91df"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed42/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed42/training.log.gz",
+      "sha256": "3365464d3ed999a3be6a6b7c503b14f62329cbb07c572c527981cf98863c56a5"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed43/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed43/args.yaml",
+      "sha256": "756f8d913664205b4554ef18479b4948a909ccd585b23ce17b17a8c639d5375e"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed43/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed43/gate-history.json",
+      "sha256": "285d96ddf2118b4869a35574807c17021ff5de1ab0691397eca899400db6ee09"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed43/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed43/results.csv",
+      "sha256": "4c8000d9c062c456bd2a068dfe0e2cc7e4837ceacf6424e1c365b12854fff985"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed43/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed43/run.json",
+      "sha256": "e3340ee47c0de72f88740f3ec855b069420f974448721fdc40887a5ad5cd4f8b"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed43/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed43/training.log.gz",
+      "sha256": "aa5ca6cafb24d52d20af66cf23949c82d2620ece51a7cb30cfa9634aa54d225e"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed44/args.yaml",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed44/args.yaml",
+      "sha256": "d84d2a0d7613ecb311bbfef89988db29d192702e3cd7d26e3ac6297fde7d7c63"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed44/gate-history.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed44/gate-history.json",
+      "sha256": "1d8baff5b66fc24f82eb9c6c3427788b348482f8e0a203f5fa177864b20b7c04"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed44/results.csv",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed44/results.csv",
+      "sha256": "7448fc5a7791133453d88c1c2e4e8dfc5681c4766aebc74b9970781964ad33c4"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed44/run.json",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed44/run.json",
+      "sha256": "84d29e8bb39ccb3eeb4c0d0712d8b0b43843f831f5246cc0313fc50feaba1edc"
+    },
+    {
+      "old_path": "artifacts/stage34/training/scratch_seed44/training.log.gz",
+      "new_path": "projects/yolov13/artifacts/stage34/training/scratch_seed44/training.log.gz",
+      "sha256": "c8431e56f158a7a0f7372a9ef260acde405334c611914b1b0ad687a791e54655"
+    },
+    {
+      "old_path": "configs/round3.json",
+      "new_path": "projects/yolov13/configs/round3.json",
+      "sha256": "5960eff88b1bb4a9affd7d2d545cfc649b242df85d28397b788fbbd3f49494a3"
+    },
+    {
+      "old_path": "configs/stage34-followup.json",
+      "new_path": "projects/yolov13/configs/stage34-followup.json",
+      "sha256": "d45688a78d338057640a59d355dc5de9f48fbc6a9d88e75d2aa00caf72720e96"
+    },
+    {
+      "old_path": "configs/stage34.json",
+      "new_path": "projects/yolov13/configs/stage34.json",
+      "sha256": "7e40c8e490dba04f7f66c2021ae13e91e50c31712a6242c20f20e8fcafe5ff89"
+    },
+    {
+      "old_path": "lab/__init__.py",
+      "new_path": "projects/yolov13/lab/__init__.py",
+      "sha256": "fb19c4b5b3df302dc03fdee182d2a36f2e812df09f0d0a711da05e78612aa24d"
+    },
+    {
+      "old_path": "lab/attention.py",
+      "new_path": "projects/yolov13/lab/attention.py",
+      "sha256": "9667ea1cd024a4de3faa1e5b53ee67d366ef8ca4d1afa1f8f734bd4ce414bf30"
+    },
+    {
+      "old_path": "lab/evaluation_cache.py",
+      "new_path": "projects/yolov13/lab/evaluation_cache.py",
+      "sha256": "850fe164d3cc51d8d4ba374585adedd6533cea5984de23c9636d9eec136c5266"
+    },
+    {
+      "old_path": "lab/trainer.py",
+      "new_path": "projects/yolov13/lab/trainer.py",
+      "sha256": "b0819c4b68468576b8a31095fb81982801a8a326f0f4a43c5011724cdff88073"
+    },
+    {
+      "old_path": "requirements-lock.txt",
+      "new_path": "projects/yolov13/requirements-lock.txt",
+      "sha256": "c93f935c1a23e70ccaa42b143974304bced22bd2ed2c0a079f49cae1ce226a2b"
+    },
+    {
+      "old_path": "requirements.txt",
+      "new_path": "projects/yolov13/requirements.txt",
+      "sha256": "02f4649129f3d5d555fa9235d93d82e0aeeff2beaef2579da6355cce9474d30b"
+    },
+    {
+      "old_path": "scripts/audit_round3.py",
+      "new_path": "projects/yolov13/scripts/audit_round3.py",
+      "sha256": "c30be4373afd071b12e20c435d50a42424d51472093f8749b6ee50e813f0f091"
+    },
+    {
+      "old_path": "scripts/audit_stage34.py",
+      "new_path": "projects/yolov13/scripts/audit_stage34.py",
+      "sha256": "3d730d07825454b2c7821412b4a5fd219e2204b010773a05b0f7ace5ffd97b65"
+    },
+    {
+      "old_path": "scripts/download.py",
+      "new_path": "projects/yolov13/scripts/download.py",
+      "sha256": "9d3ee93e4cfa18a98850de0b3f5f5ec81b4c9a23277afe05d7758337b108b1c8"
+    },
+    {
+      "old_path": "scripts/download_checkpoints.py",
+      "new_path": "projects/yolov13/scripts/download_checkpoints.py",
+      "sha256": "79001bd8b20687315fdaf7f10930f392e3952e0446758be42da4f138fc20dd43"
+    },
+    {
+      "old_path": "scripts/environment.py",
+      "new_path": "projects/yolov13/scripts/environment.py",
+      "sha256": "fdb005f79ae428f593d75f28f8652958cc6c60e57d292d4bfa29a8201cfc15b0"
+    },
+    {
+      "old_path": "scripts/evaluation_identity.py",
+      "new_path": "projects/yolov13/scripts/evaluation_identity.py",
+      "sha256": "3f14924e83aa9228c734eb6df4133dca9964cf8f1d5a3d5811c0cd35d5db741e"
+    },
+    {
+      "old_path": "scripts/experiment_utils.py",
+      "new_path": "projects/yolov13/scripts/experiment_utils.py",
+      "sha256": "9f6d4599ddb5208789e90cf24fbab4df12bf0d87340e3c582dc7b6b847966257"
+    },
+    {
+      "old_path": "scripts/inspect_model.py",
+      "new_path": "projects/yolov13/scripts/inspect_model.py",
+      "sha256": "e238a62bbcdf2bf92c6d76f10b4b4451856469e4e551d021d1b803d0a3e641ec"
+    },
+    {
+      "old_path": "scripts/overfit_diagnostic.py",
+      "new_path": "projects/yolov13/scripts/overfit_diagnostic.py",
+      "sha256": "264d2f20ebfadfcf1409158d0d921f45ddffe53974107006d9af4679db02ea59"
+    },
+    {
+      "old_path": "scripts/plot_round3.py",
+      "new_path": "projects/yolov13/scripts/plot_round3.py",
+      "sha256": "8794c08a1e869904c923c6ec40617a19f536a615e0913e20b7035827d79fbf69"
+    },
+    {
+      "old_path": "scripts/predict_optimized.py",
+      "new_path": "projects/yolov13/scripts/predict_optimized.py",
+      "sha256": "262481c185bb3179ba3cd6b85f6a1be23ba1dc85faa7be851107a2cb513b2eee"
+    },
+    {
+      "old_path": "scripts/prepare_data.py",
+      "new_path": "projects/yolov13/scripts/prepare_data.py",
+      "sha256": "6ff9e7359cbaa5cbaadf03de249737af55b5c57bee3d064cb776a4978c493148"
+    },
+    {
+      "old_path": "scripts/prepare_full_validation.py",
+      "new_path": "projects/yolov13/scripts/prepare_full_validation.py",
+      "sha256": "142e89c5b8093afc88bfca756ee8ac8863e951ca3e53ea3b63882b94adeead33"
+    },
+    {
+      "old_path": "scripts/prepare_stage34.py",
+      "new_path": "projects/yolov13/scripts/prepare_stage34.py",
+      "sha256": "b76b912626254d403fca4c1e861a78a63a182290ada3f7eec287e33bf3bc65f4"
+    },
+    {
+      "old_path": "scripts/probe_overfit_assignment.py",
+      "new_path": "projects/yolov13/scripts/probe_overfit_assignment.py",
+      "sha256": "4c6954b321dbf9fdfb8e25efdfa0c223143ea7627d46fd2ebce85a53c94a0519"
+    },
+    {
+      "old_path": "scripts/probe_overfit_bn.py",
+      "new_path": "projects/yolov13/scripts/probe_overfit_bn.py",
+      "sha256": "67c244f5c29f8f86afca0e83c8f20a4f3b5975604b3d6cd4aa7b71c78c5b610c"
+    },
+    {
+      "old_path": "scripts/probe_overfit_preprocessing.py",
+      "new_path": "projects/yolov13/scripts/probe_overfit_preprocessing.py",
+      "sha256": "5f00a0cf1c41f7f560225cb3cbbbeb23c7f1babe449b059946035a992c3376b8"
+    },
+    {
+      "old_path": "scripts/recompute_metrics.py",
+      "new_path": "projects/yolov13/scripts/recompute_metrics.py",
+      "sha256": "c74d40ce08a8209612d4c35fb47093a1c28d7464ea0f9f2eebf7481240eb09c7"
+    },
+    {
+      "old_path": "scripts/run_gate_intervention.py",
+      "new_path": "projects/yolov13/scripts/run_gate_intervention.py",
+      "sha256": "6268dcbb65432f849a3ae7a17e1708715de395c5860535d146f653d1ae994455"
+    },
+    {
+      "old_path": "scripts/run_optimization.py",
+      "new_path": "projects/yolov13/scripts/run_optimization.py",
+      "sha256": "e16eabe7caaef9e039b5d7e36f1a35547e7b3f004cab91c534133f5d0c6eead1"
+    },
+    {
+      "old_path": "scripts/run_stage34_evaluations.py",
+      "new_path": "projects/yolov13/scripts/run_stage34_evaluations.py",
+      "sha256": "b7ce0f8713db10f94f273ef2557c9e3d944f1d2623def8f5124a15c637ad0abd"
+    },
+    {
+      "old_path": "scripts/run_training_matrix.py",
+      "new_path": "projects/yolov13/scripts/run_training_matrix.py",
+      "sha256": "f16f5e2898b57544a4a98368b62e3a15d7dcf569fd512fc25503ddc964fd4793"
+    },
+    {
+      "old_path": "scripts/summarize_stage34.py",
+      "new_path": "projects/yolov13/scripts/summarize_stage34.py",
+      "sha256": "035823b18b5c2dfaa8382911022a01fd385c0befc2bf2ab87ad79611fdeb9f89"
+    },
+    {
+      "old_path": "scripts/train_experiment.py",
+      "new_path": "projects/yolov13/scripts/train_experiment.py",
+      "sha256": "4d516f4f1fe580e1e6462e7e5e72f8188925f61a9c57c4e62e8b5af52adc0473"
+    },
+    {
+      "old_path": "scripts/validate.py",
+      "new_path": "projects/yolov13/scripts/validate.py",
+      "sha256": "1b5132cd3d6812c57c88081bbc94814126b49bced59ddb895d24ee21778c37a3"
+    },
+    {
+      "old_path": "scripts/validate_full.py",
+      "new_path": "projects/yolov13/scripts/validate_full.py",
+      "sha256": "a559d996d0f566d0656de75ecab9613b6cdc94818dc1171bcb072a4cda69af46"
+    },
+    {
+      "old_path": "tests/conftest.py",
+      "new_path": "projects/yolov13/tests/conftest.py",
+      "sha256": "a55ec1c9a78a402d53614cc87c277b2e4023b555a5e2c9cd962599b1a5a13097"
+    },
+    {
+      "old_path": "tests/test_architecture.py",
+      "new_path": "projects/yolov13/tests/test_architecture.py",
+      "sha256": "bb48afb72836e9a0f0903e2eafb598d1f0993686d516b29d29002e4cf3dc4e58"
+    },
+    {
+      "old_path": "tests/test_evaluation_cache.py",
+      "new_path": "projects/yolov13/tests/test_evaluation_cache.py",
+      "sha256": "ed781df840ea065a95ff367a2905247c5bad7499dcfb423d352646f2e519a5d9"
+    },
+    {
+      "old_path": "tests/test_evaluation_identity.py",
+      "new_path": "projects/yolov13/tests/test_evaluation_identity.py",
+      "sha256": "40715180d8e8eeb6d065c1fe5d22bca276262c73c85b566654d2c61223c090a6"
+    },
+    {
+      "old_path": "tests/test_loader_seed.py",
+      "new_path": "projects/yolov13/tests/test_loader_seed.py",
+      "sha256": "098d6737da7aaa582a920aaa55e5703b72b5958e77e2e17553b0c7d99914589b"
+    },
+    {
+      "old_path": "tests/test_sdpa.py",
+      "new_path": "projects/yolov13/tests/test_sdpa.py",
+      "sha256": "59b632cef3bcb5b3344c5b860827b571bd46be39448e0699874d248639e6f7c5"
+    }
+  ]
+}

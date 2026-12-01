@@ -11,3 +11,10 @@ runs/
 *.engine
 *.zip
 *.cache
+
+# Local aliases retained when migrating the original single-project checkout.
+/.venv
+/data
+/weights
+/runs
+/third_party
