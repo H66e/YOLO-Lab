@@ -1,0 +1,37 @@
+{
+  "registered_date": "2026-12-01",
+  "train_dataset": "COCO128 from train2017, training use only",
+  "development_images": 64,
+  "development_seed": 20261201,
+  "report_images": "unchanged stage-2 val2017 128-image manifest",
+  "seeds": [42, 43, 44],
+  "variants": ["scratch", "pretrained", "scratch_no_fullpad"],
+  "train": {
+    "epochs": 30, "imgsz": 320, "batch": 16, "nbs": 16,
+    "optimizer": "SGD", "lr0": 0.01, "lrf": 0.01,
+    "momentum": 0.937, "weight_decay": 0.0005,
+    "warmup_epochs": 0.0, "cos_lr": false,
+    "mosaic": 1.0, "close_mosaic": 5, "mixup": 0.0,
+    "copy_paste": 0.0, "scale": 0.5, "fliplr": 0.5,
+    "amp": false, "deterministic": true, "workers": 2,
+    "device": "0", "patience": 0, "cache": false,
+    "plots": false, "save": true, "val": true
+  },
+  "fullpad_layers": [12, 13, 14, 18, 23, 27, 31],
+  "checkpoint_selection": "best framework AP50:95 on development split; never report split",
+  "training_report_imgsz": 320,
+  "optimization": {
+    "weights": "unchanged official pretrained YOLOv13-N",
+    "candidates": [
+      {"name": "manual_fp32_640", "backend": "manual", "half": false, "imgsz": 640},
+      {"name": "sdpa_fp32_640", "backend": "sdpa", "half": false, "imgsz": 640},
+      {"name": "manual_fp16_640", "backend": "manual", "half": true, "imgsz": 640},
+      {"name": "sdpa_fp16_640", "backend": "sdpa", "half": true, "imgsz": 640},
+      {"name": "sdpa_fp16_320", "backend": "sdpa", "half": true, "imgsz": 320}
+    ],
+    "selection": "fastest median forward latency among candidates with dev AP drop <= 0.2 percentage points and speedup >= 5%; otherwise retain baseline",
+    "batch": 1, "warmup_iterations": 20, "iterations_per_round": 50,
+    "rounds": 5, "round_order_seed": 20261201,
+    "latency_scope": "synchronized wall-clock, fused network forward including decoding, excluding image IO/preprocess/NMS"
+  }
+}
