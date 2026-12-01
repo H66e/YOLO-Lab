@@ -52,4 +52,3 @@ python scripts/recompute_metrics.py
 - 论文：[YOLOv13: Real-Time Object Detection with Hypergraph-Enhanced Adaptive Visual Perception](https://arxiv.org/abs/2506.17733)，Lei 等，2025。
 - 官方源码固定为 `73289949533efac82bb5f72ec19b746618656bd2`，通过 `third_party/yolov13` 子模块引用并保留 AGPL-3.0。
 - 原有根目录 MIT LICENSE 仅覆盖独立实验辅助代码，不改变上游或 COCO 照片的许可。图片归属见 [ATTRIBUTION](artifacts/figures/ATTRIBUTION.md)。
-- 项目使用 AI 编程助手协助实现、执行与整理；实验和提交按真实执行记录，不构造研究天数、身份经历或未运行结果。
