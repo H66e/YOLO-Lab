@@ -42,7 +42,7 @@ python scripts/audit_stage34.py
 
 优化使用原始官方权重，而非新训练权重。5 个条件均使用相同 GPU、固定 batch=1，随机顺序测量 5 轮，每轮先预热 20 次，再计时 50 次；不在有其他 GPU 计算任务时计时。脚本输出所有时延样本，测量不含 IO、图像预处理和 NMS。
 
-已有同一权重的精度结果会复用；计时重新测量。若要重新生成全部精度预测，可先把 `artifacts/stage34/evaluations/` 移入一个本地归档目录。优化选择标准在 `configs/stage34.json` 中登记，不根据报告集改变标准。
+当前版本只有完整指纹和输出校验都通过的精度缓存才会复用；计时重新测量。旧版已发布记录需用 `--refresh-cache` 明确归档后重跑，详见下方缓存规则。优化选择标准在 `configs/stage34.json` 中登记，不根据报告集改变标准。
 
 `run_gate_intervention.py` 只关闭官方已训练权重的门控；它不是重新训练消融。训练消融对应 `scratch_no_fullpad` 的三次正式运行。
 
@@ -67,3 +67,7 @@ python scripts/predict_optimized.py /absolute/path/to/image.jpg
 该入口使用 SDPA、FP32、640 输入，结果保存到新的 `runs/optimized/prediction*` 目录。包装器在调用结束后恢复上游 forward，不改子模块源码。
 
 GPU 型号、驱动和 PyTorch kernel 选择可能改变速度与细微数值；三个种子的波动也不是充分的统计显著性证据。复跑时保留新环境和原始结果，不要求跨平台逐位相同。
+
+## 后续版本的评价缓存规则
+
+下一轮将缓存改为实际权重、图像、标签、标注、参数、实现和环境的内容指纹，并校验预测与指标文件。旧版阶段 3、4 记录没有新完成标记，仍可审计，但不能作为新格式缓存命中。若需要在相同运行名下重新评价，给 `run_stage34_evaluations.py`、`run_optimization.py`、`run_gate_intervention.py` 增加 `--refresh-cache`；旧目录会先移入 `evaluations/archive/`。已经验证的同条件缓存可正常命中，不会再次推理。

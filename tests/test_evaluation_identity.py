@@ -25,9 +25,11 @@ def test_actual_bytes_invalidate_identity_even_with_unchanged_names_and_sizes(tm
     assert fingerprint(before)!=fingerprint(actual_dataset_identity(config,'val',annotation))
 
 
-def test_yaml_integer_class_keys_survive_cache_json_roundtrip(tmp_path):
+@pytest.mark.parametrize("names",["[a]","{0: a}",'{"0": a}'])
+def test_yaml_integer_class_keys_survive_cache_json_roundtrip(tmp_path,names):
     config,annotation,_,_=dataset(tmp_path)
-    config.write_text(config.read_text().replace('"names": {"0": "a"}', '"names": ["a"]'))
+    original=json.loads(config.read_text())
+    config.write_text(f"path: {original['path']}\nval: {original['val']}\nnames: {names}\n")
     identity=actual_dataset_identity(config,'val',annotation)
     assert json.loads(json.dumps(identity))==identity
     assert identity['names']=={'0':'a'}
