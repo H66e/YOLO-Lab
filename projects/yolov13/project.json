@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "yolov13",
+  "title": "YOLOv13 复现与诊断",
+  "kind": "reproduction",
+  "status": "active",
+  "summary": "官方权重完整 COCO 验证完成；短预算训练与消融已记录；全 COCO 从零训练未完成。",
+  "python": "3.11",
+  "upstream": {
+    "path": "third_party/yolov13",
+    "url": "https://github.com/iMoonLab/yolov13.git",
+    "commit": "73289949533efac82bb5f72ec19b746618656bd2"
+  },
+  "entrypoints": {
+    "predict": "scripts/predict_optimized.py",
+    "validate-full": "scripts/validate_full.py",
+    "audit-round3": "scripts/audit_round3.py",
+    "audit-stage34": "scripts/audit_stage34.py",
+    "download-checkpoints": "scripts/download_checkpoints.py",
+    "train-matrix": "scripts/run_training_matrix.py"
+  },
+  "tests": ["-m", "pytest", "-q"],
+  "evidence": ["artifacts/round3/summary.json", "artifacts/round3/audit.json"],
+  "depends_on": []
+}

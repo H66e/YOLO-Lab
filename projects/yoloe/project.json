@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "yoloe",
+  "title": "YOLOE 复现预留",
+  "kind": "reproduction",
+  "status": "planned",
+  "summary": "等待明确开始指令；尚未选定论文版本、获取实现、安装环境或运行实验。",
+  "entrypoints": {},
+  "tests": [],
+  "evidence": [],
+  "depends_on": []
+}
