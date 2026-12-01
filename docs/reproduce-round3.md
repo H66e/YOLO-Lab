@@ -33,7 +33,7 @@ python scripts/probe_overfit_assignment.py
 python scripts/plot_round3.py
 ```
 
-重新运行前，还应归档已有 `runs/round3-overfit/`，因为诊断脚本通过固定路径读取本次 `scratch8/weights/last.pt`。仅需要重复事后检查时，可以下载本轮 Release 的最终权重，并放回该路径，核对 `overfit/run.json` 中的 SHA-256，再只归档相应检查的结果目录。
+重新运行前，还应归档已有 `runs/round3-overfit/`，因为诊断脚本通过固定路径读取本次 `scratch8/weights/last.pt`。仅需要重复事后检查时，先执行 `python scripts/download_checkpoints.py --stage round3` 下载本轮 Release 的最终权重；脚本按清单核对 SHA-256 并放回原路径，再只归档相应检查的结果目录。
 
 首轮是预登记实验；几何、BN、分配快照是观察到失败后才追加的检查。最后权重固定，不挑 best epoch。8 张图同时用于训练和评价，所以所有 AP 都是同图记忆指标，不能放入泛化对比表。原始诊断未通过，事后检查也不能回写成成功。
 

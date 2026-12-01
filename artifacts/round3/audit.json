@@ -1,0 +1,28 @@
+{
+  "audited_at": "2026-12-01T13:57:27.309490+08:00",
+  "status": "passed",
+  "actual_image_and_label_pairs_checked": 5000,
+  "full_evaluations": [
+    {
+      "backend": "manual",
+      "count": 5000,
+      "max_metric_error": 0.0,
+      "max_per_class_error": 0.0,
+      "prediction_count": 772745,
+      "cache_payload_integrity": true
+    },
+    {
+      "backend": "sdpa",
+      "count": 5000,
+      "max_metric_error": 0.0,
+      "max_per_class_error": 0.0,
+      "prediction_count": 772732,
+      "cache_payload_integrity": true
+    }
+  ],
+  "tiny_training_steps": 1000,
+  "tiny_diagnostic_passed": false,
+  "same_pixel_geometry_check": true,
+  "bn_parameters_unchanged": true,
+  "scope": "audits archived evidence; cache replay from current runtime recorded separately"
+}

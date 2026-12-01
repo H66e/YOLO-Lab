@@ -1,0 +1,10 @@
+[
+  {
+    "name": "overfit_scratch8_last.pt",
+    "source_path": "runs/round3-overfit/scratch8/weights/last.pt",
+    "size_bytes": 5564367,
+    "sha256": "89e0e9f49e02489a11a192f0c47774023396a4de6dd148fb373376819fc6bb4e",
+    "url": "https://github.com/H66e/YOLO-Lab/releases/download/v0.3.0-round3/overfit_scratch8_last.pt",
+    "scope": "8 training images; final checkpoint after 1000 steps; failed memorization criterion; not for deployment"
+  }
+]

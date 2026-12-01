@@ -9,8 +9,9 @@ ROOT=Path(__file__).resolve().parents[1]
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--name',default='all',help='Variant_seedNN without .pt, or all')
+    p.add_argument('--stage',choices=['stage34','round3'],default='stage34')
     a=p.parse_args()
-    entries=json.loads((ROOT/'artifacts/stage34/checkpoint-manifest.json').read_text())
+    entries=json.loads((ROOT/'artifacts'/a.stage/'checkpoint-manifest.json').read_text())
     chosen=[e for e in entries if a.name=='all' or e['name']==a.name+'.pt']
     if not chosen:
         raise SystemExit('No matching checkpoint name in manifest')

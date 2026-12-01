@@ -1,0 +1,15 @@
+{
+  "full_images": 5000,
+  "manual_AP": 0.41592780993656586,
+  "sdpa_AP": 0.4159345962386686,
+  "difference_percentage_points": 0.0006786302102712582,
+  "tolerance_percentage_points": 0.2,
+  "equivalence_passed": true,
+  "real_cache_replay": {
+    "manual": true,
+    "sdpa": true
+  },
+  "tests_passed": 28,
+  "tiny_diagnostic_passed": false,
+  "full_COCO_training_completed": false
+}
