@@ -1,0 +1,179 @@
+{
+  "limits": {
+    "gpu_process_seconds": 14400,
+    "managed_output_bytes": 800000000,
+    "total_incremental_disk_limit_bytes": 1000000000
+  },
+  "jobs": [
+    {
+      "name": "tiny-seed42-320",
+      "command": [
+        ".venv/bin/python",
+        "scripts/trace_tiny_training.py",
+        "--seed",
+        "42",
+        "--imgsz",
+        "320"
+      ],
+      "started_at": "2026-12-01T15:21:24.696439+08:00",
+      "status": "completed",
+      "seconds": 350.1311275429998,
+      "finished_at": "2026-12-01T15:27:14.827677+08:00",
+      "returncode": 0,
+      "stop_reason": null,
+      "peak_managed_bytes": 33435356
+    },
+    {
+      "name": "tiny-seed42-640",
+      "command": [
+        ".venv/bin/python",
+        "scripts/trace_tiny_training.py",
+        "--seed",
+        "42",
+        "--imgsz",
+        "640"
+      ],
+      "started_at": "2026-12-01T15:28:19.229273+08:00",
+      "status": "completed",
+      "seconds": 434.21146230200065,
+      "finished_at": "2026-12-01T15:35:33.440933+08:00",
+      "returncode": 0,
+      "stop_reason": null,
+      "peak_managed_bytes": 45616155
+    },
+    {
+      "name": "tiny-seed43-320",
+      "command": [
+        ".venv/bin/python",
+        "scripts/trace_tiny_training.py",
+        "--seed",
+        "43",
+        "--imgsz",
+        "320"
+      ],
+      "started_at": "2026-12-01T15:35:33.498794+08:00",
+      "status": "completed",
+      "seconds": 360.2295914000006,
+      "finished_at": "2026-12-01T15:41:33.728578+08:00",
+      "returncode": 0,
+      "stop_reason": null,
+      "peak_managed_bytes": 57567733
+    },
+    {
+      "name": "tiny-seed43-640",
+      "command": [
+        ".venv/bin/python",
+        "scripts/trace_tiny_training.py",
+        "--seed",
+        "43",
+        "--imgsz",
+        "640"
+      ],
+      "started_at": "2026-12-01T15:41:33.777628+08:00",
+      "status": "completed",
+      "seconds": 424.36050100600005,
+      "finished_at": "2026-12-01T15:48:38.138354+08:00",
+      "returncode": 0,
+      "stop_reason": null,
+      "peak_managed_bytes": 69673512
+    },
+    {
+      "name": "tiny-seed44-320",
+      "command": [
+        ".venv/bin/python",
+        "scripts/trace_tiny_training.py",
+        "--seed",
+        "44",
+        "--imgsz",
+        "320"
+      ],
+      "started_at": "2026-12-01T15:48:38.195606+08:00",
+      "status": "completed",
+      "seconds": 360.35064870899987,
+      "finished_at": "2026-12-01T15:54:38.546473+08:00",
+      "returncode": 0,
+      "stop_reason": null,
+      "peak_managed_bytes": 81687690
+    },
+    {
+      "name": "tiny-seed44-640",
+      "command": [
+        ".venv/bin/python",
+        "scripts/trace_tiny_training.py",
+        "--seed",
+        "44",
+        "--imgsz",
+        "640"
+      ],
+      "started_at": "2026-12-01T15:54:38.597230+08:00",
+      "status": "completed",
+      "seconds": 430.474872716999,
+      "finished_at": "2026-12-01T16:01:49.072324+08:00",
+      "returncode": 0,
+      "stop_reason": null,
+      "peak_managed_bytes": 93775080
+    },
+    {
+      "name": "e2e",
+      "command": [
+        ".venv/bin/python",
+        "scripts/benchmark_e2e.py"
+      ],
+      "started_at": "2026-12-01T16:01:49.131111+08:00",
+      "status": "completed",
+      "seconds": 22.029666690999875,
+      "finished_at": "2026-12-01T16:02:11.161014+08:00",
+      "returncode": 0,
+      "stop_reason": null,
+      "peak_managed_bytes": 72353307
+    },
+    {
+      "name": "capacity",
+      "command": [
+        ".venv/bin/python",
+        "scripts/probe_training_capacity.py"
+      ],
+      "started_at": "2026-12-01T16:02:11.195425+08:00",
+      "status": "completed",
+      "seconds": 18.02080608200049,
+      "finished_at": "2026-12-01T16:02:29.216468+08:00",
+      "returncode": 0,
+      "stop_reason": null,
+      "peak_managed_bytes": 72441245
+    },
+    {
+      "name": "capacity-scale1024",
+      "command": [
+        ".venv/bin/python",
+        "scripts/probe_training_capacity.py",
+        "--init-scale",
+        "1024",
+        "--name",
+        "capacity-scale1024"
+      ],
+      "started_at": "2026-12-01T16:05:01.919413+08:00",
+      "status": "completed",
+      "seconds": 18.02501021000171,
+      "finished_at": "2026-12-01T16:05:19.944683+08:00",
+      "returncode": 0,
+      "stop_reason": null,
+      "peak_managed_bytes": 73056996
+    },
+    {
+      "name": "photo-replay",
+      "command": [
+        ".venv/bin/python",
+        "scripts/replay_detection_figures.py"
+      ],
+      "started_at": "2026-12-01T16:16:59.099733+08:00",
+      "status": "completed",
+      "seconds": 4.007364379998762,
+      "finished_at": "2026-12-01T16:17:03.107371+08:00",
+      "returncode": 0,
+      "stop_reason": null,
+      "peak_managed_bytes": 107879905
+    }
+  ],
+  "gpu_process_seconds_used": 2421.841051040001,
+  "managed_bytes": 108501486
+}

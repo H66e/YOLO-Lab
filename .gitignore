@@ -18,3 +18,7 @@ runs/
 /weights
 /runs
 /third_party
+
+# Active experiment logs and process lock; completed compressed logs remain evidence.
+/projects/yolov13/artifacts/round4-a/*.log
+/projects/yolov13/artifacts/round4-a/.budget.lock

@@ -1,0 +1,1626 @@
+{
+  "started_at": "2026-12-01T16:05:03.145673+08:00",
+  "config": {
+    "imgsz": 640,
+    "microbatches": [
+      8,
+      16
+    ],
+    "warmup": 10,
+    "measured_steps": 50,
+    "precision": "AMP",
+    "source": "repeat locally available training images for a throughput probe only",
+    "full_dataset_images": 118287,
+    "full_epochs": 600,
+    "interpretation": "conditional compute estimate, not full-COCO training or a promise of wall time"
+  },
+  "init_scale": 1024.0,
+  "runtime": {
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "numpy": "1.26.4",
+      "opencv-python": "4.9.0.80",
+      "scipy": "1.13.1",
+      "pycocotools": "2.0.8",
+      "PyYAML": "6.0.2"
+    },
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "driver": "595.99.02",
+    "threads": 4,
+    "deterministic": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "attention": {
+      "external_flash_attn_version": null,
+      "upstream_flash_attn_enabled": false,
+      "implementations": {
+        "manual": "lab.attention.manual_forward: explicit matmul, input dtype",
+        "sdpa": "lab.attention.sdpa_forward: PyTorch dispatch"
+      },
+      "sdpa_enabled": {
+        "flash_sdp_enabled": true,
+        "mem_efficient_sdp_enabled": true,
+        "math_sdp_enabled": true,
+        "cudnn_sdp_enabled": true
+      },
+      "float32_matmul_precision": "highest"
+    }
+  },
+  "implementation": {
+    "upstream_commit": "73289949533efac82bb5f72ec19b746618656bd2",
+    "source_tree_sha256": "df4028092955bd2ee082bbf44237cbe98b24d8748bc4b0dcd3f0cdc2e42f34c2"
+  },
+  "dataset_manifest_sha256": "3c12b7286049ff119b3867128396b514aa4f134d49c51554a8c6824d61a52a0b",
+  "scope": "128 local COCO128 images, two loader workers, warmed file cache; SGD update every microbatch, FP16 AMP, manual attention",
+  "limitations": [
+    "not full COCO or a convergence experiment",
+    "no EMA, validation, checkpoint writes or distributed communication in timed steps",
+    "no accumulation; a different effective batch changes update cost and optimization",
+    "uniform optimizer weight decay for this capacity probe, not the official grouped training recipe",
+    "thermal and shared-machine conditions can vary over long runs"
+  ],
+  "results": [
+    {
+      "microbatch": 8,
+      "samples": [
+        {
+          "step": 10,
+          "total_ms": 72.661802,
+          "data_wait_ms": 0.173782,
+          "loss": [
+            3.2847635746002197,
+            5.72601842880249,
+            4.224574565887451
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 11,
+          "total_ms": 73.707806,
+          "data_wait_ms": 0.059859,
+          "loss": [
+            3.1717684268951416,
+            5.6016693115234375,
+            4.23157262802124
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 12,
+          "total_ms": 73.90148,
+          "data_wait_ms": 0.110309,
+          "loss": [
+            3.430215358734131,
+            5.6769561767578125,
+            4.205953121185303
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 13,
+          "total_ms": 73.857114,
+          "data_wait_ms": 0.059828,
+          "loss": [
+            3.8283400535583496,
+            5.7416839599609375,
+            4.282802581787109
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 14,
+          "total_ms": 76.120556,
+          "data_wait_ms": 0.066624,
+          "loss": [
+            3.7631218433380127,
+            5.702709197998047,
+            4.196993827819824
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 15,
+          "total_ms": 75.237845,
+          "data_wait_ms": 0.066414,
+          "loss": [
+            4.166376113891602,
+            5.780623912811279,
+            4.2769927978515625
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 16,
+          "total_ms": 75.303949,
+          "data_wait_ms": 0.12222,
+          "loss": [
+            3.7556796073913574,
+            5.662568092346191,
+            4.330257892608643
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 17,
+          "total_ms": 76.163802,
+          "data_wait_ms": 0.201143,
+          "loss": [
+            3.5697457790374756,
+            5.753319263458252,
+            4.263421535491943
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 18,
+          "total_ms": 74.344721,
+          "data_wait_ms": 0.067434,
+          "loss": [
+            3.9204673767089844,
+            5.7448811531066895,
+            4.236451148986816
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 19,
+          "total_ms": 75.608231,
+          "data_wait_ms": 0.072473,
+          "loss": [
+            3.402765989303589,
+            5.679778575897217,
+            4.273664474487305
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 20,
+          "total_ms": 74.527504,
+          "data_wait_ms": 0.063362,
+          "loss": [
+            3.6636788845062256,
+            5.796377182006836,
+            4.221986770629883
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 21,
+          "total_ms": 74.313295,
+          "data_wait_ms": 0.063712,
+          "loss": [
+            3.5191922187805176,
+            5.613616466522217,
+            4.234443187713623
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 22,
+          "total_ms": 75.348609,
+          "data_wait_ms": 0.059038,
+          "loss": [
+            3.2975285053253174,
+            5.6945271492004395,
+            4.217484474182129
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 23,
+          "total_ms": 74.385532,
+          "data_wait_ms": 0.066891,
+          "loss": [
+            3.4774105548858643,
+            5.664411544799805,
+            4.360933303833008
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 24,
+          "total_ms": 73.138629,
+          "data_wait_ms": 0.070199,
+          "loss": [
+            3.2739644050598145,
+            5.678965091705322,
+            4.288020133972168
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 25,
+          "total_ms": 74.781231,
+          "data_wait_ms": 0.066122,
+          "loss": [
+            3.596585988998413,
+            5.7701849937438965,
+            4.178341388702393
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 26,
+          "total_ms": 76.070593,
+          "data_wait_ms": 0.061582,
+          "loss": [
+            3.5000457763671875,
+            5.664402484893799,
+            4.266592502593994
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 27,
+          "total_ms": 74.655407,
+          "data_wait_ms": 0.065143,
+          "loss": [
+            3.6700735092163086,
+            5.544781684875488,
+            4.265434741973877
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 28,
+          "total_ms": 74.895611,
+          "data_wait_ms": 0.095256,
+          "loss": [
+            3.5730252265930176,
+            5.674367904663086,
+            4.214365482330322
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 29,
+          "total_ms": 73.694671,
+          "data_wait_ms": 0.061662,
+          "loss": [
+            3.36322283744812,
+            5.475335121154785,
+            4.305232048034668
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 30,
+          "total_ms": 76.005767,
+          "data_wait_ms": 0.066632,
+          "loss": [
+            3.3137710094451904,
+            5.75565242767334,
+            4.2131853103637695
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 31,
+          "total_ms": 73.342966,
+          "data_wait_ms": 0.059772,
+          "loss": [
+            3.846501350402832,
+            5.932286262512207,
+            4.182870864868164
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 32,
+          "total_ms": 74.634377,
+          "data_wait_ms": 0.133534,
+          "loss": [
+            3.5687673091888428,
+            5.648478031158447,
+            4.240098476409912
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 33,
+          "total_ms": 74.360582,
+          "data_wait_ms": 0.062184,
+          "loss": [
+            3.538456439971924,
+            5.639063835144043,
+            4.201933860778809
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 34,
+          "total_ms": 73.645149,
+          "data_wait_ms": 0.067128,
+          "loss": [
+            3.606951951980591,
+            5.71028470993042,
+            4.17926025390625
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 35,
+          "total_ms": 74.869112,
+          "data_wait_ms": 0.060956,
+          "loss": [
+            3.9476590156555176,
+            5.7175068855285645,
+            4.180431842803955
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 36,
+          "total_ms": 77.484355,
+          "data_wait_ms": 0.060754,
+          "loss": [
+            3.9803109169006348,
+            5.820339202880859,
+            4.204405784606934
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 37,
+          "total_ms": 76.889147,
+          "data_wait_ms": 0.060672,
+          "loss": [
+            3.554208278656006,
+            5.6835222244262695,
+            4.155621528625488
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 38,
+          "total_ms": 76.562927,
+          "data_wait_ms": 0.063801,
+          "loss": [
+            3.6697943210601807,
+            5.859469890594482,
+            4.209100246429443
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 39,
+          "total_ms": 75.384355,
+          "data_wait_ms": 0.063577,
+          "loss": [
+            3.6592698097229004,
+            5.760621070861816,
+            4.189723968505859
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 40,
+          "total_ms": 76.469334,
+          "data_wait_ms": 0.069807,
+          "loss": [
+            3.679913282394409,
+            5.675407409667969,
+            4.152982711791992
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 41,
+          "total_ms": 75.940345,
+          "data_wait_ms": 0.058868,
+          "loss": [
+            3.4472804069519043,
+            5.483879566192627,
+            4.168366432189941
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 42,
+          "total_ms": 76.453923,
+          "data_wait_ms": 0.059239,
+          "loss": [
+            3.814602851867676,
+            5.645450115203857,
+            4.177199840545654
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 43,
+          "total_ms": 76.467488,
+          "data_wait_ms": 0.06288,
+          "loss": [
+            3.864617109298706,
+            5.647309303283691,
+            4.1312479972839355
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 44,
+          "total_ms": 77.286539,
+          "data_wait_ms": 0.107025,
+          "loss": [
+            3.7673556804656982,
+            5.580863952636719,
+            4.186485290527344
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 45,
+          "total_ms": 74.866331,
+          "data_wait_ms": 0.058965,
+          "loss": [
+            3.784803867340088,
+            5.699911117553711,
+            4.196279048919678
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 46,
+          "total_ms": 75.268073,
+          "data_wait_ms": 0.062763,
+          "loss": [
+            3.56433367729187,
+            5.554551124572754,
+            4.166751861572266
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 47,
+          "total_ms": 74.854699,
+          "data_wait_ms": 0.060332,
+          "loss": [
+            3.2668354511260986,
+            5.728672504425049,
+            4.164935111999512
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 48,
+          "total_ms": 74.401151,
+          "data_wait_ms": 0.069189,
+          "loss": [
+            3.473921537399292,
+            5.511929512023926,
+            4.137776851654053
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 49,
+          "total_ms": 75.347173,
+          "data_wait_ms": 0.094415,
+          "loss": [
+            3.476792335510254,
+            5.81818151473999,
+            4.120297431945801
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 50,
+          "total_ms": 74.402588,
+          "data_wait_ms": 0.063865,
+          "loss": [
+            3.5686159133911133,
+            5.574064254760742,
+            4.105292320251465
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 51,
+          "total_ms": 74.192873,
+          "data_wait_ms": 0.056081,
+          "loss": [
+            3.36106276512146,
+            5.7120490074157715,
+            4.119248390197754
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 52,
+          "total_ms": 77.393212,
+          "data_wait_ms": 0.152116,
+          "loss": [
+            3.6438703536987305,
+            5.569899082183838,
+            4.0795111656188965
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 53,
+          "total_ms": 75.727837,
+          "data_wait_ms": 0.120277,
+          "loss": [
+            3.578261613845825,
+            5.797324180603027,
+            4.02337646484375
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 54,
+          "total_ms": 74.420246,
+          "data_wait_ms": 0.116193,
+          "loss": [
+            3.4485888481140137,
+            5.50675630569458,
+            4.128307342529297
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 55,
+          "total_ms": 75.039375,
+          "data_wait_ms": 0.068273,
+          "loss": [
+            3.688990592956543,
+            5.368842124938965,
+            4.070409774780273
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 56,
+          "total_ms": 74.390101,
+          "data_wait_ms": 0.063892,
+          "loss": [
+            3.6367993354797363,
+            5.4373297691345215,
+            4.099123001098633
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 57,
+          "total_ms": 75.471656,
+          "data_wait_ms": 0.066323,
+          "loss": [
+            3.529561758041382,
+            5.604742050170898,
+            4.010908603668213
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 58,
+          "total_ms": 76.113833,
+          "data_wait_ms": 0.145239,
+          "loss": [
+            3.672781229019165,
+            5.559185981750488,
+            4.017795562744141
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 59,
+          "total_ms": 76.455751,
+          "data_wait_ms": 0.0692,
+          "loss": [
+            3.5819091796875,
+            5.50273323059082,
+            3.9954349994659424
+          ],
+          "scale_before": 64.0,
+          "scale_after": 64.0,
+          "optimizer_update_skipped": false
+        }
+      ],
+      "images_per_second": 106.47190391596989,
+      "step_median_ms": 74.967493,
+      "step_p95_ms": 77.1077126,
+      "peak_allocated_bytes": 2127150592,
+      "peak_reserved_bytes": 2384461824,
+      "measured_updates_skipped": 0,
+      "conditional_600epoch_hours": 185.16152407267126,
+      "effective_config": {
+        "task": "detect",
+        "mode": "train",
+        "model": null,
+        "data": "/home/hejin/yolo/projects/yolov13/data/stage34/dataset.yaml",
+        "epochs": 100,
+        "time": null,
+        "patience": 100,
+        "batch": 8,
+        "imgsz": 640,
+        "save": true,
+        "save_period": -1,
+        "cache": false,
+        "device": null,
+        "workers": 2,
+        "project": null,
+        "name": null,
+        "exist_ok": false,
+        "pretrained": true,
+        "optimizer": "auto",
+        "verbose": true,
+        "seed": 0,
+        "deterministic": true,
+        "single_cls": false,
+        "rect": false,
+        "cos_lr": false,
+        "close_mosaic": 10,
+        "resume": false,
+        "amp": true,
+        "fraction": 1.0,
+        "profile": false,
+        "freeze": null,
+        "multi_scale": false,
+        "overlap_mask": true,
+        "mask_ratio": 4,
+        "dropout": 0.0,
+        "val": true,
+        "split": "val",
+        "save_json": false,
+        "save_hybrid": false,
+        "conf": null,
+        "iou": 0.7,
+        "max_det": 300,
+        "half": false,
+        "dnn": false,
+        "plots": true,
+        "source": null,
+        "vid_stride": 1,
+        "stream_buffer": false,
+        "visualize": false,
+        "augment": false,
+        "agnostic_nms": false,
+        "classes": null,
+        "retina_masks": false,
+        "embed": null,
+        "show": false,
+        "save_frames": false,
+        "save_txt": false,
+        "save_conf": false,
+        "save_crop": false,
+        "show_labels": true,
+        "show_conf": true,
+        "show_boxes": true,
+        "line_width": null,
+        "format": "torchscript",
+        "keras": false,
+        "optimize": false,
+        "int8": false,
+        "dynamic": false,
+        "simplify": true,
+        "opset": null,
+        "workspace": null,
+        "nms": false,
+        "lr0": 0.01,
+        "lrf": 0.01,
+        "momentum": 0.937,
+        "weight_decay": 0.0005,
+        "warmup_epochs": 3.0,
+        "warmup_momentum": 0.8,
+        "warmup_bias_lr": 0.0,
+        "box": 7.5,
+        "cls": 0.5,
+        "dfl": 1.5,
+        "pose": 12.0,
+        "kobj": 1.0,
+        "nbs": 64,
+        "hsv_h": 0.015,
+        "hsv_s": 0.7,
+        "hsv_v": 0.4,
+        "degrees": 0.0,
+        "translate": 0.1,
+        "scale": 0.5,
+        "shear": 0.0,
+        "perspective": 0.0,
+        "flipud": 0.0,
+        "fliplr": 0.5,
+        "bgr": 0.0,
+        "mosaic": 1.0,
+        "mixup": 0.0,
+        "copy_paste": 0.1,
+        "copy_paste_mode": "flip",
+        "auto_augment": "randaugment",
+        "erasing": 0.4,
+        "crop_fraction": 1.0,
+        "cfg": null,
+        "tracker": "botsort.yaml"
+      }
+    },
+    {
+      "microbatch": 16,
+      "samples": [
+        {
+          "step": 10,
+          "total_ms": 140.82971,
+          "data_wait_ms": 0.066165,
+          "loss": [
+            3.837087631225586,
+            5.8095927238464355,
+            4.291351318359375
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 11,
+          "total_ms": 141.621711,
+          "data_wait_ms": 0.063635,
+          "loss": [
+            3.687248468399048,
+            5.614412784576416,
+            4.243808269500732
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 12,
+          "total_ms": 144.114285,
+          "data_wait_ms": 0.092675,
+          "loss": [
+            3.81387996673584,
+            5.816165447235107,
+            4.256206512451172
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 13,
+          "total_ms": 146.863411,
+          "data_wait_ms": 0.068433,
+          "loss": [
+            3.513601541519165,
+            5.620899200439453,
+            4.282195091247559
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 14,
+          "total_ms": 143.573003,
+          "data_wait_ms": 0.069071,
+          "loss": [
+            3.782337188720703,
+            5.739294528961182,
+            4.235537052154541
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 15,
+          "total_ms": 142.50326,
+          "data_wait_ms": 0.064609,
+          "loss": [
+            3.514030933380127,
+            5.759521484375,
+            4.187338352203369
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 16,
+          "total_ms": 140.654111,
+          "data_wait_ms": 0.071588,
+          "loss": [
+            3.5613884925842285,
+            5.698608875274658,
+            4.239980220794678
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 17,
+          "total_ms": 141.972381,
+          "data_wait_ms": 0.064855,
+          "loss": [
+            3.740495204925537,
+            5.752773761749268,
+            4.253711223602295
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 18,
+          "total_ms": 140.209693,
+          "data_wait_ms": 0.08643,
+          "loss": [
+            3.6754603385925293,
+            5.774745941162109,
+            4.203847408294678
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 19,
+          "total_ms": 142.673698,
+          "data_wait_ms": 0.061459,
+          "loss": [
+            3.6314828395843506,
+            5.845496654510498,
+            4.24341344833374
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 20,
+          "total_ms": 145.591404,
+          "data_wait_ms": 0.097842,
+          "loss": [
+            3.6005616188049316,
+            5.673278331756592,
+            4.237888336181641
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 21,
+          "total_ms": 146.288486,
+          "data_wait_ms": 0.068278,
+          "loss": [
+            3.784902572631836,
+            5.6641035079956055,
+            4.278689384460449
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 22,
+          "total_ms": 145.107408,
+          "data_wait_ms": 0.071663,
+          "loss": [
+            3.5464954376220703,
+            5.725773811340332,
+            4.2220540046691895
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 23,
+          "total_ms": 141.727538,
+          "data_wait_ms": 0.072133,
+          "loss": [
+            3.2565267086029053,
+            5.629338264465332,
+            4.297755241394043
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 24,
+          "total_ms": 142.341152,
+          "data_wait_ms": 0.080848,
+          "loss": [
+            3.3225767612457275,
+            5.600331783294678,
+            4.268845081329346
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 25,
+          "total_ms": 140.276458,
+          "data_wait_ms": 0.05671,
+          "loss": [
+            3.7765092849731445,
+            5.717221736907959,
+            4.2893829345703125
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 26,
+          "total_ms": 142.973374,
+          "data_wait_ms": 0.075176,
+          "loss": [
+            3.6535518169403076,
+            5.703789234161377,
+            4.207769870758057
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 27,
+          "total_ms": 149.307766,
+          "data_wait_ms": 0.072388,
+          "loss": [
+            3.6994621753692627,
+            5.738366603851318,
+            4.215740203857422
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 28,
+          "total_ms": 144.635931,
+          "data_wait_ms": 0.104274,
+          "loss": [
+            3.611816167831421,
+            5.721023082733154,
+            4.206246852874756
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 29,
+          "total_ms": 145.827031,
+          "data_wait_ms": 0.104838,
+          "loss": [
+            3.593221426010132,
+            5.739110946655273,
+            4.205065727233887
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 30,
+          "total_ms": 144.906594,
+          "data_wait_ms": 0.070745,
+          "loss": [
+            3.7009329795837402,
+            5.695350646972656,
+            4.172883033752441
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 31,
+          "total_ms": 145.897711,
+          "data_wait_ms": 0.066626,
+          "loss": [
+            3.680838108062744,
+            5.731781482696533,
+            4.195709228515625
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 32,
+          "total_ms": 143.764341,
+          "data_wait_ms": 0.071233,
+          "loss": [
+            3.578615427017212,
+            5.792904853820801,
+            4.204739570617676
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 33,
+          "total_ms": 144.125754,
+          "data_wait_ms": 0.079339,
+          "loss": [
+            3.5795884132385254,
+            5.795180797576904,
+            4.230912685394287
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 34,
+          "total_ms": 147.885174,
+          "data_wait_ms": 0.061281,
+          "loss": [
+            3.526416301727295,
+            5.789315223693848,
+            4.318292140960693
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 35,
+          "total_ms": 142.43015,
+          "data_wait_ms": 0.064654,
+          "loss": [
+            3.234987735748291,
+            5.712569236755371,
+            4.312605381011963
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 36,
+          "total_ms": 141.640472,
+          "data_wait_ms": 0.092383,
+          "loss": [
+            3.7531046867370605,
+            5.73333740234375,
+            4.258788108825684
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 37,
+          "total_ms": 142.221281,
+          "data_wait_ms": 0.060749,
+          "loss": [
+            3.7657759189605713,
+            5.653249740600586,
+            4.299520492553711
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 38,
+          "total_ms": 143.914736,
+          "data_wait_ms": 0.06404,
+          "loss": [
+            3.62506103515625,
+            5.714138984680176,
+            4.205811977386475
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 39,
+          "total_ms": 145.388394,
+          "data_wait_ms": 0.069387,
+          "loss": [
+            3.7183268070220947,
+            5.732817649841309,
+            4.2414140701293945
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 40,
+          "total_ms": 144.410541,
+          "data_wait_ms": 0.104172,
+          "loss": [
+            3.7936182022094727,
+            5.855657577514648,
+            4.222589015960693
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 41,
+          "total_ms": 143.581248,
+          "data_wait_ms": 0.28757,
+          "loss": [
+            3.4539437294006348,
+            5.782694339752197,
+            4.1782732009887695
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 42,
+          "total_ms": 145.618657,
+          "data_wait_ms": 0.092636,
+          "loss": [
+            3.4464077949523926,
+            5.66461706161499,
+            4.206580638885498
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 43,
+          "total_ms": 145.896838,
+          "data_wait_ms": 0.071107,
+          "loss": [
+            3.527043581008911,
+            5.692668914794922,
+            4.184022426605225
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 44,
+          "total_ms": 145.748088,
+          "data_wait_ms": 0.207851,
+          "loss": [
+            3.8022990226745605,
+            5.7687087059021,
+            4.181316375732422
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 45,
+          "total_ms": 143.477797,
+          "data_wait_ms": 0.06027,
+          "loss": [
+            3.7572476863861084,
+            5.7414069175720215,
+            4.186224460601807
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 46,
+          "total_ms": 143.225672,
+          "data_wait_ms": 0.072471,
+          "loss": [
+            3.429421901702881,
+            5.6894049644470215,
+            4.202296733856201
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 47,
+          "total_ms": 145.240271,
+          "data_wait_ms": 0.081723,
+          "loss": [
+            3.8582136631011963,
+            5.761850357055664,
+            4.168525695800781
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 48,
+          "total_ms": 145.524435,
+          "data_wait_ms": 0.076475,
+          "loss": [
+            3.791959524154663,
+            5.786226272583008,
+            4.165390491485596
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 49,
+          "total_ms": 142.848137,
+          "data_wait_ms": 0.061927,
+          "loss": [
+            3.768407106399536,
+            5.646356582641602,
+            4.157581329345703
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 50,
+          "total_ms": 141.453099,
+          "data_wait_ms": 0.068604,
+          "loss": [
+            3.6061959266662598,
+            5.659176349639893,
+            4.156523704528809
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 51,
+          "total_ms": 144.689656,
+          "data_wait_ms": 0.100799,
+          "loss": [
+            3.5608551502227783,
+            5.573744773864746,
+            4.176860332489014
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 52,
+          "total_ms": 143.814453,
+          "data_wait_ms": 0.141385,
+          "loss": [
+            3.9111547470092773,
+            5.759946346282959,
+            4.144305229187012
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 53,
+          "total_ms": 145.009505,
+          "data_wait_ms": 0.059431,
+          "loss": [
+            3.5520405769348145,
+            5.631371974945068,
+            4.139445781707764
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 54,
+          "total_ms": 144.31032,
+          "data_wait_ms": 0.059381,
+          "loss": [
+            3.7967777252197266,
+            5.53233528137207,
+            4.138524532318115
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 55,
+          "total_ms": 146.786542,
+          "data_wait_ms": 0.104903,
+          "loss": [
+            3.5483686923980713,
+            5.6521897315979,
+            4.111097812652588
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 56,
+          "total_ms": 143.483024,
+          "data_wait_ms": 0.077675,
+          "loss": [
+            3.6817257404327393,
+            5.500549793243408,
+            4.157904624938965
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 57,
+          "total_ms": 144.236046,
+          "data_wait_ms": 0.066211,
+          "loss": [
+            3.6212282180786133,
+            5.454837799072266,
+            4.1216936111450195
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 58,
+          "total_ms": 142.950164,
+          "data_wait_ms": 0.067518,
+          "loss": [
+            3.3363795280456543,
+            5.4059529304504395,
+            4.118929862976074
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 59,
+          "total_ms": 144.612692,
+          "data_wait_ms": 0.104719,
+          "loss": [
+            3.7227272987365723,
+            5.458087921142578,
+            4.121030807495117
+          ],
+          "scale_before": 16.0,
+          "scale_after": 16.0,
+          "optimizer_update_skipped": false
+        }
+      ],
+      "images_per_second": 111.13914900233756,
+      "step_median_ms": 144.0145105,
+      "step_p95_ms": 146.82881995,
+      "peak_allocated_bytes": 4172770304,
+      "peak_reserved_bytes": 4645191680,
+      "measured_updates_skipped": 0,
+      "conditional_600epoch_hours": 177.38573830167937,
+      "effective_config": {
+        "task": "detect",
+        "mode": "train",
+        "model": null,
+        "data": "/home/hejin/yolo/projects/yolov13/data/stage34/dataset.yaml",
+        "epochs": 100,
+        "time": null,
+        "patience": 100,
+        "batch": 16,
+        "imgsz": 640,
+        "save": true,
+        "save_period": -1,
+        "cache": false,
+        "device": null,
+        "workers": 2,
+        "project": null,
+        "name": null,
+        "exist_ok": false,
+        "pretrained": true,
+        "optimizer": "auto",
+        "verbose": true,
+        "seed": 0,
+        "deterministic": true,
+        "single_cls": false,
+        "rect": false,
+        "cos_lr": false,
+        "close_mosaic": 10,
+        "resume": false,
+        "amp": true,
+        "fraction": 1.0,
+        "profile": false,
+        "freeze": null,
+        "multi_scale": false,
+        "overlap_mask": true,
+        "mask_ratio": 4,
+        "dropout": 0.0,
+        "val": true,
+        "split": "val",
+        "save_json": false,
+        "save_hybrid": false,
+        "conf": null,
+        "iou": 0.7,
+        "max_det": 300,
+        "half": false,
+        "dnn": false,
+        "plots": true,
+        "source": null,
+        "vid_stride": 1,
+        "stream_buffer": false,
+        "visualize": false,
+        "augment": false,
+        "agnostic_nms": false,
+        "classes": null,
+        "retina_masks": false,
+        "embed": null,
+        "show": false,
+        "save_frames": false,
+        "save_txt": false,
+        "save_conf": false,
+        "save_crop": false,
+        "show_labels": true,
+        "show_conf": true,
+        "show_boxes": true,
+        "line_width": null,
+        "format": "torchscript",
+        "keras": false,
+        "optimize": false,
+        "int8": false,
+        "dynamic": false,
+        "simplify": true,
+        "opset": null,
+        "workspace": null,
+        "nms": false,
+        "lr0": 0.01,
+        "lrf": 0.01,
+        "momentum": 0.937,
+        "weight_decay": 0.0005,
+        "warmup_epochs": 3.0,
+        "warmup_momentum": 0.8,
+        "warmup_bias_lr": 0.0,
+        "box": 7.5,
+        "cls": 0.5,
+        "dfl": 1.5,
+        "pose": 12.0,
+        "kobj": 1.0,
+        "nbs": 64,
+        "hsv_h": 0.015,
+        "hsv_s": 0.7,
+        "hsv_v": 0.4,
+        "degrees": 0.0,
+        "translate": 0.1,
+        "scale": 0.5,
+        "shear": 0.0,
+        "perspective": 0.0,
+        "flipud": 0.0,
+        "fliplr": 0.5,
+        "bgr": 0.0,
+        "mosaic": 1.0,
+        "mixup": 0.0,
+        "copy_paste": 0.1,
+        "copy_paste_mode": "flip",
+        "auto_augment": "randaugment",
+        "erasing": 0.4,
+        "crop_fraction": 1.0,
+        "cfg": null,
+        "tracker": "botsort.yaml"
+      }
+    }
+  ],
+  "disk": {
+    "total": 85378473984,
+    "used": 62461276160,
+    "free": 18533154816,
+    "existing_paths": {
+      "data/val2017.zip": 235406,
+      "data/round3-full": 296829,
+      "data/coco128.zip": 6983030,
+      "data/val2017-full.zip.parts": 815585330,
+      "data/round4-a": 2511,
+      "data/coco": 839097738,
+      "data/coco128": 7051543,
+      "data/stage34": 21383,
+      "data/round3-overfit": 2340,
+      "data/coco128.zip.parts": 6983030,
+      "data/val2017-full.zip": 815585330
+    }
+  },
+  "finished_at": "2026-12-01T16:05:18.598811+08:00"
+}

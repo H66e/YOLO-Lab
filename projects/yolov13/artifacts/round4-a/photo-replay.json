@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-01T16:17:01.391451+08:00",
+  "script_sha256": "68173fbf2156f260838dd5fb753a05b50860b630b94de1700b342510eee2fa7b",
+  "weight_sha256": "6653035017b0f111f80ec11ed914874ea85699b104aeac1e46e517d16889d6b7",
+  "source": "first four fixed manifest images; COCO photos with predicted boxes, labels and scores",
+  "images": [
+    {
+      "image": "000000005529.jpg",
+      "source_sha256": "e06b55bf935e76ac31cd8b8a56a3978e2f552d7c967ff8a0b8d0ae3b3445db0e",
+      "original_sha256": "7f2cf18ead0d4cae38592263c02b674aaba98b74c52f1a941a9f0f71af785876",
+      "rebuilt_sha256": "7f2cf18ead0d4cae38592263c02b674aaba98b74c52f1a941a9f0f71af785876",
+      "pixels_identical": true,
+      "detections": 2
+    },
+    {
+      "image": "000000009448.jpg",
+      "source_sha256": "bd6ac1c94ef4599bd7f9d0f43ba0dab52b0afc34a872ee3acc83a20c8e8a6f3f",
+      "original_sha256": "4859bac329a90faaf572ad1eeac0e00b024f8d04d404f97250fb7623b4ced77d",
+      "rebuilt_sha256": "4859bac329a90faaf572ad1eeac0e00b024f8d04d404f97250fb7623b4ced77d",
+      "pixels_identical": true,
+      "detections": 2
+    },
+    {
+      "image": "000000021167.jpg",
+      "source_sha256": "b77df96f91ed9a0842559ea8a238d602d4a09069b9129c43a9d62a27361df156",
+      "original_sha256": "8303c26c836cacecdf4a72c5982073c29dff645ad42bcda88bae438354f08b58",
+      "rebuilt_sha256": "8303c26c836cacecdf4a72c5982073c29dff645ad42bcda88bae438354f08b58",
+      "pixels_identical": true,
+      "detections": 5
+    },
+    {
+      "image": "000000022705.jpg",
+      "source_sha256": "01627a2e4b79593b0debcffcdcf9b6c795d0d9e71aa2a3e9e22a9db05a70bc85",
+      "original_sha256": "230257f2578c30a696c64e523ece23765ec688eab1a86c20a4901a1c21a2d24b",
+      "rebuilt_sha256": "230257f2578c30a696c64e523ece23765ec688eab1a86c20a4901a1c21a2d24b",
+      "pixels_identical": true,
+      "detections": 5
+    }
+  ],
+  "all_pixels_identical": true
+}

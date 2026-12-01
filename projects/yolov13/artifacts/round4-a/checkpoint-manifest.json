@@ -1,0 +1,62 @@
+[
+  {
+    "name": "tiny_seed42_320_last.pt",
+    "source_path": "runs/round4-a/seed42-320/weights/last.pt",
+    "size_bytes": 5564431,
+    "sha256": "48755030bdbee9ffc627604e0e353c1243997c4444d8113bda415b968de5cba5",
+    "url": "https://github.com/H66e/YOLO-Lab/releases/download/v0.4.0-round4-a/tiny_seed42_320_last.pt",
+    "seed": 42,
+    "imgsz": 320,
+    "selection": "last.pt, no best-epoch selection"
+  },
+  {
+    "name": "tiny_seed42_640_last.pt",
+    "source_path": "runs/round4-a/seed42-640/weights/last.pt",
+    "size_bytes": 5604751,
+    "sha256": "c44c7cc12b11fbcded4d366beb22e829390e74e59dfb23cdffd4a03efa50c6a3",
+    "url": "https://github.com/H66e/YOLO-Lab/releases/download/v0.4.0-round4-a/tiny_seed42_640_last.pt",
+    "seed": 42,
+    "imgsz": 640,
+    "selection": "last.pt, no best-epoch selection"
+  },
+  {
+    "name": "tiny_seed43_320_last.pt",
+    "source_path": "runs/round4-a/seed43-320/weights/last.pt",
+    "size_bytes": 5564431,
+    "sha256": "39f3e99c8ef3d55c4562c6b4c6982812b9df89dc99c2e2049579a3dde98a7f1c",
+    "url": "https://github.com/H66e/YOLO-Lab/releases/download/v0.4.0-round4-a/tiny_seed43_320_last.pt",
+    "seed": 43,
+    "imgsz": 320,
+    "selection": "last.pt, no best-epoch selection"
+  },
+  {
+    "name": "tiny_seed43_640_last.pt",
+    "source_path": "runs/round4-a/seed43-640/weights/last.pt",
+    "size_bytes": 5604751,
+    "sha256": "8970fc550bff913fc658e65527fa21a811113888527218784c124757376b34a6",
+    "url": "https://github.com/H66e/YOLO-Lab/releases/download/v0.4.0-round4-a/tiny_seed43_640_last.pt",
+    "seed": 43,
+    "imgsz": 640,
+    "selection": "last.pt, no best-epoch selection"
+  },
+  {
+    "name": "tiny_seed44_320_last.pt",
+    "source_path": "runs/round4-a/seed44-320/weights/last.pt",
+    "size_bytes": 5564431,
+    "sha256": "04578a60d03431558b0ae0468cfe97c3add1e0983c46270a32221d9fee274e29",
+    "url": "https://github.com/H66e/YOLO-Lab/releases/download/v0.4.0-round4-a/tiny_seed44_320_last.pt",
+    "seed": 44,
+    "imgsz": 320,
+    "selection": "last.pt, no best-epoch selection"
+  },
+  {
+    "name": "tiny_seed44_640_last.pt",
+    "source_path": "runs/round4-a/seed44-640/weights/last.pt",
+    "size_bytes": 5604751,
+    "sha256": "9cb5f511caf60fbf6e2c54059dd75bbfa8081013fc788000378e3d3f7df14414",
+    "url": "https://github.com/H66e/YOLO-Lab/releases/download/v0.4.0-round4-a/tiny_seed44_640_last.pt",
+    "seed": 44,
+    "imgsz": 640,
+    "selection": "last.pt, no best-epoch selection"
+  }
+]

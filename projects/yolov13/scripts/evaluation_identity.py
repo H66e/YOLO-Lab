@@ -48,13 +48,29 @@ def runtime_identity():
             'driver':subprocess.check_output(['nvidia-smi','--query-gpu=driver_version','--format=csv,noheader'],text=True).strip() if torch.cuda.is_available() else None,
             'threads':torch.get_num_threads(),'deterministic':torch.are_deterministic_algorithms_enabled(),
             'cudnn_benchmark':torch.backends.cudnn.benchmark,'cudnn_deterministic':torch.backends.cudnn.deterministic,
-            'matmul_tf32':torch.backends.cuda.matmul.allow_tf32,'cudnn_tf32':torch.backends.cudnn.allow_tf32}
+            'matmul_tf32':torch.backends.cuda.matmul.allow_tf32,'cudnn_tf32':torch.backends.cudnn.allow_tf32,
+            'attention':attention_runtime_identity()}
+
+
+def attention_runtime_identity():
+    from ultralytics.nn.modules import block
+    try:
+        version=importlib.metadata.version('flash-attn')
+    except importlib.metadata.PackageNotFoundError:
+        version=None
+    cuda=torch.backends.cuda
+    return {'external_flash_attn_version':version,'upstream_flash_attn_enabled':bool(block.USE_FLASH_ATTN),
+            'implementations':{'manual':'lab.attention.manual_forward: explicit matmul, input dtype',
+                               'sdpa':'lab.attention.sdpa_forward: PyTorch dispatch'},
+            'sdpa_enabled':{name:getattr(cuda,name)() for name in
+                            ('flash_sdp_enabled','mem_efficient_sdp_enabled','math_sdp_enabled','cudnn_sdp_enabled')},
+            'float32_matmul_precision':torch.get_float32_matmul_precision()}
 
 
 def evaluation_descriptor(checkpoint,config_path,split,annotation,settings,extra_sources=()):
     from ultralytics.cfg import DEFAULT_CFG_DICT
     # Include upstream defaults as well as explicit overrides and metric protocol.
-    return {'schema':1,'checkpoint_sha256':file_sha256(checkpoint),
+    return {'schema':2,'checkpoint_sha256':file_sha256(checkpoint),
             'dataset':actual_dataset_identity(config_path,split,annotation),
             'settings':settings,'upstream_defaults_sha256':fingerprint(DEFAULT_CFG_DICT),
             'implementation':implementation_identity(extra_sources),'runtime':runtime_identity(),

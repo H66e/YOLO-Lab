@@ -1,0 +1,258 @@
+{
+  "started_at": "2026-12-01T15:48:39.409075+08:00",
+  "status": "completed",
+  "seed": 44,
+  "imgsz": 320,
+  "protocol_sha256": "ae241a4cb41ff4b60a1494356369b8f83cb6ea795ed785be0da7d2440a29e2a0",
+  "script_sha256": "2cce398f77501bc829ed8eac14c96e0798dc66239dbf323e94c1061431e96ae3",
+  "manifest_sha256": "e667a9007db0abd7f00a9e85f876afa1f208a18723777749fcad1a01e47946df",
+  "implementation": {
+    "upstream_commit": "73289949533efac82bb5f72ec19b746618656bd2",
+    "source_tree_sha256": "03c840d3bf381d868882f13ca8c0fc67d388d4866eaddcd62b3c929da5c0fa6c"
+  },
+  "runtime": {
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "numpy": "1.26.4",
+      "opencv-python": "4.9.0.80",
+      "scipy": "1.13.1",
+      "pycocotools": "2.0.8",
+      "PyYAML": "6.0.2"
+    },
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "driver": "595.99.02",
+    "threads": 4,
+    "deterministic": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "attention": {
+      "external_flash_attn_version": null,
+      "upstream_flash_attn_enabled": false,
+      "implementations": {
+        "manual": "lab.attention.manual_forward: explicit matmul, input dtype",
+        "sdpa": "lab.attention.sdpa_forward: PyTorch dispatch"
+      },
+      "sdpa_enabled": {
+        "flash_sdp_enabled": true,
+        "mem_efficient_sdp_enabled": true,
+        "math_sdp_enabled": true,
+        "cudnn_sdp_enabled": true
+      },
+      "float32_matmul_precision": "highest"
+    }
+  },
+  "trace_position": "actual forward before optimizer update; step 1 has zero prior updates",
+  "initial_state_sha256": "1aaffa7e597171604dc74d3ead41e5af9bc848d1b1e82448b2b600e85a297fe4",
+  "batches_per_epoch": 1,
+  "train_loader_seed": 6148914691236517249,
+  "albumentations_active": false,
+  "training_call_seconds": 358.01539716299885,
+  "finished_at": "2026-12-01T15:54:37.751486+08:00",
+  "counts": {
+    "forwards": 1000,
+    "objects": 22000,
+    "updates": 1000
+  },
+  "evaluations": [
+    {
+      "rect": true,
+      "metrics": {
+        "metrics/precision(B)": 0.5968915710093481,
+        "metrics/recall(B)": 0.6,
+        "metrics/mAP50(B)": 0.597,
+        "metrics/mAP75(B)": 0.597,
+        "metrics/mAP50-95(B)": 0.597,
+        "fitness": 0.597
+      },
+      "prediction_sha256": "9090536f14c797ba208ffd332fa90522bfb01f706462ef0797ad9df7987607f9",
+      "per_class": [
+        {
+          "class_id": 0,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 2,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        },
+        {
+          "class_id": 3,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        },
+        {
+          "class_id": 6,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 7,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 23,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 24,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        },
+        {
+          "class_id": 25,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 26,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        },
+        {
+          "class_id": 30,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        },
+        {
+          "class_id": 48,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 52,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 58,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 59,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 77,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        }
+      ],
+      "passed": false
+    },
+    {
+      "rect": false,
+      "metrics": {
+        "metrics/precision(B)": 0.7324900168732924,
+        "metrics/recall(B)": 0.7333333333333333,
+        "metrics/mAP50(B)": 0.7296666666666666,
+        "metrics/mAP75(B)": 0.7296666666666666,
+        "metrics/mAP50-95(B)": 0.7296666666666666,
+        "fitness": 0.7296666666666666
+      },
+      "prediction_sha256": "3433500e27b4bbff8f45888599b25235842a907dfc0a1b4dc12c1dfcf3df2af2",
+      "per_class": [
+        {
+          "class_id": 0,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 2,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        },
+        {
+          "class_id": 3,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 6,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 7,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 23,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 24,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        },
+        {
+          "class_id": 25,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 26,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 30,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        },
+        {
+          "class_id": 48,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 52,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 58,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 59,
+          "AP50": 0.995,
+          "AP50_95": 0.9949999999999999
+        },
+        {
+          "class_id": 77,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "sample_order_sha256": "a460bf46908b7ec105444e32de54754fe3dbdb3752a9d491433daf901d7b05c6",
+  "epochs_completed": 1000,
+  "checkpoint": "runs/round4-a/seed44-320/weights/last.pt",
+  "checkpoint_sha256": "04578a60d03431558b0ae0468cfe97c3add1e0983c46270a32221d9fee274e29",
+  "trace_sha256": "184913eff258533f3f1a822e8767db6db267e25cf32a439d36600784d07706f1",
+  "first_loss": {
+    "train/box_loss": 2.85131,
+    "train/cls_loss": 5.7406,
+    "train/dfl_loss": 4.46652
+  },
+  "last_loss": {
+    "train/box_loss": 0.01268,
+    "train/cls_loss": 0.0237,
+    "train/dfl_loss": 0.65964
+  }
+}

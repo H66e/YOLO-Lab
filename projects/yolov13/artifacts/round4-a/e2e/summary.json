@@ -1,0 +1,302 @@
+{
+  "started_at": "2026-12-01T16:01:50.273590+08:00",
+  "config": {
+    "weights": "weights/yolov13n.pt",
+    "backends": [
+      "manual",
+      "sdpa"
+    ],
+    "imgsz": 640,
+    "batch": 1,
+    "half": false,
+    "rect": false,
+    "conf": 0.25,
+    "iou": 0.7,
+    "max_det": 300,
+    "images": 128,
+    "selection": "reuse the fixed stage2 image IDs; no selection by performance",
+    "rounds": 5,
+    "warmup": 20,
+    "order_seed": 20261201,
+    "primary": "unsegmented wall time: JPEG read/decode through CPU detection array; resident model, warm OS file cache",
+    "secondary": "separately synchronized stage timing; not summed to replace primary latency",
+    "quality": "same-image detections compared with standard YOLO.predict at identical settings",
+    "acceptance": "report paired round medians and P95; call a consistent reduction only if every paired round is faster and median reduction >=5%"
+  },
+  "weight_sha256": "6653035017b0f111f80ec11ed914874ea85699b104aeac1e46e517d16889d6b7",
+  "manifest_sha256": "7be869678ae3766fb6a76addd8827bb420e92c65179c3d99df8e214daed4f6f5",
+  "image_ids": [
+    5529,
+    9448,
+    21167,
+    22705,
+    25228,
+    27620,
+    27768,
+    39405,
+    41990,
+    42889,
+    51738,
+    59386,
+    61418,
+    64898,
+    66771,
+    75612,
+    76731,
+    83531,
+    87144,
+    88848,
+    89648,
+    92177,
+    97278,
+    98392,
+    98520,
+    106048,
+    107554,
+    110784,
+    121673,
+    133418,
+    134322,
+    137727,
+    147745,
+    150649,
+    154000,
+    154213,
+    156372,
+    157138,
+    163562,
+    181666,
+    186632,
+    195754,
+    197388,
+    199236,
+    201775,
+    205647,
+    206135,
+    206411,
+    207306,
+    210299,
+    214205,
+    215259,
+    219440,
+    219578,
+    230008,
+    230166,
+    231549,
+    235836,
+    247917,
+    249180,
+    249643,
+    252294,
+    252776,
+    255718,
+    260657,
+    262938,
+    263068,
+    263299,
+    274272,
+    278749,
+    297085,
+    297578,
+    307145,
+    319617,
+    322895,
+    326128,
+    337055,
+    341681,
+    343803,
+    343976,
+    346638,
+    350833,
+    358427,
+    359833,
+    360137,
+    360325,
+    361506,
+    364636,
+    374551,
+    377486,
+    378453,
+    397681,
+    400573,
+    400803,
+    401250,
+    406570,
+    426372,
+    430875,
+    436883,
+    437351,
+    439994,
+    446117,
+    466602,
+    473118,
+    477805,
+    481582,
+    501368,
+    507042,
+    508730,
+    511760,
+    517056,
+    517687,
+    523957,
+    525322,
+    529528,
+    533145,
+    533206,
+    540414,
+    550714,
+    556765,
+    558073,
+    562243,
+    563470,
+    568195,
+    568584,
+    573258,
+    575243,
+    580418
+  ],
+  "implementation": {
+    "upstream_commit": "73289949533efac82bb5f72ec19b746618656bd2",
+    "source_tree_sha256": "e6678c253b4db0c8f95f2b1e8c705acd21e8b539a5e70ce74110236319d52efa"
+  },
+  "runtime": {
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "numpy": "1.26.4",
+      "opencv-python": "4.9.0.80",
+      "scipy": "1.13.1",
+      "pycocotools": "2.0.8",
+      "PyYAML": "6.0.2"
+    },
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "driver": "595.99.02",
+    "threads": 4,
+    "deterministic": false,
+    "cudnn_benchmark": true,
+    "cudnn_deterministic": false,
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "attention": {
+      "external_flash_attn_version": null,
+      "upstream_flash_attn_enabled": false,
+      "implementations": {
+        "manual": "lab.attention.manual_forward: explicit matmul, input dtype",
+        "sdpa": "lab.attention.sdpa_forward: PyTorch dispatch"
+      },
+      "sdpa_enabled": {
+        "flash_sdp_enabled": true,
+        "mem_efficient_sdp_enabled": true,
+        "math_sdp_enabled": true,
+        "cudnn_sdp_enabled": true
+      },
+      "float32_matmul_precision": "highest"
+    }
+  },
+  "quality_reference": "YOLO.predict with SquarePredictor overriding only pre_transform to enforce auto=False; pinned upstream ignores rect=False there",
+  "boundary": "resident model, warm OS cache, JPEG path to CPU Nx6 array; no rendering, Results wrappers, API dispatch or saving",
+  "finished_at": "2026-12-01T16:02:09.599408+08:00",
+  "summary": {
+    "manual": {
+      "median_ms": 7.7066225,
+      "p95_ms": 8.778570749999998,
+      "mean_ms": 7.745285832812501,
+      "serial_images_per_second": 129.11079353115053
+    },
+    "sdpa": {
+      "median_ms": 7.212445499999999,
+      "p95_ms": 8.445595449999999,
+      "mean_ms": 7.2766208218749995,
+      "serial_images_per_second": 137.4264269747019
+    }
+  },
+  "paired_round_reduction_percent": [
+    5.6629548770663725,
+    7.196693589163483,
+    6.926084962322776,
+    5.561505555320501,
+    6.995932935062477
+  ],
+  "median_paired_reduction_percent": 6.926084962322776,
+  "consistent_reduction": true,
+  "stage_summary": {
+    "manual": {
+      "read_decode": {
+        "median_ms": 1.9915435000000001,
+        "p95_ms": 2.9227298,
+        "mean_ms": 1.9433951796875,
+        "serial_images_per_second": 514.5633839437644
+      },
+      "cpu_preprocess": {
+        "median_ms": 0.31893099999999996,
+        "p95_ms": 0.5579086,
+        "mean_ms": 0.3756725859375,
+        "serial_images_per_second": 2661.8923962856534
+      },
+      "h2d_normalize": {
+        "median_ms": 0.156184,
+        "p95_ms": 0.3360873499999995,
+        "mean_ms": 0.180429875,
+        "serial_images_per_second": 5542.319419109502
+      },
+      "network_decode": {
+        "median_ms": 4.9410264999999995,
+        "p95_ms": 5.2385098,
+        "mean_ms": 4.968395828125001,
+        "serial_images_per_second": 201.27220829290997
+      },
+      "nms_scale": {
+        "median_ms": 0.3663225,
+        "p95_ms": 0.44930329999999996,
+        "mean_ms": 0.37189082812499996,
+        "serial_images_per_second": 2688.961179929611
+      },
+      "d2h": {
+        "median_ms": 0.021911,
+        "p95_ms": 0.02767805,
+        "mean_ms": 0.022725867187500002,
+        "serial_images_per_second": 44002.72129329498
+      }
+    },
+    "sdpa": {
+      "read_decode": {
+        "median_ms": 1.9891489999999998,
+        "p95_ms": 2.8823554999999996,
+        "mean_ms": 1.9315018359375,
+        "serial_images_per_second": 517.731840267512
+      },
+      "cpu_preprocess": {
+        "median_ms": 0.30778300000000003,
+        "p95_ms": 0.551392,
+        "mean_ms": 0.36635798437500006,
+        "serial_images_per_second": 2729.570645787839
+      },
+      "h2d_normalize": {
+        "median_ms": 0.14865699999999998,
+        "p95_ms": 0.25969424999999996,
+        "mean_ms": 0.1658545703125,
+        "serial_images_per_second": 6029.378618363179
+      },
+      "network_decode": {
+        "median_ms": 4.3775625,
+        "p95_ms": 4.59155065,
+        "mean_ms": 4.4087282031249995,
+        "serial_images_per_second": 226.82278288128057
+      },
+      "nms_scale": {
+        "median_ms": 0.357924,
+        "p95_ms": 0.39080115,
+        "mean_ms": 0.362205265625,
+        "serial_images_per_second": 2760.865439861729
+      },
+      "d2h": {
+        "median_ms": 0.0216805,
+        "p95_ms": 0.024280499999999997,
+        "mean_ms": 0.021944609375,
+        "serial_images_per_second": 45569.27776254846
+      }
+    }
+  }
+}

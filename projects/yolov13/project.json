@@ -4,7 +4,7 @@
   "title": "YOLOv13 复现与诊断",
   "kind": "reproduction",
   "status": "active",
-  "summary": "官方权重完整 COCO 验证完成；短预算训练与消融已记录；全 COCO 从零训练未完成。",
+  "summary": "完整 COCO 权重验证、六组训练轨迹与端到端计时完成；全 COCO 从零训练和充分训练的消融未完成。",
   "python": "3.11",
   "upstream": {
     "path": "third_party/yolov13",
@@ -17,9 +17,23 @@
     "audit-round3": "scripts/audit_round3.py",
     "audit-stage34": "scripts/audit_stage34.py",
     "download-checkpoints": "scripts/download_checkpoints.py",
-    "train-matrix": "scripts/run_training_matrix.py"
+    "train-matrix": "scripts/run_training_matrix.py",
+    "round4-a": "scripts/run_round4_a.py",
+    "analyze-round4-a": "scripts/analyze_round4_a.py",
+    "audit-figures": "scripts/audit_figures.py"
   },
-  "tests": ["-m", "pytest", "-q"],
-  "evidence": ["artifacts/round3/summary.json", "artifacts/round3/audit.json"],
+  "tests": [
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "evidence": [
+    "artifacts/round3/summary.json",
+    "artifacts/round3/audit.json",
+    "artifacts/round4-a/audit.json",
+    "artifacts/round4-a/training-summary.json",
+    "artifacts/round4-a/e2e/summary.json",
+    "artifacts/round4-a/figure-provenance.json"
+  ],
   "depends_on": []
 }

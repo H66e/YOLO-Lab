@@ -1,0 +1,17 @@
+{
+  "captured_at": "2026-12-01T16:20:56.227217+08:00",
+  "gpu_process_seconds": 2421.841051040001,
+  "gpu_process_limit_seconds": 14400,
+  "managed_logical_bytes_including_release_hardlinks": 108499021,
+  "managed_unique_inode_bytes": 74991475,
+  "git_logical_bytes_at_setup_observation": 62457936,
+  "git_logical_bytes_now": 65758127,
+  "positive_source_growth_bytes": 90871,
+  "current_bytecode_and_data_cache_upper_bytes": 2249120,
+  "additional_metadata_and_final_git_allowance_bytes": 20000000,
+  "conservative_accounted_upper_bytes": 134139203,
+  "total_limit_bytes": 1000000000,
+  "all_within_budget": true,
+  "earlier_round3_stage34_and_yoloe_unchanged": true,
+  "scope": "task-owned output/source/Git growth, with 20MB allowance; release aliases are hardlinks and counted twice in logical upper bound; not whole-machine free-space delta"
+}
