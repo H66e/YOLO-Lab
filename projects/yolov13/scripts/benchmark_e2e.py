@@ -14,6 +14,7 @@ import numpy as np
 import torch
 from ultralytics import YOLO
 from ultralytics.data.augment import LetterBox
+from ultralytics.models.yolo.detect.predict import DetectionPredictor
 from ultralytics.utils import ops
 from experiment_utils import ROOT,now,sha,write_json
 from evaluation_identity import runtime_identity,implementation_identity
@@ -21,6 +22,13 @@ sys.path.insert(0,str(ROOT))
 from lab.attention import attention_backend
 
 OUT=ROOT/'artifacts/round4-a/e2e'
+
+
+class SquarePredictor(DetectionPredictor):
+    """Pinned upstream pre_transform ignores rect=False; enforce the registered geometry."""
+    def pre_transform(self,images):
+        letterbox=LetterBox(self.imgsz,auto=False,stride=self.model.stride)
+        return [letterbox(image=im) for im in images]
 
 
 def statistics(values):
@@ -48,7 +56,8 @@ class Pipeline:
         image=np.ascontiguousarray(image[None,:,:,::-1].transpose(0,3,1,2))
         tensor=torch.from_numpy(image)
         if stages is not None:mark('cpu_preprocess')
-        tensor=tensor.cuda().float()/255
+        tensor=tensor.cuda().float()
+        tensor/=255
         if stages is not None:mark('h2d_normalize')
         prediction=self.net(tensor)
         if stages is not None:mark('network_decode')
@@ -83,6 +92,7 @@ def main():
             'manifest_sha256':sha(ROOT/'artifacts/data-manifest.json'),
             'image_ids':[i['id'] for i in images],
             'implementation':implementation_identity([__file__]),'runtime':runtime_identity(),
+            'quality_reference':'YOLO.predict with SquarePredictor overriding only pre_transform to enforce auto=False; pinned upstream ignores rect=False there',
             'boundary':'resident model, warm OS cache, JPEG path to CPU Nx6 array; no rendering, Results wrappers, API dispatch or saving'}
     pipeline=Pipeline(weights,config)
     quality=[]
@@ -91,7 +101,7 @@ def main():
             reference=YOLO(str(weights))
             with attention_backend(backend):
                 for path in paths:
-                    expected=reference.predict(str(path),imgsz=config['imgsz'],batch=1,device='0',
+                    expected=reference.predict(str(path),predictor=SquarePredictor,imgsz=config['imgsz'],batch=1,device='0',
                                                half=False,rect=False,conf=config['conf'],iou=config['iou'],
                                                max_det=config['max_det'],save=False,verbose=False)[0].boxes.data.cpu().numpy()
                     actual=pipeline(path)
