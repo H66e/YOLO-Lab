@@ -1,0 +1,33 @@
+{
+  "registered_date": "2026-12-01",
+  "full_validation": {
+    "dataset": "all 5000 COCO val2017 images, sorted by image ID",
+    "checkpoint": "official yolov13n.pt",
+    "weight_sha256": "6653035017b0f111f80ec11ed914874ea85699b104aeac1e46e517d16889d6b7",
+    "backends": ["manual", "sdpa"],
+    "imgsz": 640, "batch": 8, "half": false, "rect": true,
+    "conf": 0.001, "iou": 0.7, "max_det": 300,
+    "metric": "COCOeval bbox, maxDets=[1,10,100]",
+    "equivalence_tolerance_AP_percentage_points": 0.2
+  },
+  "overfit": {
+    "selection": "seed42 sample of 8 sorted COCO128 train images with 1 to 5 nonempty YOLO boxes",
+    "initialization": "random YOLOv13-N",
+    "seed": 42,
+    "epochs": 1000, "batch": 8, "nbs": 8, "imgsz": 320,
+    "optimizer": "AdamW", "lr0": 0.001, "lrf": 0.1,
+    "weight_decay": 0.0, "warmup_epochs": 0.0,
+    "mosaic": 0.0, "mixup": 0.0, "copy_paste": 0.0,
+    "hsv_h": 0.0, "hsv_s": 0.0, "hsv_v": 0.0,
+    "degrees": 0.0, "translate": 0.0, "scale": 0.0,
+    "shear": 0.0, "perspective": 0.0, "flipud": 0.0, "fliplr": 0.0, "bgr": 0.0,
+    "close_mosaic": 0, "amp": false, "workers": 0,
+    "predefined_success": "same-image final-checkpoint AP50 >= 0.95 and AP50:95 >= 0.70; no generalization claim",
+    "evaluation_checkpoint": "last.pt; do not choose best epoch to pass the diagnostic"
+  },
+  "cache": {
+    "key": "canonical SHA-256 of checkpoint, actual data/labels/annotations, effective config, implementation and runtime",
+    "legacy_results": "preserved; never silently imported as validated cache",
+    "integrity": "only completed records with matching descriptor and result/prediction digests are reusable"
+  }
+}
