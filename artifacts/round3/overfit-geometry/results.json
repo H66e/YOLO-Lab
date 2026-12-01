@@ -1,0 +1,284 @@
+{
+  "script_sha256": "5f00a0cf1c41f7f560225cb3cbbbeb23c7f1babe449b059946035a992c3376b8",
+  "training_inputs": [
+    {
+      "name": "000000000036.jpg",
+      "shape": [
+        3,
+        320,
+        320
+      ],
+      "tensor_sha256": "c5542e988fcd80ff26714fdf7ebc931324881ee436fa81e82b3486741fa63a76",
+      "boxes": 2
+    },
+    {
+      "name": "000000000086.jpg",
+      "shape": [
+        3,
+        320,
+        320
+      ],
+      "tensor_sha256": "a8da8d08846bdeeba32c55801cc597d7d841a253d16f6ec074437fa2fb5bbf56",
+      "boxes": 3
+    },
+    {
+      "name": "000000000094.jpg",
+      "shape": [
+        3,
+        320,
+        320
+      ],
+      "tensor_sha256": "a9148ee8ad49a6d93283594320029d3133868f5163dc019ed79f7879b182338f",
+      "boxes": 2
+    },
+    {
+      "name": "000000000133.jpg",
+      "shape": [
+        3,
+        320,
+        320
+      ],
+      "tensor_sha256": "22c7cd1c6a898f9f9685de67c2dc5e934ab9609ae97dd31bfaaaddfcf3e999c1",
+      "boxes": 2
+    },
+    {
+      "name": "000000000144.jpg",
+      "shape": [
+        3,
+        320,
+        320
+      ],
+      "tensor_sha256": "ed3a65900cfcd8b57f37193ab6481d3080d41ecf51e331d64776e5331c00b6b4",
+      "boxes": 3
+    },
+    {
+      "name": "000000000321.jpg",
+      "shape": [
+        3,
+        320,
+        320
+      ],
+      "tensor_sha256": "4d233996b424c8ecf2626f332e2da549abf47a7dac136767810d28fe91de0c42",
+      "boxes": 3
+    },
+    {
+      "name": "000000000349.jpg",
+      "shape": [
+        3,
+        320,
+        320
+      ],
+      "tensor_sha256": "023b40dfc491231fd0e2a9948857e5c15c528d298c0bdbb7111aa4a81813804f",
+      "boxes": 4
+    },
+    {
+      "name": "000000000382.jpg",
+      "shape": [
+        3,
+        320,
+        320
+      ],
+      "tensor_sha256": "1564eb96207d545a72609077bcd5a209830555153e63d458192e6db26ce98655",
+      "boxes": 3
+    }
+  ],
+  "evaluations": [
+    {
+      "rect": true,
+      "checkpoint_sha256": "89e0e9f49e02489a11a192f0c47774023396a4de6dd148fb373376819fc6bb4e",
+      "started_at": "2026-12-01T13:37:15.336732+08:00",
+      "validation_inputs": [
+        {
+          "name": "000000000036.jpg",
+          "shape": [
+            3,
+            352,
+            352
+          ],
+          "tensor_sha256": "c7816324962d59bb882ff3f874ddf77d3ba6d16c74ceb550d3db5e58f3da2cac",
+          "boxes": 2
+        },
+        {
+          "name": "000000000086.jpg",
+          "shape": [
+            3,
+            352,
+            352
+          ],
+          "tensor_sha256": "0501506db1751fb94e3ed718e4f1b03b67bb1fff04802e0f910357cc3fb21da8",
+          "boxes": 3
+        },
+        {
+          "name": "000000000094.jpg",
+          "shape": [
+            3,
+            352,
+            352
+          ],
+          "tensor_sha256": "224eef281f62f792e485466a9368a8bce880f95e70d4b4bae3bfbf688b2afec6",
+          "boxes": 2
+        },
+        {
+          "name": "000000000133.jpg",
+          "shape": [
+            3,
+            352,
+            352
+          ],
+          "tensor_sha256": "ac6f77af72ef958ce4a9d7de48199c910acc46da5f695af89ba3b0ec12f0aa87",
+          "boxes": 2
+        },
+        {
+          "name": "000000000144.jpg",
+          "shape": [
+            3,
+            352,
+            352
+          ],
+          "tensor_sha256": "be312172b60a420b74b5c058eed09b987fefd5b1e30d22a7ca5f3de5bc54b54e",
+          "boxes": 3
+        },
+        {
+          "name": "000000000321.jpg",
+          "shape": [
+            3,
+            352,
+            352
+          ],
+          "tensor_sha256": "e5e5e1c13061ced8d49864a53f3e35d517e71b9f446d933a02b38d2d3e801eef",
+          "boxes": 3
+        },
+        {
+          "name": "000000000349.jpg",
+          "shape": [
+            3,
+            352,
+            352
+          ],
+          "tensor_sha256": "af4cfac3dc84afd40d2b42c1e285459acc472d8bdb435e8ddaacce2a08bbe6a0",
+          "boxes": 4
+        },
+        {
+          "name": "000000000382.jpg",
+          "shape": [
+            3,
+            352,
+            352
+          ],
+          "tensor_sha256": "df7a2e2dd93efb784b362bf63b7a46800037aef75f5a0e50187fab3adc0c8e95",
+          "boxes": 3
+        }
+      ],
+      "metrics": {
+        "metrics/precision(B)": 0.7333333333333333,
+        "metrics/recall(B)": 0.7333333333333333,
+        "metrics/mAP50(B)": 0.7296666666666666,
+        "metrics/mAP75(B)": 0.7296666666666666,
+        "metrics/mAP50-95(B)": 0.7097666666666667,
+        "fitness": 0.7097666666666667
+      },
+      "finished_at": "2026-12-01T13:37:16.466944+08:00",
+      "input_pixels_match_training": false,
+      "prediction_sha256": "2f7db285deb36761b64cf4e4948a290af6c5302fdaddc0b22a916b50d816de2c"
+    },
+    {
+      "rect": false,
+      "checkpoint_sha256": "89e0e9f49e02489a11a192f0c47774023396a4de6dd148fb373376819fc6bb4e",
+      "started_at": "2026-12-01T13:37:16.470580+08:00",
+      "validation_inputs": [
+        {
+          "name": "000000000036.jpg",
+          "shape": [
+            3,
+            320,
+            320
+          ],
+          "tensor_sha256": "c5542e988fcd80ff26714fdf7ebc931324881ee436fa81e82b3486741fa63a76",
+          "boxes": 2
+        },
+        {
+          "name": "000000000086.jpg",
+          "shape": [
+            3,
+            320,
+            320
+          ],
+          "tensor_sha256": "a8da8d08846bdeeba32c55801cc597d7d841a253d16f6ec074437fa2fb5bbf56",
+          "boxes": 3
+        },
+        {
+          "name": "000000000094.jpg",
+          "shape": [
+            3,
+            320,
+            320
+          ],
+          "tensor_sha256": "a9148ee8ad49a6d93283594320029d3133868f5163dc019ed79f7879b182338f",
+          "boxes": 2
+        },
+        {
+          "name": "000000000133.jpg",
+          "shape": [
+            3,
+            320,
+            320
+          ],
+          "tensor_sha256": "22c7cd1c6a898f9f9685de67c2dc5e934ab9609ae97dd31bfaaaddfcf3e999c1",
+          "boxes": 2
+        },
+        {
+          "name": "000000000144.jpg",
+          "shape": [
+            3,
+            320,
+            320
+          ],
+          "tensor_sha256": "ed3a65900cfcd8b57f37193ab6481d3080d41ecf51e331d64776e5331c00b6b4",
+          "boxes": 3
+        },
+        {
+          "name": "000000000321.jpg",
+          "shape": [
+            3,
+            320,
+            320
+          ],
+          "tensor_sha256": "4d233996b424c8ecf2626f332e2da549abf47a7dac136767810d28fe91de0c42",
+          "boxes": 3
+        },
+        {
+          "name": "000000000349.jpg",
+          "shape": [
+            3,
+            320,
+            320
+          ],
+          "tensor_sha256": "023b40dfc491231fd0e2a9948857e5c15c528d298c0bdbb7111aa4a81813804f",
+          "boxes": 4
+        },
+        {
+          "name": "000000000382.jpg",
+          "shape": [
+            3,
+            320,
+            320
+          ],
+          "tensor_sha256": "1564eb96207d545a72609077bcd5a209830555153e63d458192e6db26ce98655",
+          "boxes": 3
+        }
+      ],
+      "metrics": {
+        "metrics/precision(B)": 0.7333333333333333,
+        "metrics/recall(B)": 0.7333333333333333,
+        "metrics/mAP50(B)": 0.7296666666666666,
+        "metrics/mAP75(B)": 0.7296666666666666,
+        "metrics/mAP50-95(B)": 0.7296666666666666,
+        "fitness": 0.7296666666666666
+      },
+      "finished_at": "2026-12-01T13:37:16.642168+08:00",
+      "input_pixels_match_training": true,
+      "prediction_sha256": "93367408075df7adaf06a439f49e35fba66de65aa9c95dbb33315823f42174d0"
+    }
+  ],
+  "scope": "post-hoc same-image geometry sensitivity; original diagnostic remains failed; no generalization claim"
+}

@@ -1,0 +1,41 @@
+{
+  "started_at": "2026-12-01T13:21:21.149882+08:00",
+  "status": "completed",
+  "protocol_sha256": "5960eff88b1bb4a9affd7d2d545cfc649b242df85d28397b788fbbd3f49494a3",
+  "script_sha256": "264d2f20ebfadfcf1409158d0d921f45ddffe53974107006d9af4679db02ea59",
+  "data_manifest_sha256": "e667a9007db0abd7f00a9e85f876afa1f208a18723777749fcad1a01e47946df",
+  "initial_state_sha256": "7ceae95f8085e5e01cde746edd09111a2673e79d6cb3b4bdc8696fecfe2151ec",
+  "batches_per_epoch": 1,
+  "train_loader_seed": 6148914691236517247,
+  "finished_at": "2026-12-01T13:27:29.996856+08:00",
+  "epochs_completed": 1000,
+  "checkpoint": "runs/round3-overfit/scratch8/weights/last.pt",
+  "checkpoint_sha256": "89e0e9f49e02489a11a192f0c47774023396a4de6dd148fb373376819fc6bb4e",
+  "metrics": {
+    "metrics/precision(B)": 0.7333333333333333,
+    "metrics/recall(B)": 0.7333333333333333,
+    "metrics/mAP50(B)": 0.7296666666666666,
+    "metrics/mAP75(B)": 0.7296666666666666,
+    "metrics/mAP50-95(B)": 0.7097666666666667,
+    "fitness": 0.7097666666666667
+  },
+  "criterion": "same-image final-checkpoint AP50 >= 0.95 and AP50:95 >= 0.70; no generalization claim",
+  "diagnostic_passed": false,
+  "first_loss": {
+    "train/box_loss": 2.68846,
+    "train/cls_loss": 5.56268,
+    "train/dfl_loss": 4.33621
+  },
+  "last_loss": {
+    "train/box_loss": 0.00781,
+    "train/cls_loss": 0.01418,
+    "train/dfl_loss": 0.67438
+  },
+  "prediction_sha256": "2f7db285deb36761b64cf4e4948a290af6c5302fdaddc0b22a916b50d816de2c",
+  "limitations": [
+    "same images used for training and evaluation",
+    "single seed",
+    "random initialization",
+    "no generalization claim"
+  ]
+}

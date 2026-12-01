@@ -1,0 +1,72 @@
+{
+  "selection": "seed42 sample of 8 sorted COCO128 train images with 1 to 5 nonempty YOLO boxes",
+  "eligible_images": 73,
+  "images": [
+    {
+      "id": 36,
+      "path": "data/coco128/images/train2017/000000000036.jpg",
+      "sha256": "2bb515b26d250fcdf16effa3a7280babe32ae9b6f7608563e53cd01f5cd66ad4",
+      "label_path": "data/coco128/labels/train2017/000000000036.txt",
+      "label_sha256": "638773d69e1348c8d213cc0fdaf4107d170df7811af56f2cce372ca245556149",
+      "boxes": 2
+    },
+    {
+      "id": 86,
+      "path": "data/coco128/images/train2017/000000000086.jpg",
+      "sha256": "f58a99916783cdf4a7619286dc46adedd4ea1143bcc2cd773c6504aa5280915a",
+      "label_path": "data/coco128/labels/train2017/000000000086.txt",
+      "label_sha256": "58cbf7e5594a04051a591f95eb26382e18b5946920ae1ba81e6e2592c41b20ed",
+      "boxes": 3
+    },
+    {
+      "id": 94,
+      "path": "data/coco128/images/train2017/000000000094.jpg",
+      "sha256": "143779e4a70bb6b6e10232aa02c2ce99a9a1246d763da344b424aba4ca71cd9f",
+      "label_path": "data/coco128/labels/train2017/000000000094.txt",
+      "label_sha256": "39364059ddbc38850bfae22dffeaf2f17304443a1787010bfc297426f8da98fa",
+      "boxes": 2
+    },
+    {
+      "id": 133,
+      "path": "data/coco128/images/train2017/000000000133.jpg",
+      "sha256": "d8d2ea5e94c83ba74bef9dc52d58e0526e08d03355381683fb953db71ec529e6",
+      "label_path": "data/coco128/labels/train2017/000000000133.txt",
+      "label_sha256": "5370e520b1dabd0ba4f09d938d93c67624d14705bf4316e7e713cdbbb178dea5",
+      "boxes": 2
+    },
+    {
+      "id": 144,
+      "path": "data/coco128/images/train2017/000000000144.jpg",
+      "sha256": "6740b5472043073062f46b253399a6bc2fe68ca77d429f652ad956c03d51b0fa",
+      "label_path": "data/coco128/labels/train2017/000000000144.txt",
+      "label_sha256": "4d3c45104c55bdcf303569f624f199fa217d0c782193bca3b35c8b5432a4a4f2",
+      "boxes": 3
+    },
+    {
+      "id": 321,
+      "path": "data/coco128/images/train2017/000000000321.jpg",
+      "sha256": "60f0acad099ad5cf55f44968cea66e125e0beb7eb20a1d78888ee9db34e28cd8",
+      "label_path": "data/coco128/labels/train2017/000000000321.txt",
+      "label_sha256": "b148d2c05412cb41dbd3eab958b25e4c33552bcdced48dfe3a0dc9d93f4a990e",
+      "boxes": 3
+    },
+    {
+      "id": 349,
+      "path": "data/coco128/images/train2017/000000000349.jpg",
+      "sha256": "8ad9716416dc27aeff76bb09d936949f67627cb30948288b61c117df34501049",
+      "label_path": "data/coco128/labels/train2017/000000000349.txt",
+      "label_sha256": "74f59e33aef5fd680bba4466c9842a4c12e08bc82ee46c41d29c65e849560135",
+      "boxes": 4
+    },
+    {
+      "id": 382,
+      "path": "data/coco128/images/train2017/000000000382.jpg",
+      "sha256": "9455b8af106ef7a2a3b6c4c7ceeda5f4e81b5e364a2aef8e6cf68abc1396f8bd",
+      "label_path": "data/coco128/labels/train2017/000000000382.txt",
+      "label_sha256": "acd81f57a77f510e2f9064569fb55e867a8274faa95691cb5b6db6f7ab624d52",
+      "boxes": 3
+    }
+  ],
+  "boxes": 22,
+  "purpose": "same-image memorization diagnostic, not generalization"
+}

@@ -1,0 +1,512 @@
+{
+  "timestamp": "2026-12-01T13:48:31.981777+08:00",
+  "script_sha256": "4c6954b321dbf9fdfb8e25efdfa0c223143ea7627d46fd2ebce85a53c94a0519",
+  "checkpoint_sha256": "89e0e9f49e02489a11a192f0c47774023396a4de6dd148fb373376819fc6bb4e",
+  "modes": [
+    {
+      "mode": "eval",
+      "ground_truth": [
+        {
+          "image": "000000000036.jpg",
+          "class_id": 25,
+          "class_name": "umbrella",
+          "width_px": 229.31585693359375,
+          "height_px": 215.17501831054688,
+          "candidate_anchors": 1027,
+          "assigned_anchors": 10,
+          "target_weight": 9.9840087890625,
+          "max_class_score": 0.9981366395950317
+        },
+        {
+          "image": "000000000036.jpg",
+          "class_id": 0,
+          "class_name": "person",
+          "width_px": 155.6278839111328,
+          "height_px": 232.59486389160156,
+          "candidate_anchors": 750,
+          "assigned_anchors": 10,
+          "target_weight": 9.978370666503906,
+          "max_class_score": 0.9987019300460815
+        },
+        {
+          "image": "000000000086.jpg",
+          "class_id": 0,
+          "class_name": "person",
+          "width_px": 64.57498168945312,
+          "height_px": 187.9849395751953,
+          "candidate_anchors": 248,
+          "assigned_anchors": 10,
+          "target_weight": 9.982093811035156,
+          "max_class_score": 0.9989751577377319
+        },
+        {
+          "image": "000000000086.jpg",
+          "class_id": 3,
+          "class_name": "motorcycle",
+          "width_px": 147.130126953125,
+          "height_px": 144.31997680664062,
+          "candidate_anchors": 448,
+          "assigned_anchors": 10,
+          "target_weight": 9.98188591003418,
+          "max_class_score": 0.9981069564819336
+        },
+        {
+          "image": "000000000086.jpg",
+          "class_id": 26,
+          "class_name": "handbag",
+          "width_px": 67.30007934570312,
+          "height_px": 55.08990478515625,
+          "candidate_anchors": 74,
+          "assigned_anchors": 10,
+          "target_weight": 9.919848442077637,
+          "max_class_score": 0.996536135673523
+        },
+        {
+          "image": "000000000094.jpg",
+          "class_id": 2,
+          "class_name": "car",
+          "width_px": 21.43499755859375,
+          "height_px": 19.2750244140625,
+          "candidate_anchors": 7,
+          "assigned_anchors": 7,
+          "target_weight": 0.0008740606717765331,
+          "max_class_score": 7.16727754479507e-07
+        },
+        {
+          "image": "000000000094.jpg",
+          "class_id": 7,
+          "class_name": "truck",
+          "width_px": 41.2998046875,
+          "height_px": 46.864501953125,
+          "candidate_anchors": 38,
+          "assigned_anchors": 10,
+          "target_weight": 9.823179244995117,
+          "max_class_score": 0.9962311387062073
+        },
+        {
+          "image": "000000000133.jpg",
+          "class_id": 59,
+          "class_name": "bed",
+          "width_px": 313.0050048828125,
+          "height_px": 209.32510375976562,
+          "candidate_anchors": 1344,
+          "assigned_anchors": 10,
+          "target_weight": 9.982365608215332,
+          "max_class_score": 0.9991070628166199
+        },
+        {
+          "image": "000000000133.jpg",
+          "class_id": 77,
+          "class_name": "teddy bear",
+          "width_px": 23.9749755859375,
+          "height_px": 14.359992980957031,
+          "candidate_anchors": 8,
+          "assigned_anchors": 8,
+          "target_weight": 4.736443770525511e-06,
+          "max_class_score": 7.796627414791146e-07
+        },
+        {
+          "image": "000000000144.jpg",
+          "class_id": 23,
+          "class_name": "giraffe",
+          "width_px": 183.36990356445312,
+          "height_px": 179.1451416015625,
+          "candidate_anchors": 646,
+          "assigned_anchors": 7,
+          "target_weight": 6.977294921875,
+          "max_class_score": 0.9987888932228088
+        },
+        {
+          "image": "000000000144.jpg",
+          "class_id": 23,
+          "class_name": "giraffe",
+          "width_px": 150.3299560546875,
+          "height_px": 174.05496215820312,
+          "candidate_anchors": 538,
+          "assigned_anchors": 3,
+          "target_weight": 2.99802303314209,
+          "max_class_score": 0.9987888932228088
+        },
+        {
+          "image": "000000000144.jpg",
+          "class_id": 23,
+          "class_name": "giraffe",
+          "width_px": 196.85504150390625,
+          "height_px": 200.08990478515625,
+          "candidate_anchors": 811,
+          "assigned_anchors": 10,
+          "target_weight": 9.985641479492188,
+          "max_class_score": 0.9987888932228088
+        },
+        {
+          "image": "000000000321.jpg",
+          "class_id": 52,
+          "class_name": "hot dog",
+          "width_px": 124.23486328125,
+          "height_px": 120.28009033203125,
+          "candidate_anchors": 312,
+          "assigned_anchors": 10,
+          "target_weight": 9.984830856323242,
+          "max_class_score": 0.9985544085502625
+        },
+        {
+          "image": "000000000321.jpg",
+          "class_id": 52,
+          "class_name": "hot dog",
+          "width_px": 117.455078125,
+          "height_px": 121.41000366210938,
+          "candidate_anchors": 293,
+          "assigned_anchors": 10,
+          "target_weight": 9.979412078857422,
+          "max_class_score": 0.9985544085502625
+        },
+        {
+          "image": "000000000321.jpg",
+          "class_id": 48,
+          "class_name": "sandwich",
+          "width_px": 107.84001159667969,
+          "height_px": 189.50497436523438,
+          "candidate_anchors": 407,
+          "assigned_anchors": 10,
+          "target_weight": 9.98659610748291,
+          "max_class_score": 0.9975945353507996
+        },
+        {
+          "image": "000000000349.jpg",
+          "class_id": 6,
+          "class_name": "train",
+          "width_px": 269.6649475097656,
+          "height_px": 128.8948974609375,
+          "candidate_anchors": 712,
+          "assigned_anchors": 10,
+          "target_weight": 9.974112510681152,
+          "max_class_score": 0.9981557726860046
+        },
+        {
+          "image": "000000000349.jpg",
+          "class_id": 58,
+          "class_name": "potted plant",
+          "width_px": 31.44000244140625,
+          "height_px": 39.185028076171875,
+          "candidate_anchors": 23,
+          "assigned_anchors": 10,
+          "target_weight": 5.8803558349609375,
+          "max_class_score": 0.9965552091598511
+        },
+        {
+          "image": "000000000349.jpg",
+          "class_id": 58,
+          "class_name": "potted plant",
+          "width_px": 25.29498291015625,
+          "height_px": 31.31494140625,
+          "candidate_anchors": 21,
+          "assigned_anchors": 10,
+          "target_weight": 1.9841498136520386,
+          "max_class_score": 0.9965552091598511
+        },
+        {
+          "image": "000000000349.jpg",
+          "class_id": 58,
+          "class_name": "potted plant",
+          "width_px": 14.354995727539062,
+          "height_px": 19.96002197265625,
+          "candidate_anchors": 4,
+          "assigned_anchors": 4,
+          "target_weight": 0.9961276650428772,
+          "max_class_score": 0.9965552091598511
+        },
+        {
+          "image": "000000000382.jpg",
+          "class_id": 0,
+          "class_name": "person",
+          "width_px": 26.7349853515625,
+          "height_px": 40.63990783691406,
+          "candidate_anchors": 20,
+          "assigned_anchors": 10,
+          "target_weight": 0.9973633885383606,
+          "max_class_score": 0.9973229765892029
+        },
+        {
+          "image": "000000000382.jpg",
+          "class_id": 30,
+          "class_name": "skis",
+          "width_px": 38.86497497558594,
+          "height_px": 12.530029296875,
+          "candidate_anchors": 13,
+          "assigned_anchors": 7,
+          "target_weight": 2.4297183699673042e-05,
+          "max_class_score": 5.699953931070922e-07
+        },
+        {
+          "image": "000000000382.jpg",
+          "class_id": 24,
+          "class_name": "backpack",
+          "width_px": 8.594970703125,
+          "height_px": 11.524993896484375,
+          "candidate_anchors": 2,
+          "assigned_anchors": 2,
+          "target_weight": 2.410732204138899e-12,
+          "max_class_score": 7.442936862389615e-07
+        }
+      ],
+      "loss_box_cls_dfl": [
+        0.007454355712980032,
+        0.01351980771869421,
+        0.6745461821556091
+      ]
+    },
+    {
+      "mode": "train",
+      "ground_truth": [
+        {
+          "image": "000000000036.jpg",
+          "class_id": 25,
+          "class_name": "umbrella",
+          "width_px": 229.31585693359375,
+          "height_px": 215.17501831054688,
+          "candidate_anchors": 1027,
+          "assigned_anchors": 10,
+          "target_weight": 9.978099822998047,
+          "max_class_score": 0.998347282409668
+        },
+        {
+          "image": "000000000036.jpg",
+          "class_id": 0,
+          "class_name": "person",
+          "width_px": 155.6278839111328,
+          "height_px": 232.59486389160156,
+          "candidate_anchors": 750,
+          "assigned_anchors": 10,
+          "target_weight": 9.984992980957031,
+          "max_class_score": 0.9988766312599182
+        },
+        {
+          "image": "000000000086.jpg",
+          "class_id": 0,
+          "class_name": "person",
+          "width_px": 64.57498168945312,
+          "height_px": 187.9849395751953,
+          "candidate_anchors": 248,
+          "assigned_anchors": 10,
+          "target_weight": 9.992616653442383,
+          "max_class_score": 0.999071478843689
+        },
+        {
+          "image": "000000000086.jpg",
+          "class_id": 3,
+          "class_name": "motorcycle",
+          "width_px": 147.130126953125,
+          "height_px": 144.31997680664062,
+          "candidate_anchors": 448,
+          "assigned_anchors": 10,
+          "target_weight": 9.979564666748047,
+          "max_class_score": 0.9983502626419067
+        },
+        {
+          "image": "000000000086.jpg",
+          "class_id": 26,
+          "class_name": "handbag",
+          "width_px": 67.30007934570312,
+          "height_px": 55.08990478515625,
+          "candidate_anchors": 74,
+          "assigned_anchors": 10,
+          "target_weight": 9.937902450561523,
+          "max_class_score": 0.9971497654914856
+        },
+        {
+          "image": "000000000094.jpg",
+          "class_id": 2,
+          "class_name": "car",
+          "width_px": 21.43499755859375,
+          "height_px": 19.2750244140625,
+          "candidate_anchors": 7,
+          "assigned_anchors": 7,
+          "target_weight": 0.0008936692029237747,
+          "max_class_score": 6.628964115407143e-07
+        },
+        {
+          "image": "000000000094.jpg",
+          "class_id": 7,
+          "class_name": "truck",
+          "width_px": 41.2998046875,
+          "height_px": 46.864501953125,
+          "candidate_anchors": 38,
+          "assigned_anchors": 10,
+          "target_weight": 9.867025375366211,
+          "max_class_score": 0.996418833732605
+        },
+        {
+          "image": "000000000133.jpg",
+          "class_id": 59,
+          "class_name": "bed",
+          "width_px": 313.0050048828125,
+          "height_px": 209.32510375976562,
+          "candidate_anchors": 1344,
+          "assigned_anchors": 10,
+          "target_weight": 9.983036041259766,
+          "max_class_score": 0.9992135763168335
+        },
+        {
+          "image": "000000000133.jpg",
+          "class_id": 77,
+          "class_name": "teddy bear",
+          "width_px": 23.9749755859375,
+          "height_px": 14.359992980957031,
+          "candidate_anchors": 8,
+          "assigned_anchors": 8,
+          "target_weight": 4.719980097434018e-06,
+          "max_class_score": 7.8447413898175e-07
+        },
+        {
+          "image": "000000000144.jpg",
+          "class_id": 23,
+          "class_name": "giraffe",
+          "width_px": 183.36990356445312,
+          "height_px": 179.1451416015625,
+          "candidate_anchors": 646,
+          "assigned_anchors": 7,
+          "target_weight": 6.987410545349121,
+          "max_class_score": 0.9988898634910583
+        },
+        {
+          "image": "000000000144.jpg",
+          "class_id": 23,
+          "class_name": "giraffe",
+          "width_px": 150.3299560546875,
+          "height_px": 174.05496215820312,
+          "candidate_anchors": 538,
+          "assigned_anchors": 3,
+          "target_weight": 2.997152328491211,
+          "max_class_score": 0.9988898634910583
+        },
+        {
+          "image": "000000000144.jpg",
+          "class_id": 23,
+          "class_name": "giraffe",
+          "width_px": 196.85504150390625,
+          "height_px": 200.08990478515625,
+          "candidate_anchors": 811,
+          "assigned_anchors": 10,
+          "target_weight": 9.986474990844727,
+          "max_class_score": 0.9988898634910583
+        },
+        {
+          "image": "000000000321.jpg",
+          "class_id": 52,
+          "class_name": "hot dog",
+          "width_px": 124.23486328125,
+          "height_px": 120.28009033203125,
+          "candidate_anchors": 312,
+          "assigned_anchors": 10,
+          "target_weight": 9.989740371704102,
+          "max_class_score": 0.9987323880195618
+        },
+        {
+          "image": "000000000321.jpg",
+          "class_id": 52,
+          "class_name": "hot dog",
+          "width_px": 117.455078125,
+          "height_px": 121.41000366210938,
+          "candidate_anchors": 293,
+          "assigned_anchors": 10,
+          "target_weight": 9.976283073425293,
+          "max_class_score": 0.9987323880195618
+        },
+        {
+          "image": "000000000321.jpg",
+          "class_id": 48,
+          "class_name": "sandwich",
+          "width_px": 107.84001159667969,
+          "height_px": 189.50497436523438,
+          "candidate_anchors": 407,
+          "assigned_anchors": 10,
+          "target_weight": 9.989041328430176,
+          "max_class_score": 0.997734546661377
+        },
+        {
+          "image": "000000000349.jpg",
+          "class_id": 6,
+          "class_name": "train",
+          "width_px": 269.6649475097656,
+          "height_px": 128.8948974609375,
+          "candidate_anchors": 712,
+          "assigned_anchors": 10,
+          "target_weight": 9.978983879089355,
+          "max_class_score": 0.9983104467391968
+        },
+        {
+          "image": "000000000349.jpg",
+          "class_id": 58,
+          "class_name": "potted plant",
+          "width_px": 31.44000244140625,
+          "height_px": 39.185028076171875,
+          "candidate_anchors": 23,
+          "assigned_anchors": 10,
+          "target_weight": 5.873261451721191,
+          "max_class_score": 0.9966381788253784
+        },
+        {
+          "image": "000000000349.jpg",
+          "class_id": 58,
+          "class_name": "potted plant",
+          "width_px": 25.29498291015625,
+          "height_px": 31.31494140625,
+          "candidate_anchors": 21,
+          "assigned_anchors": 10,
+          "target_weight": 1.9810618162155151,
+          "max_class_score": 0.9966381788253784
+        },
+        {
+          "image": "000000000349.jpg",
+          "class_id": 58,
+          "class_name": "potted plant",
+          "width_px": 14.354995727539062,
+          "height_px": 19.96002197265625,
+          "candidate_anchors": 4,
+          "assigned_anchors": 4,
+          "target_weight": 0.9985349774360657,
+          "max_class_score": 0.9966381788253784
+        },
+        {
+          "image": "000000000382.jpg",
+          "class_id": 0,
+          "class_name": "person",
+          "width_px": 26.7349853515625,
+          "height_px": 40.63990783691406,
+          "candidate_anchors": 20,
+          "assigned_anchors": 10,
+          "target_weight": 0.9985617399215698,
+          "max_class_score": 0.9974358677864075
+        },
+        {
+          "image": "000000000382.jpg",
+          "class_id": 30,
+          "class_name": "skis",
+          "width_px": 38.86497497558594,
+          "height_px": 12.530029296875,
+          "candidate_anchors": 13,
+          "assigned_anchors": 7,
+          "target_weight": 2.4223729269579053e-05,
+          "max_class_score": 5.673737746292318e-07
+        },
+        {
+          "image": "000000000382.jpg",
+          "class_id": 24,
+          "class_name": "backpack",
+          "width_px": 8.594970703125,
+          "height_px": 11.524993896484375,
+          "candidate_anchors": 2,
+          "assigned_anchors": 2,
+          "target_weight": 2.2567668220285775e-12,
+          "max_class_score": 7.40678899546765e-07
+        }
+      ],
+      "loss_box_cls_dfl": [
+        0.006122634746134281,
+        0.012017052620649338,
+        0.6744829416275024
+      ]
+    }
+  ],
+  "scope": "post-hoc final-checkpoint assignment snapshot; not a history of training assignments or a causal experiment"
+}
