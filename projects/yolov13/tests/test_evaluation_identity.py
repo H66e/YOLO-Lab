@@ -5,6 +5,22 @@ from scripts.evaluation_identity import actual_dataset_identity,clear_loader_cac
 from lab.evaluation_cache import fingerprint
 
 
+@pytest.mark.parametrize('changed', ['package', 'upstream_flag', 'sdpa_flag'])
+def test_attention_runtime_changes_invalidate_fingerprint(monkeypatch, changed):
+    import importlib.metadata
+    import torch
+    from ultralytics.nn.modules import block
+    from scripts.evaluation_identity import attention_runtime_identity
+    before=attention_runtime_identity()
+    if changed=='package':
+        monkeypatch.setattr(importlib.metadata,'version',lambda name:'test-installed-version')
+    elif changed=='upstream_flag':
+        monkeypatch.setattr(block,'USE_FLASH_ATTN',not block.USE_FLASH_ATTN)
+    else:
+        monkeypatch.setattr(torch.backends.cuda,'math_sdp_enabled',lambda:not before['sdpa_enabled']['math_sdp_enabled'])
+    assert fingerprint(before)!=fingerprint(attention_runtime_identity())
+
+
 def dataset(tmp_path):
     images=tmp_path/'images'/'val';images.mkdir(parents=True)
     labels=tmp_path/'labels'/'val';labels.mkdir(parents=True)
