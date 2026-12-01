@@ -18,7 +18,7 @@ OUT = ROOT / 'artifacts/stage34'
 sys.path.insert(0,str(ROOT))
 from lab.evaluation_cache import begin_cache, finish_cache
 from lab.attention import attention_backend
-from evaluation_identity import evaluation_descriptor
+from evaluation_identity import evaluation_descriptor, clear_loader_caches
 COCO_KEYS = ['AP','AP50','AP75','AP_small','AP_medium','AP_large','AR1','AR10','AR100','AR_small','AR_medium','AR_large']
 
 
@@ -80,6 +80,7 @@ def evaluate(checkpoint, split, name, imgsz=320, half=False, gates_off=False, ba
     if cached is not None:
         print(f'Verified cache hit: {name}',flush=True)
         return cached
+    clear_loader_caches(ROOT/'data/stage34/dataset.yaml','val' if split=='dev' else 'test')
     model = YOLO(str(checkpoint))
     if gates_off:
         import torch

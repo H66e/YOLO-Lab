@@ -11,8 +11,11 @@ class RandomDataset(torch.utils.data.Dataset):
 
 def snapshot(seed):
     loader=seeded_loader(RandomDataset(),4,2,True,seed)
-    batches=[torch.stack([t.double() for t in batch],dim=1) for batch in loader]
-    del loader
+    try:
+        batches=[torch.stack([t.double() for t in batch],dim=1) for batch in loader]
+    finally:
+        loader.iterator._shutdown_workers()
+        del loader
     return torch.cat(batches)
 
 

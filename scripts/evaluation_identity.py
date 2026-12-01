@@ -26,7 +26,7 @@ def actual_dataset_identity(config_path,split,annotation):
         images.append({'name':path.name,'image_sha256':file_sha256(path),
                        'label_sha256':file_sha256(label) if label.exists() else None})
     # Absolute relocation does not alter the data identity; order and names do.
-    return {'images':images,'annotation_sha256':file_sha256(annotation),'names':config['names'],
+    return {'images':images,'annotation_sha256':file_sha256(annotation),'names':{str(k):v for k,v in enumerate(config['names'])} if isinstance(config['names'],list) else {str(k):v for k,v in config['names'].items()},
             'split':split,'count':len(images)}
 
 
@@ -59,3 +59,19 @@ def evaluation_descriptor(checkpoint,config_path,split,annotation,settings,extra
             'settings':settings,'upstream_defaults_sha256':fingerprint(DEFAULT_CFG_DICT),
             'implementation':implementation_identity(extra_sources),'runtime':runtime_identity(),
             'evaluator':'pycocotools COCOeval bbox, maxDets [1,10,100]'}
+
+
+def clear_loader_caches(config_path, split):
+    """Force new evaluation to read the bytes we hashed, not size-only upstream caches."""
+    import yaml
+    config=yaml.safe_load(Path(config_path).read_text())
+    listing=Path(config[split])
+    if not listing.is_absolute(): listing=Path(config['path'])/listing
+    for line in listing.read_text().splitlines():
+        if not line.strip(): continue
+        path=Path(line)
+        if not path.is_absolute(): path=listing.parent/path
+        path=path.resolve()
+        label=Path(str(path).replace('/images/','/labels/')).with_suffix('.txt')
+        label.parent.with_suffix('.cache').unlink(missing_ok=True)
+        path.with_suffix('.npy').unlink(missing_ok=True)
