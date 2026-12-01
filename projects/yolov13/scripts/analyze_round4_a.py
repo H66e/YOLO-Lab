@@ -5,7 +5,6 @@ import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
-import cv2
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -13,14 +12,14 @@ import numpy as np
 import torch
 from ultralytics.engine.validator import BaseValidator
 from ultralytics.utils.metrics import ap_per_class,box_iou
-from ultralytics.utils.ops import xywh2xyxy
 from experiment_utils import ROOT,now,sha,write_json
+from audit_tiny_geometry import native_targets
 
 OUT=ROOT/'artifacts/round4-a'
 
 
-def replay(predictions,manifest):
-    """Rebuild matching from original YOLO labels and saved, rounded pixel boxes."""
+def replay(predictions,manifest,size,rect):
+    """Rebuild matching from transformed original labels and saved, rounded pixel boxes."""
     tp,confidence,classes,targets=[],[],[],[]
     matcher=SimpleNamespace(iouv=torch.linspace(.5,.95,10))
     # Preserve saved prediction order, including ties; empty images only add GT counts.
@@ -28,11 +27,10 @@ def replay(predictions,manifest):
     order=list(dict.fromkeys(p['image_id'] for p in predictions))
     order.extend(i for i in by_id if i not in order)
     ordered=[by_id[i] for i in order]
+    transformed=native_targets(size,rect)
     for item in ordered:
-        height,width=cv2.imread(str(ROOT/item['path'])).shape[:2]
-        labels=np.loadtxt(ROOT/item['label_path'],dtype=np.float32,ndmin=2)
-        target=torch.from_numpy(labels[:,0].copy())
-        boxes=xywh2xyxy(torch.from_numpy(labels[:,1:5].copy()))*torch.tensor([width,height,width,height])
+        target=transformed[item['id']]['cls']
+        boxes=transformed[item['id']]['bbox']
         rows=[p for p in predictions if p['image_id']==item['id']]
         predicted=torch.tensor([[*p['bbox'],p['score'],p['category_id']-1] for p in rows],dtype=torch.float32).reshape(-1,6)
         predicted[:,2:4]+=predicted[:,:2]
@@ -80,6 +78,7 @@ def main():
             trajectories[name]=by_object
             object_summary=[]
             for key,rows in by_object.items():
+                assert len({r['class_id'] for r in rows})==1
                 weights=np.array([r['target_weight'] for r in rows])
                 reached=np.flatnonzero(weights>=1.)
                 object_summary.append({'object':key,'class_id':rows[0]['class_id'],
@@ -94,7 +93,7 @@ def main():
             for evaluation in record['evaluations']:
                 raw=gzip.decompress((folder/f'predictions-rect{evaluation["rect"]}.json.gz').read_bytes())
                 assert hashlib.sha256(raw).hexdigest()==evaluation['prediction_sha256']
-                recomputed=replay(json.loads(raw),manifest)
+                recomputed=replay(json.loads(raw),manifest,size,evaluation['rect'])
                 differences={'AP50':abs(recomputed['AP50']-evaluation['metrics']['metrics/mAP50(B)']),
                              'AP50_95':abs(recomputed['AP50_95']-evaluation['metrics']['metrics/mAP50-95(B)'])}
                 # JSON boxes have 3 decimals and scores 5; record actual residual, never rewrite metrics.
@@ -133,9 +132,9 @@ def main():
              'exploratory_weight_threshold':1.,'threshold_scope':'descriptive trajectory summary only, not a registered success test',
              'scope':'same 8 images and 22 GT; raw training-model assignments before updates; final evaluation uses upstream EMA last.pt'}
     write_json(OUT/'training-summary.json',summary)
-    write_json(OUT/'audit.json',{'created_at':now(),'script_sha256':sha(__file__),
-                               'prediction_replays':audits,'trace_steps_checked':6000,'trace_objects_checked':132000,
-                               'all_passed':True,'scope':'saved JSON predictions plus original labels; uses pinned CPU IoU matching and AP integration, not a second metric implementation'})
+    audit={'created_at':now(),'script_sha256':sha(__file__),
+           'prediction_replays':audits,'trace_steps_checked':6000,'trace_objects_checked':132000,
+           'scope':'saved JSON predictions plus original labels with exact validation resize/letterbox/inverse geometry; uses pinned CPU IoU matching and AP integration, not a second metric implementation'}
     figures=OUT/'figures';figures.mkdir(exist_ok=True)
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
     fig,axes=plt.subplots(2,2,figsize=(11,7),sharex=True)
@@ -166,7 +165,27 @@ def main():
     assert quality['all_passed'] and len(quality['comparisons'])==256
     for round_id in range(5):
         pair=[r for r in timing if r['round']==round_id]
+        assert {r['backend'] for r in pair}=={'manual','sdpa'} and len(pair)==2
         assert pair[0]['image_indices']==pair[1]['image_indices'] and len(pair[0]['image_indices'])==128
+    for backend in ('manual','sdpa'):
+        values=[v for r in timing if r['backend']==backend for v in r['milliseconds']]
+        assert len(values)==640 and all(np.isfinite(v) and v>0 for v in values)
+        reported=e2e['summary'][backend]
+        np.testing.assert_allclose([np.median(values),np.percentile(values,95),np.mean(values),1000/np.mean(values)],
+                                   [reported[k] for k in ('median_ms','p95_ms','mean_ms','serial_images_per_second')],rtol=0,atol=1e-12)
+    reductions=[100*(1-next(r['median_ms'] for r in timing if r['round']==i and r['backend']=='sdpa')/
+                       next(r['median_ms'] for r in timing if r['round']==i and r['backend']=='manual')) for i in range(5)]
+    np.testing.assert_allclose(reductions,e2e['paired_round_reduction_percent'],rtol=0,atol=1e-12)
+    assert e2e['consistent_reduction']==(all(v>0 for v in reductions) and np.median(reductions)>=5)
+    capacity=json.loads((OUT/'capacity/results.json').read_text())
+    for result in capacity['results']:
+        assert len(result['samples'])==50
+        speed=result['microbatch']*50/(sum(s['total_ms'] for s in result['samples'])/1000)
+        np.testing.assert_allclose(speed,result['images_per_second'],rtol=0,atol=1e-12)
+        np.testing.assert_allclose(118287*600/speed/3600,result['conditional_600epoch_hours'],rtol=0,atol=1e-12)
+    audit.update(all_passed=True,e2e_latency_samples_checked=1280,reference_comparisons=256,
+                 capacity_samples_checked=100,e2e_acceptance_recomputed=True)
+    write_json(OUT/'audit.json',audit)
     fig,axes=plt.subplots(1,2,figsize=(11,4))
     for backend,color in [('manual','#2867b2'),('sdpa','#d05a24')]:
         rows=[r for r in timing if r['backend']==backend]

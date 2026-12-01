@@ -154,7 +154,7 @@ def main():
         reductions.append(100*(1-paired['sdpa']/paired['manual']))
     record.update(finished_at=now(),summary=summary,paired_round_reduction_percent=reductions,
                   median_paired_reduction_percent=float(np.median(reductions)),
-                  consistent_reduction=all(v>0 for v in reductions) and np.median(reductions)>=5,
+                  consistent_reduction=bool(all(v>0 for v in reductions) and np.median(reductions)>=5),
                   stage_summary={b:{s:statistics([r['milliseconds'][s] for r in stages if r['backend']==b])
                                     for s in stages[0]['milliseconds']} for b in config['backends']})
     write_json(OUT/'summary.json',record)

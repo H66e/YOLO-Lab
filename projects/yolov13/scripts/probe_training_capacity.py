@@ -11,7 +11,7 @@ from ultralytics.cfg import get_cfg
 from ultralytics.data.build import build_yolo_dataset
 from ultralytics.data.utils import check_det_dataset
 from ultralytics.utils.torch_utils import init_seeds
-from experiment_utils import ROOT,now,sha,write_json
+from experiment_utils import ROOT,now,sha,write_json,verify_data
 from evaluation_identity import runtime_identity,implementation_identity
 sys.path.insert(0,str(ROOT))
 from lab.trainer import seeded_loader
@@ -74,6 +74,7 @@ def probe(batch,config):
 def main():
     out=ROOT/'artifacts/round4-a/capacity';out.mkdir(parents=True,exist_ok=False)
     config=json.loads((ROOT/'configs/round4-a.json').read_text())['training_capacity']
+    verify_data()
     torch.set_num_threads(4)
     record={'started_at':now(),'config':config,'runtime':runtime_identity(),
             'implementation':implementation_identity([__file__,ROOT/'lab/trainer.py']),
