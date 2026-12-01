@@ -1,0 +1,10 @@
+{
+  "registered_date": "2026-12-01",
+  "reason": "First original-budget pretrained run deteriorated on development split before any stage-3 report-set evaluation; test whether lower SGD learning rate preserves pretrained detection ability.",
+  "unchanged": "all original training settings and seeds; only lr0 changes",
+  "variants": {
+    "pretrained_lr1e3": {"lr0": 0.001},
+    "pretrained_lr1e4": {"lr0": 0.0001}
+  },
+  "selection": "Highest mean COCOeval AP on development split across the three seeds, also compare unmodified official weights; do not use report-set scores to select."
+}
