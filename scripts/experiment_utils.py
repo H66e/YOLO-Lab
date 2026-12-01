@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 import subprocess
+import sys
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -14,6 +15,10 @@ from validate import SubsetValidator
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'artifacts/stage34'
+sys.path.insert(0,str(ROOT))
+from lab.evaluation_cache import begin_cache, finish_cache
+from lab.attention import attention_backend
+from evaluation_identity import evaluation_descriptor
 COCO_KEYS = ['AP','AP50','AP75','AP_small','AP_medium','AP_large','AR1','AR10','AR100','AR_small','AR_medium','AR_large']
 
 
@@ -64,10 +69,17 @@ def coco_metrics(annotation, predictions, ids):
     return dict(zip(COCO_KEYS, map(float, evaluator.stats)))
 
 
-def evaluate(checkpoint, split, name, imgsz=320, half=False, gates_off=False):
+def evaluate(checkpoint, split, name, imgsz=320, half=False, gates_off=False, backend="manual", refresh=False):
     manifest = verify_data()
     folder = OUT/'evaluations'/name
-    folder.mkdir(parents=True, exist_ok=False)
+    settings={'imgsz':imgsz,'half':half,'batch':8,'rect':True,'conf':0.001,'iou':0.7,
+              'max_det':300,'augment':False,'device':'0','workers':2,'backend':backend,'gates_off':gates_off}
+    descriptor=evaluation_descriptor(checkpoint,ROOT/'data/stage34/dataset.yaml',
+             'val' if split=='dev' else 'test',ROOT/manifest[f'{split}_annotation'],settings)
+    cached=begin_cache(folder,descriptor,refresh=refresh)
+    if cached is not None:
+        print(f'Verified cache hit: {name}',flush=True)
+        return cached
     model = YOLO(str(checkpoint))
     if gates_off:
         import torch
@@ -77,11 +89,12 @@ def evaluate(checkpoint, split, name, imgsz=320, half=False, gates_off=False):
                 if isinstance(m,FullPAD_Tunnel):
                     m.gate.zero_()
     t0 = now()
-    metrics = model.val(validator=SubsetValidator, data=str(ROOT/'data/stage34/dataset.yaml'),
-                        split='val' if split=='dev' else 'test', imgsz=imgsz, batch=8,
-                        device='0', workers=2, conf=0.001, iou=0.7, max_det=300,
-                        half=half, augment=False, rect=True, plots=False, save_json=True,
-                        project=str(ROOT/'runs/stage34_eval'), name=name, exist_ok=False)
+    with attention_backend(backend):
+        metrics = model.val(validator=SubsetValidator, data=str(ROOT/'data/stage34/dataset.yaml'),
+                            split='val' if split=='dev' else 'test', imgsz=imgsz, batch=8,
+                            device='0', workers=2, conf=0.001, iou=0.7, max_det=300,
+                            half=half, augment=False, rect=True, plots=False, save_json=True,
+                            project=str(ROOT/'runs/stage34_eval'), name=name, exist_ok=False)
     prediction_path = metrics.save_dir/'predictions.json'
     predictions = json.loads(prediction_path.read_text()) if prediction_path.exists() else []
     ids = [x['id'] for x in manifest[split]]
@@ -89,11 +102,10 @@ def evaluate(checkpoint, split, name, imgsz=320, half=False, gates_off=False):
     result = {'started_at':t0, 'finished_at':now(), 'checkpoint':str(Path(checkpoint).resolve().relative_to(ROOT)),
               'checkpoint_sha256':sha(checkpoint), 'split':split, 'count':len(ids),
               'imgsz':imgsz,'half':half,'batch':8,'rect':True,'conf':0.001,'iou':0.7,'max_det':300,
-              'gate_intervention':gates_off, 'framework':{k:float(v) for k,v in metrics.results_dict.items()},
+              'gate_intervention':gates_off, 'backend':backend, 'framework':{k:float(v) for k,v in metrics.results_dict.items()},
               'coco':coco_metrics(ROOT/manifest[f'{split}_annotation'],predictions,ids),
               'prediction_count':len(predictions)}
     raw = json.dumps(predictions).encode()
     (folder/'predictions.json.gz').write_bytes(gzip.compress(raw,mtime=0))
     result['prediction_sha256'] = hashlib.sha256(raw).hexdigest()
-    write_json(folder/'metrics.json',result)
-    return result
+    return finish_cache(folder,descriptor,result)

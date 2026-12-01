@@ -1,4 +1,5 @@
 """Dev-only choice of a measured inference configuration, followed by report evaluation."""
+import argparse
 import gc
 import json
 import platform
@@ -17,16 +18,10 @@ sys.path.insert(0,str(ROOT))
 from lab.attention import attention_backend
 
 
-def cached_eval(candidate,split):
+def cached_eval(candidate,split,refresh=False):
     name='opt_'+candidate['name']+'_'+split
-    path=OUT/'evaluations'/name/'metrics.json'
-    if path.exists():
-        return json.loads(path.read_text())
-    with attention_backend(candidate['backend']):
-        result=evaluate(ROOT/'weights/yolov13n.pt',split,name,imgsz=candidate['imgsz'],half=candidate['half'])
-    result['backend']=candidate['backend']
-    write_json(path,result)
-    return result
+    return evaluate(ROOT/'weights/yolov13n.pt',split,name,imgsz=candidate['imgsz'],
+                    half=candidate['half'],backend=candidate['backend'],refresh=refresh)
 
 
 def timed_round(candidate,config):
@@ -58,7 +53,7 @@ def timed_round(candidate,config):
             'transient_peak_bytes':peak-base_bytes}
 
 
-def main():
+def main(refresh=False):
     torch.set_num_threads(4)
     assert not block.USE_FLASH_ATTN, 'manual baseline requires the pinned explicit-attention path'
     config=json.loads((ROOT/'configs/stage34.json').read_text())['optimization']
@@ -72,7 +67,7 @@ def main():
                           'scripts/run_optimization.py':sha(__file__),
                           'configs/stage34.json':sha(ROOT/'configs/stage34.json')}}
     write_json(OUT/'optimization-environment.json',env)
-    development={c['name']:cached_eval(c,'dev')['coco']['AP'] for c in candidates}
+    development={c['name']:cached_eval(c,'dev',refresh)['coco']['AP'] for c in candidates}
     timing_path=OUT/'timing.json'
     rounds=[]
     rng=random.Random(config['round_order_seed'])
@@ -107,9 +102,11 @@ def main():
     write_json(OUT/'optimization-selection.json',decision)
     # Evaluate every preregistered condition for transparent trade-off reporting, without reselection.
     for c in candidates:
-        cached_eval(c,'report')
+        cached_eval(c,'report',refresh)
     print('Optimization selected from development evidence:',selected,flush=True)
 
 
 if __name__=='__main__':
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--refresh-cache",action="store_true")
+    main(parser.parse_args().refresh_cache)

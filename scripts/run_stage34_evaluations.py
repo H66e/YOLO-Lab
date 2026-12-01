@@ -1,21 +1,20 @@
 """Evaluate dev first; freeze the training choice before inspecting report results."""
+import argparse
 import json
 import statistics
 import torch
 from experiment_utils import ROOT, OUT, evaluate, write_json, now, sha
 
 if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--refresh-cache",action="store_true")
+    args=parser.parse_args()
     torch.set_num_threads(4)
     config=json.loads((ROOT/'configs/stage34.json').read_text())
     followup=json.loads((ROOT/'configs/stage34-followup.json').read_text())
     variants=config['variants']+list(followup['variants'])
     def cached(checkpoint,split,name):
-        path=OUT/'evaluations'/name/'metrics.json'
-        if path.exists():
-            result=json.loads(path.read_text())
-            assert result['checkpoint_sha256']==sha(checkpoint), 'Cached metrics do not match checkpoint'
-            return result
-        return evaluate(checkpoint,split,name)
+        return evaluate(checkpoint,split,name,refresh=args.refresh_cache)
     official=ROOT/'weights/yolov13n.pt'
     baseline=cached(official,'dev','official_dev320')
     scores={}
