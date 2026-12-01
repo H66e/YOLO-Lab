@@ -1,4 +1,5 @@
 """Sequential GPU runs; completed records are reused, partial runs fail visibly."""
+import argparse
 import gzip
 import json
 import subprocess
@@ -8,7 +9,12 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'artifacts/stage34'
 if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--followup',action='store_true')
+    args=parser.parse_args()
     config=json.loads((ROOT/'configs/stage34.json').read_text())
+    if args.followup:
+        config['variants']=list(json.loads((ROOT/'configs/stage34-followup.json').read_text())['variants'])
     log_dir=ROOT/'runs/stage34_logs'
     log_dir.mkdir(parents=True,exist_ok=True)
     for seed in config['seeds']:

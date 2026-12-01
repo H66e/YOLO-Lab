@@ -22,7 +22,9 @@ def state_hash(model):
 
 def main(variant,seed):
     config=json.loads((ROOT/'configs/stage34.json').read_text())
-    assert variant in config['variants'] and seed in config['seeds']
+    followup = json.loads((ROOT/'configs/stage34-followup.json').read_text())
+    assert variant in config['variants'] + list(followup['variants']) and seed in config['seeds']
+    pretrained = variant.startswith('pretrained')
     verify_data()
     torch.set_num_threads(4)
     init_seeds(seed, deterministic=True)
@@ -30,11 +32,12 @@ def main(variant,seed):
     folder=OUT/'training'/name
     folder.mkdir(parents=True,exist_ok=False)
     checkpoint=ROOT/'weights/yolov13n.pt'
-    if variant=='pretrained':
+    if pretrained:
         assert sha(checkpoint)=='6653035017b0f111f80ec11ed914874ea85699b104aeac1e46e517d16889d6b7'
-    model=YOLO(str(checkpoint) if variant=='pretrained' else 'yolov13n.yaml')
+    model=YOLO(str(checkpoint) if pretrained else 'yolov13n.yaml')
     record={'name':name,'variant':variant,'seed':seed,'status':'running','started_at':now(),
             'protocol_sha256':sha(ROOT/'configs/stage34.json'),
+            'followup_protocol_sha256':sha(ROOT/'configs/stage34-followup.json') if variant in followup['variants'] else None,
             'script_sha256':sha(__file__),'dataset_manifest_sha256':sha(OUT/'data-manifest.json')}
     write_json(folder/'run.json',record)
     history=[]
@@ -62,7 +65,7 @@ def main(variant,seed):
         write_json(folder/'gate-history.json',history)
     model.add_callback('on_pretrain_routine_end',start)
     model.add_callback('on_fit_epoch_end',epoch)
-    args={**config['train'], 'data':str(ROOT/'data/stage34/dataset.yaml'),
+    args={**config['train'], **followup['variants'].get(variant, {}), 'data':str(ROOT/'data/stage34/dataset.yaml'),
           'seed':seed,'project':str(ROOT/'runs/stage34_train'),'name':name,'exist_ok':False,
           'freeze':config['fullpad_layers'] if variant=='scratch_no_fullpad' else None}
     model.train(**args)
@@ -72,7 +75,7 @@ def main(variant,seed):
     record.update({'status':'completed','finished_at':now(), 'epochs_completed':trainer.epoch+1,
                    'best_checkpoint':str(trainer.best.relative_to(ROOT)),
                    'best_checkpoint_sha256':sha(trainer.best),'last_checkpoint_sha256':sha(trainer.last),
-                   'initialization':'official COCO pretrained' if variant=='pretrained' else 'random',
+                   'initialization':'official COCO pretrained' if pretrained else 'random',
                    'best_selection':'development framework AP50:95',
                    'gate_history_epochs':len(history)})
     assert record['epochs_completed']==config['train']['epochs']

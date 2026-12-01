@@ -1,0 +1,7 @@
+# Third-party attribution
+
+The original root MIT license applies to independently written experiment utilities and documentation.
+
+- `third_party/yolov13` references the unmodified iMoonLab implementation, pinned in Git. Its source remains under its own AGPL-3.0 license.
+- `lab/attention.py` adapts `AAttn.forward` from that implementation and is **AGPL-3.0-only**, as identified by its SPDX header. The root MIT license does not relicense this file. The complete AGPL text is in `third_party/yolov13/LICENSE`.
+- COCO images keep their original image licenses. Published annotated images retain the attribution information in `artifacts/figures/ATTRIBUTION.md`. Training and evaluation image collections are not redistributed in this repository.
