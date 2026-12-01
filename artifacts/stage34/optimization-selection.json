@@ -1,0 +1,88 @@
+{
+  "selected_at": "2026-12-01T11:51:58.773597+08:00",
+  "selected": "sdpa_fp32_640",
+  "report_set_used_for_selection": false,
+  "criteria": "fastest median forward latency among candidates with dev AP drop <= 0.2 percentage points and speedup >= 5%; otherwise retain baseline",
+  "development_and_timing": {
+    "manual_fp32_640": {
+      "dev_AP": 0.4371782654319955,
+      "median_ms": 4.639474,
+      "p95_ms": 4.93591005,
+      "round_median_ms": [
+        4.6043715,
+        4.693371,
+        4.691347,
+        4.588794,
+        4.6027165
+      ],
+      "max_peak_allocated_bytes": 86742016,
+      "dev_AP_drop_pp": 0.0,
+      "latency_reduction_percent": 0.0,
+      "eligible": false
+    },
+    "sdpa_fp32_640": {
+      "dev_AP": 0.43717615577179175,
+      "median_ms": 4.1300475,
+      "p95_ms": 4.4916142,
+      "round_median_ms": [
+        4.140636000000001,
+        4.071682,
+        4.1144885,
+        4.2327865,
+        4.125443
+      ],
+      "max_peak_allocated_bytes": 86742016,
+      "dev_AP_drop_pp": 0.00021096602037529166,
+      "latency_reduction_percent": 10.980264142012652,
+      "eligible": true
+    },
+    "manual_fp16_640": {
+      "dev_AP": 0.4380906465260952,
+      "median_ms": 5.194826,
+      "p95_ms": 5.70950445,
+      "round_median_ms": [
+        5.1188389999999995,
+        5.2138659999999994,
+        5.1868245,
+        5.2796655,
+        5.174645
+      ],
+      "max_peak_allocated_bytes": 60567040,
+      "dev_AP_drop_pp": -0.09123810940996901,
+      "latency_reduction_percent": -11.970150064425411,
+      "eligible": false
+    },
+    "sdpa_fp16_640": {
+      "dev_AP": 0.4380346746624021,
+      "median_ms": 4.7289575,
+      "p95_ms": 5.124201749999999,
+      "round_median_ms": [
+        4.688255,
+        4.679622999999999,
+        4.7587125,
+        4.781411,
+        4.682335
+      ],
+      "max_peak_allocated_bytes": 60567040,
+      "dev_AP_drop_pp": -0.08564092304065851,
+      "latency_reduction_percent": -1.9287423531201942,
+      "eligible": false
+    },
+    "sdpa_fp16_320": {
+      "dev_AP": 0.3245746284327133,
+      "median_ms": 4.6720369999999996,
+      "p95_ms": 5.215737799999999,
+      "round_median_ms": [
+        4.588058,
+        4.6308074999999995,
+        4.696381,
+        4.6869145,
+        4.7037569999999995
+      ],
+      "max_peak_allocated_bytes": 43943424,
+      "dev_AP_drop_pp": 11.260363699928222,
+      "latency_reduction_percent": -0.7018683583526864,
+      "eligible": false
+    }
+  }
+}

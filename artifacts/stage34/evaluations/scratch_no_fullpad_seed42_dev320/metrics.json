@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-12-01T12:02:34.420862+08:00",
+  "finished_at": "2026-12-01T12:02:34.812215+08:00",
+  "checkpoint": "runs/stage34_train/scratch_no_fullpad_seed422/weights/best.pt",
+  "checkpoint_sha256": "ad7789d6396430261ace9b2cc19ae9e6331ac1222688e9e27f04015f25825829",
+  "split": "dev",
+  "count": 64,
+  "imgsz": 320,
+  "half": false,
+  "batch": 8,
+  "rect": true,
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 300,
+  "gate_intervention": false,
+  "framework": {
+    "metrics/precision(B)": 0.0007596411068267464,
+    "metrics/recall(B)": 0.021398284972945603,
+    "metrics/mAP50(B)": 0.004703174147666397,
+    "metrics/mAP75(B)": 7.889166209930237e-06,
+    "metrics/mAP50-95(B)": 0.000954293919475075,
+    "fitness": 0.000954293919475075
+  },
+  "coco": {
+    "AP": 0.0009490438852006985,
+    "AP50": 0.004717530591816697,
+    "AP75": 1.4969679024826576e-06,
+    "AP_small": 9.659502535619416e-06,
+    "AP_medium": 0.00010806881357114045,
+    "AP_large": 0.0024069547794642724,
+    "AR1": 0.0013706293706293707,
+    "AR10": 0.00325507072113407,
+    "AR100": 0.004917634401797297,
+    "AR_small": 3.3875338753387534e-05,
+    "AR_medium": 0.003976608187134503,
+    "AR_large": 0.016177398989898988
+  },
+  "prediction_count": 16378,
+  "prediction_sha256": "b4bbf7b11c8a3f9cf683dcbd9be1d1841887380a786e06aa34639276a78e96fc"
+}

@@ -45,29 +45,18 @@ tests/test_loader_seed.py::test_seed_controls_both_shuffle_and_worker_randomness
     File "/home/hejin/yolo/.venv/lib/python3.11/site-packages/torch/multiprocessing/reductions.py", line 541, in rebuild_storage_fd
       fd = df.detach()
            ^^^^^^^^^^^
-    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_sharer.py", line 57, in detach
-      with _resource_sharer.get_connection(self._id) as conn:
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_sharer.py", line 86, in get_connection
-      c = Client(address, authkey=process.current_process().authkey)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 526, in Client
-      deliver_challenge(c, authkey)
-    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 757, in deliver_challenge
-      response = connection.recv_bytes(256)        # reject large message
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
-    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 216, in recv_bytes
-      buf = self._recv_bytes(maxlength)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
-      buf = self._recv(4)
-            ^^^^^^^^^^^^^
-    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 395, in _recv
-      chunk = read(handle, remaining)
-              ^^^^^^^^^^^^^^^^^^^^^^^
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_sharer.py", line 58, in detach
+      return reduction.recv_handle(conn)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/reduction.py", line 189, in recv_handle
+      return recvfds(s, 1)[0]
+             ^^^^^^^^^^^^^
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/reduction.py", line 157, in recvfds
+      msg, ancdata, flags, addr = sock.recvmsg(1, socket.CMSG_SPACE(bytes_size))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   ConnectionResetError: [Errno 104] Connection reset by peer
   
     warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-9 passed, 15 warnings in 1.02s
+9 passed, 15 warnings in 1.05s

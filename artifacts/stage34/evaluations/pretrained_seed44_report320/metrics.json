@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-12-01T12:02:53.532191+08:00",
+  "finished_at": "2026-12-01T12:02:54.371621+08:00",
+  "checkpoint": "runs/stage34_train/pretrained_seed442/weights/best.pt",
+  "checkpoint_sha256": "d7361ffc306ba0cc7c289ac3c5425d3a8c1d20280975077e009e1c22a0848dbd",
+  "split": "report",
+  "count": 128,
+  "imgsz": 320,
+  "half": false,
+  "batch": 8,
+  "rect": true,
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 300,
+  "gate_intervention": false,
+  "framework": {
+    "metrics/precision(B)": 0.5531198083162079,
+    "metrics/recall(B)": 0.15844769882938145,
+    "metrics/mAP50(B)": 0.1758425791799945,
+    "metrics/mAP75(B)": 0.11962932687378737,
+    "metrics/mAP50-95(B)": 0.11886638307450823,
+    "fitness": 0.11886638307450823
+  },
+  "coco": {
+    "AP": 0.1172916373884998,
+    "AP50": 0.1736931375396493,
+    "AP75": 0.11542121667370127,
+    "AP_small": 0.022797571821390562,
+    "AP_medium": 0.11238236502596616,
+    "AP_large": 0.24309349592105806,
+    "AR1": 0.1308752557672631,
+    "AR10": 0.22344982117317272,
+    "AR100": 0.24574799176973322,
+    "AR_small": 0.060950392466271236,
+    "AR_medium": 0.2590895790888205,
+    "AR_large": 0.4170983645983646
+  },
+  "prediction_count": 34591,
+  "prediction_sha256": "e442980b0d418e7bf5fb1f01ffb5b4666eb5abf877665f82d66158648a647134"
+}

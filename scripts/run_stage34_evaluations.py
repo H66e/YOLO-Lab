@@ -2,7 +2,7 @@
 import json
 import statistics
 import torch
-from experiment_utils import ROOT, OUT, evaluate, write_json, now
+from experiment_utils import ROOT, OUT, evaluate, write_json, now, sha
 
 if __name__=='__main__':
     torch.set_num_threads(4)
@@ -11,7 +11,11 @@ if __name__=='__main__':
     variants=config['variants']+list(followup['variants'])
     def cached(checkpoint,split,name):
         path=OUT/'evaluations'/name/'metrics.json'
-        return json.loads(path.read_text()) if path.exists() else evaluate(checkpoint,split,name)
+        if path.exists():
+            result=json.loads(path.read_text())
+            assert result['checkpoint_sha256']==sha(checkpoint), 'Cached metrics do not match checkpoint'
+            return result
+        return evaluate(checkpoint,split,name)
     official=ROOT/'weights/yolov13n.pt'
     baseline=cached(official,'dev','official_dev320')
     scores={}

@@ -1,0 +1,107 @@
+[
+  {
+    "name": "scratch_seed42.pt",
+    "source_path": "runs/stage34_train/scratch_seed422/weights/best.pt",
+    "size_bytes": 5430735,
+    "sha256": "82c3de050b34d261661fa3b8da624a2f7d96054b9fed545ca367bd0a7ca51ab9",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/scratch_seed42.pt"
+  },
+  {
+    "name": "scratch_seed43.pt",
+    "source_path": "runs/stage34_train/scratch_seed432/weights/best.pt",
+    "size_bytes": 5430735,
+    "sha256": "c1d2c668960198b2b27cf5a0f7800775a384048f9e562ed25e4b102ab2a424cf",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/scratch_seed43.pt"
+  },
+  {
+    "name": "scratch_seed44.pt",
+    "source_path": "runs/stage34_train/scratch_seed442/weights/best.pt",
+    "size_bytes": 5430735,
+    "sha256": "dfda26e74ffa9458b35320dcee3c56eaac0f0aa635a269db90a558d5b93d2747",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/scratch_seed44.pt"
+  },
+  {
+    "name": "pretrained_seed42.pt",
+    "source_path": "runs/stage34_train/pretrained_seed422/weights/best.pt",
+    "size_bytes": 5430863,
+    "sha256": "5a66baa2db78268102d1d0cbcac834d4e5b4e1b5654caea983284d43ee691f5c",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/pretrained_seed42.pt"
+  },
+  {
+    "name": "pretrained_seed43.pt",
+    "source_path": "runs/stage34_train/pretrained_seed432/weights/best.pt",
+    "size_bytes": 5430863,
+    "sha256": "54d7f5e135c32e760def986c7170bd80a006b17f112135c24b4a8e92ff0e732f",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/pretrained_seed43.pt"
+  },
+  {
+    "name": "pretrained_seed44.pt",
+    "source_path": "runs/stage34_train/pretrained_seed442/weights/best.pt",
+    "size_bytes": 5430863,
+    "sha256": "d7361ffc306ba0cc7c289ac3c5425d3a8c1d20280975077e009e1c22a0848dbd",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/pretrained_seed44.pt"
+  },
+  {
+    "name": "scratch_no_fullpad_seed42.pt",
+    "source_path": "runs/stage34_train/scratch_no_fullpad_seed422/weights/best.pt",
+    "size_bytes": 5430799,
+    "sha256": "ad7789d6396430261ace9b2cc19ae9e6331ac1222688e9e27f04015f25825829",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/scratch_no_fullpad_seed42.pt"
+  },
+  {
+    "name": "scratch_no_fullpad_seed43.pt",
+    "source_path": "runs/stage34_train/scratch_no_fullpad_seed432/weights/best.pt",
+    "size_bytes": 5430799,
+    "sha256": "3e241578d369aba2e33ec7e5c68928a322467659cdec1d102f273cf252ad52f8",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/scratch_no_fullpad_seed43.pt"
+  },
+  {
+    "name": "scratch_no_fullpad_seed44.pt",
+    "source_path": "runs/stage34_train/scratch_no_fullpad_seed442/weights/best.pt",
+    "size_bytes": 5430799,
+    "sha256": "fb04a886b036c5c9d7c5187bea7efdd270145057515cec3ba2e9a46168875e56",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/scratch_no_fullpad_seed44.pt"
+  },
+  {
+    "name": "pretrained_lr1e3_seed42.pt",
+    "source_path": "runs/stage34_train/pretrained_lr1e3_seed422/weights/best.pt",
+    "size_bytes": 5430863,
+    "sha256": "e13c6b4f0878e03ac1ea41ad406b3532818a6d5475cdb8b9cf1392229751f4c9",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/pretrained_lr1e3_seed42.pt"
+  },
+  {
+    "name": "pretrained_lr1e3_seed43.pt",
+    "source_path": "runs/stage34_train/pretrained_lr1e3_seed432/weights/best.pt",
+    "size_bytes": 5430863,
+    "sha256": "a396ae7939e701587343c17ffdec0303483934ce62919baf2006344c240fc4d1",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/pretrained_lr1e3_seed43.pt"
+  },
+  {
+    "name": "pretrained_lr1e3_seed44.pt",
+    "source_path": "runs/stage34_train/pretrained_lr1e3_seed442/weights/best.pt",
+    "size_bytes": 5430863,
+    "sha256": "3ebe4ad87608ddec8deb540ec758c1ff501c03695c518d39e81045e77eb7b9f6",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/pretrained_lr1e3_seed44.pt"
+  },
+  {
+    "name": "pretrained_lr1e4_seed42.pt",
+    "source_path": "runs/stage34_train/pretrained_lr1e4_seed422/weights/best.pt",
+    "size_bytes": 5430863,
+    "sha256": "648d90fd316bdb4af36fea9902e653d9daaabe0716a7b8cd270beeb0002a33a4",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/pretrained_lr1e4_seed42.pt"
+  },
+  {
+    "name": "pretrained_lr1e4_seed43.pt",
+    "source_path": "runs/stage34_train/pretrained_lr1e4_seed432/weights/best.pt",
+    "size_bytes": 5430863,
+    "sha256": "dd935aa2ebe725990dd11e9e43a6e999bd2ff13579e20bc15bf01373b077f3b7",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/pretrained_lr1e4_seed43.pt"
+  },
+  {
+    "name": "pretrained_lr1e4_seed44.pt",
+    "source_path": "runs/stage34_train/pretrained_lr1e4_seed442/weights/best.pt",
+    "size_bytes": 5430863,
+    "sha256": "005e09d2c1d9c70b56dd0aeadb9164ae57e42b240bf66d3e096bace19859c16a",
+    "url": "https://github.com/H66e/YOLOv13-Lab/releases/download/v0.2.0-stage34/pretrained_lr1e4_seed44.pt"
+  }
+]

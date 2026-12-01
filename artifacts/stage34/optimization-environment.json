@@ -1,0 +1,17 @@
+{
+  "captured_at": "2026-12-01T11:51:40.573615+08:00",
+  "python": "3.11.18",
+  "torch": "2.7.1+cu128",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "cpu_threads": 4,
+  "cudnn_benchmark": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false,
+  "upstream_commit": "73289949533efac82bb5f72ec19b746618656bd2",
+  "source_sha256": {
+    "lab/attention.py": "9667ea1cd024a4de3faa1e5b53ee67d366ef8ca4d1afa1f8f734bd4ce414bf30",
+    "scripts/run_optimization.py": "0f7b3bfb7f04424b146e945f8959fab5030e6a579e33c38d8de9df4b03ef3da4",
+    "configs/stage34.json": "7e40c8e490dba04f7f66c2021ae13e91e50c31712a6242c20f20e8fcafe5ff89"
+  }
+}

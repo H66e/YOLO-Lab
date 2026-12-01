@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-12-01T11:50:51.562641+08:00",
+  "finished_at": "2026-12-01T11:50:52.847902+08:00",
+  "checkpoint": "weights/yolov13n.pt",
+  "checkpoint_sha256": "6653035017b0f111f80ec11ed914874ea85699b104aeac1e46e517d16889d6b7",
+  "split": "dev",
+  "count": 64,
+  "imgsz": 320,
+  "half": false,
+  "batch": 8,
+  "rect": true,
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 300,
+  "gate_intervention": false,
+  "framework": {
+    "metrics/precision(B)": 0.6460916386367783,
+    "metrics/recall(B)": 0.4095871650617111,
+    "metrics/mAP50(B)": 0.474043426517285,
+    "metrics/mAP75(B)": 0.3410476587966645,
+    "metrics/mAP50-95(B)": 0.3254594024932072,
+    "fitness": 0.3254594024932072
+  },
+  "coco": {
+    "AP": 0.32435611602029835,
+    "AP50": 0.47476626087154505,
+    "AP75": 0.3360824428041842,
+    "AP_small": 0.12774606865769678,
+    "AP_medium": 0.4047476894165064,
+    "AP_large": 0.6320119163204787,
+    "AR1": 0.29790783424720074,
+    "AR10": 0.4354722806102896,
+    "AR100": 0.44872950428154046,
+    "AR_small": 0.18047487662982642,
+    "AR_medium": 0.562137102014295,
+    "AR_large": 0.7423863636363637
+  },
+  "prediction_count": 10107,
+  "prediction_sha256": "d3db7adc70bd371c5ccea00f974bf11cfbf3fa58ec4674d70e507afdb68206eb"
+}

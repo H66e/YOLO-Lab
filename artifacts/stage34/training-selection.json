@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-01T12:02:43.218166+08:00",
+  "development_ap": {
+    "scratch": [
+      0.0001915079089861294,
+      0.0009995427106827173,
+      0.0009683890852872573
+    ],
+    "pretrained": [
+      0.039286211134250563,
+      0.09057310207323338,
+      0.0933050376480306
+    ],
+    "scratch_no_fullpad": [
+      0.0009490438852006985,
+      0.0003221713687079402,
+      0.0002004355315734342
+    ],
+    "pretrained_lr1e3": [
+      0.3056397609420979,
+      0.29979853807333995,
+      0.30307892953591437
+    ],
+    "pretrained_lr1e4": [
+      0.32033906450889904,
+      0.31997624167223027,
+      0.32011078081326727
+    ]
+  },
+  "development_mean_ap": {
+    "scratch": 0.000719813234985368,
+    "pretrained": 0.07438811695183818,
+    "scratch_no_fullpad": 0.0004905502618273576,
+    "pretrained_lr1e3": 0.3028390761837841,
+    "pretrained_lr1e4": 0.3201420289981322,
+    "official_unmodified": 0.32435611602029835
+  },
+  "selected": "official_unmodified",
+  "criterion": "highest mean development COCO AP; official unchanged is an eligible choice",
+  "report_set_used_for_selection": false
+}

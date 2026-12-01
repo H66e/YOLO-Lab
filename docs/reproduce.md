@@ -61,4 +61,4 @@ python scripts/recompute_metrics.py
 | `artifacts/logs/` | 测试与正式评价输出，不含安装排障 |
 | `artifacts/figures/` | 固定样本的预测可视化 |
 
-本次未运行训练、架构改动或超参数搜索。完整 5000 张验证可在资源允许时用 `prepare_data.py --count 5000 --seed 42` 准备，再复用评价脚本；128 张基线已经提交后，请在单独分支上进行扩展。
+阶段 1、2 当时未运行训练、架构改动或超参数搜索；后续训练与优化见 [阶段 3、4 复跑说明](reproduce-stage34.md)。完整 5000 张验证可在资源允许时用 `prepare_data.py --count 5000 --seed 42` 准备，再复用评价脚本；128 张基线已经提交后，请在单独分支上进行扩展。

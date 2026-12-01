@@ -102,6 +102,7 @@ def main():
             eligible.append(name)
     selected=min(eligible,key=lambda n:summary[n]['median_ms']) if eligible else 'manual_fp32_640'
     decision={'selected_at':now(),'selected':selected,'report_set_used_for_selection':False,
+              'report_metrics_preexisting':any((OUT/'evaluations'/('opt_'+c['name']+'_report')/'metrics.json').exists() for c in candidates),
               'criteria':config['selection'],'development_and_timing':summary}
     write_json(OUT/'optimization-selection.json',decision)
     # Evaluate every preregistered condition for transparent trade-off reporting, without reselection.
