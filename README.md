@@ -63,4 +63,3 @@ python scripts/predict_optimized.py /absolute/path/to/image.jpg
 - 论文：[YOLOv13: Real-Time Object Detection with Hypergraph-Enhanced Adaptive Visual Perception](https://arxiv.org/abs/2506.17733)，Lei 等，2025。
 - 上游固定 `73289949533efac82bb5f72ec19b746618656bd2`，通过子模块引用并保留 AGPL-3.0。
 - 独立实验辅助代码沿用根目录 MIT；改编自上游的 `lab/attention.py`、`lab/trainer.py` 为 AGPL-3.0-only，详见 [NOTICE](NOTICE.md)。COCO 图片保留 [原许可及归属](artifacts/figures/ATTRIBUTION.md)。
-- 项目使用 AI 编程助手协助实现、执行与整理；过程和结果对应实际工作，不构造研究天数、身份经历或未运行结果。
