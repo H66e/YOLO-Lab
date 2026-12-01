@@ -43,6 +43,10 @@ trace 来自训练模型的即时参数，最终验证沿用上游保存的 EMA 
 ```bash
 .venv/bin/python scripts/run_round4_a.py capacity \
   .venv/bin/python scripts/probe_training_capacity.py
+
+# 追加的 loss-scale 对照，保留首组结果，使用独立名称
+.venv/bin/python scripts/run_round4_a.py capacity-scale1024 \
+  .venv/bin/python scripts/probe_training_capacity.py --init-scale 1024 --name capacity-scale1024
 ```
 
 重复使用 128 张本地训练图，640 输入、FP16 AMP、manual 后端、两个加载 worker，microbatch 为 8 或 16，各预热 10 步、记录 50 步。计时包括取 batch、传输、前向、损失、反向、梯度裁剪和 SGD 更新。测量逐步记录 loss、AMP 是否跳过更新和峰值分配/保留显存。
@@ -54,6 +58,7 @@ trace 来自训练模型的即时参数，最终验证沿用上游保存的 EMA 
 ```bash
 .venv/bin/python scripts/analyze_round4_a.py
 .venv/bin/python scripts/audit_tiny_geometry.py
+.venv/bin/python scripts/audit_figures.py
 .venv/bin/python -m pytest -q
 
 # 只下载发布的最终权重，并逐个核对 SHA-256

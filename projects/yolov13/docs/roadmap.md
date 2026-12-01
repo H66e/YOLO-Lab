@@ -14,3 +14,5 @@
 详见 [阶段 2 报告](results-stage2.md)、[阶段 3、4 报告](results-stage34.md)、[复跑步骤](reproduce-stage34.md)。
 
 补充轮结果：原实现完整集 AP 41.5928%，SDPA 41.5935%；8 图训练诊断未通过。见 [补充报告](results-round3.md)。仓库级新增项目计划见 [总路线图](../../../docs/roadmap.md)。
+
+方案 A 已完成三种子、320/640 的六组轨迹与十二组同图评价。原 rect 主协议均未通过；640 方形输入有 2/3 通过，仍不能替代泛化验证。SDPA 的 JPEG→CPU 端到端配对中位延迟降低 6.93%；单卡完整训练的线性容量换算约 177–185 小时。见[最新报告](results-round4-a.md)与[图表来源](figure-provenance.md)。

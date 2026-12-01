@@ -6,11 +6,11 @@
 
 | 项目 | 当前状态 | 入口 |
 | --- | --- | --- |
-| YOLOv13 | 官方权重完整 COCO 验证完成；小预算训练与推理优化已记录；全 COCO 从零训练未完成 | [项目主页](projects/yolov13/README.md) · [最新报告](projects/yolov13/docs/results-round3.md) |
+| YOLOv13 | 完整 COCO 权重验证、三种子训练轨迹与端到端评测完成；全 COCO 从零训练未完成 | [项目主页](projects/yolov13/README.md) · [最新报告](projects/yolov13/docs/results-round4-a.md) |
 | YOLOE | 预留，等待明确开始指令；尚未启动复现 | [项目说明](projects/yoloe/README.md) |
 | 后续研究 | 可新增论文复现，也可围绕已有基线建立独立研究课题；当前没有宣称已验证的创新结果 | [研究入口](research/README.md) |
 
-YOLOv13 当前的完整 COCO val2017 AP 为原实现 **41.5928%**、SDPA **41.5935%**。8 图、1000 步记忆诊断未通过，相关负结果与追加检查已保留。详细协议、数据范围和局限留在项目报告中。
+YOLOv13 当前的完整 COCO val2017 AP 为原实现 **41.5928%**、SDPA **41.5935%**。最新端到端计时的五轮配对中位降幅为 **6.93%**；六组同图训练揭示了种子与输入几何敏感性，原主协议仍未通过。详细协议、数据范围和局限留在项目报告中。
 
 ## 仓库布局
 
