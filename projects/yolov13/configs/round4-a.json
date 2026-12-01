@@ -1,0 +1,33 @@
+{
+  "registered_date": "2026-12-01",
+  "scope": "Plan A: backend correctness, tiny-set trajectories, end-to-end timing, resource estimate",
+  "budget": {"gpu_process_seconds": 14400, "managed_output_bytes": 800000000, "total_incremental_disk_limit_bytes": 1000000000},
+  "diagnostic": {
+    "data_manifest": "artifacts/round3/overfit/data-manifest.json",
+    "seeds": [42, 43, 44], "imgsz": [320, 640], "epochs": 1000,
+    "batch": 8, "nbs": 8, "optimizer": "AdamW", "lr0": 0.001, "lrf": 0.1,
+    "weight_decay": 0.0, "warmup_epochs": 0.0, "amp": false,
+    "attention_backend": "manual", "augmentation": "inherit all zero image-augmentation settings from round3; verify inactive Albumentations",
+    "trace": "every real training forward, before optimizer update; all 22 ground-truth objects",
+    "final_evaluation": "last.pt only; rect=True primary, rect=False matched square-input sensitivity",
+    "success": {"AP50": 0.95, "AP50_95": 0.70},
+    "interpretation": "same-image diagnostic, not generalization; equal update count is not equal compute"
+  },
+  "e2e": {
+    "weights": "weights/yolov13n.pt", "backends": ["manual", "sdpa"], "imgsz": 640, "batch": 1,
+    "half": false, "rect": false, "conf": 0.25, "iou": 0.7, "max_det": 300,
+    "images": 128, "selection": "reuse the fixed stage2 image IDs; no selection by performance",
+    "rounds": 5, "warmup": 20, "order_seed": 20261201,
+    "primary": "unsegmented wall time: JPEG read/decode through CPU detection array; resident model, warm OS file cache",
+    "secondary": "separately synchronized stage timing; not summed to replace primary latency",
+    "quality": "same-image detections compared with standard YOLO.predict at identical settings",
+    "acceptance": "report paired round medians and P95; call a consistent reduction only if every paired round is faster and median reduction >=5%"
+  },
+  "training_capacity": {
+    "imgsz": 640, "microbatches": [8, 16], "warmup": 10, "measured_steps": 50,
+    "precision": "AMP", "source": "repeat locally available training images for a throughput probe only",
+    "full_dataset_images": 118287, "full_epochs": 600,
+    "interpretation": "conditional compute estimate, not full-COCO training or a promise of wall time"
+  },
+  "preserve": "Earlier evidence is immutable; no full COCO download, full training, or YOLOE work in Plan A"
+}
