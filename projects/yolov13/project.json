@@ -3,8 +3,8 @@
   "id": "yolov13",
   "title": "YOLOv13 复现与诊断",
   "kind": "reproduction",
-  "status": "active",
-  "summary": "完整 COCO 权重验证、六组训练轨迹与端到端计时完成；全 COCO 从零训练和充分训练的消融未完成。",
+  "status": "completed",
+  "summary": "已结项。完成官方权重完整 COCO 验证、小预算训练与推理评测。完整 COCO 从零训练及充分训练后的模块消融仍待验证。",
   "python": "3.11",
   "upstream": {
     "path": "third_party/yolov13",
