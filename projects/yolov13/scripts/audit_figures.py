@@ -1,7 +1,7 @@
 """Rebuild every archived scientific plot in isolation and compare pixels, without altering originals."""
 import hashlib
 import json
-import os
+from tempfile import mkdtemp
 from pathlib import Path
 import subprocess
 import sys
@@ -10,7 +10,6 @@ import numpy as np
 import matplotlib
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'artifacts/round4-a'
 
 
 def sha(path):
@@ -18,7 +17,9 @@ def sha(path):
 
 
 def main():
-    staging=ROOT/'runs/round4-a/figure-audit'
+    audit_root = ROOT / 'runs/round4-a/figure-audit'
+    audit_root.mkdir(parents=True, exist_ok=True)
+    staging = Path(mkdtemp(prefix='charts-', dir=audit_root))
     groups=[('stage34','summarize_stage34',['training','evaluations'],['optimization-selection.json'],
              ['training-curves.png','inference-tradeoffs.png']),
             ('round3','plot_round3',['overfit','overfit-assignment','full-validation'],[],
@@ -67,7 +68,8 @@ def main():
             'method':'fresh Python subprocess for each plotting script; input measurements reused; output redirected to runs/round4-a/figure-audit',
             'scope':'data-to-figure reproducibility; underlying measurements have separate experiment audits',
             'charts':records,'coco_photos':photos,'no_generated_illustrations_in_project_artifacts':True}
-    (OUT/'figure-provenance.json').write_text(json.dumps(result,indent=2)+'\n')
+    (staging/'figure-provenance.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(f'Replay output: {staging}')
     print(json.dumps({k:v for k,v in result.items() if k not in ('charts','coco_photos')},indent=2))
 
 

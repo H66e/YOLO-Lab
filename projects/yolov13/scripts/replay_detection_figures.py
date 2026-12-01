@@ -17,7 +17,7 @@ def main():
     selected=json.loads((ROOT/'artifacts/data-manifest.json').read_text())['images'][:4]
     sources=[ROOT/'data/coco/images/val2017'/item['file_name'] for item in selected]
     for path,item in zip(sources,selected):assert sha(path)==item['sha256']
-    out=ROOT/'runs/round4-a/figure-audit/photos';out.mkdir(exist_ok=True)
+    out=ROOT/'runs/round4-a/figure-audit/photos';out.mkdir(parents=True,exist_ok=True)
     with attention_backend('manual'):
         results=YOLO(str(weights)).predict([str(p) for p in sources],imgsz=640,conf=.25,iou=.7,device='0',verbose=False)
     rows=[]
@@ -32,7 +32,7 @@ def main():
     record={'created_at':now(),'script_sha256':sha(__file__),'weight_sha256':sha(weights),
             'source':'first four fixed manifest images; COCO photos with predicted boxes, labels and scores',
             'images':rows,'all_pixels_identical':all(r['pixels_identical'] for r in rows)}
-    write_json(ROOT/'artifacts/round4-a/photo-replay.json',record)
+    write_json(out/'photo-replay.json',record)
     print(json.dumps(record,indent=2))
     assert record['all_pixels_identical'],'Inspect rendering differences; do not overwrite archived images'
 

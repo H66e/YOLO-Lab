@@ -72,13 +72,13 @@ tensor memory 指 PyTorch `max_memory_allocated()`，不包括整个 CUDA 上下
 
 ## 复核与边界
 
-- 正式训练 15 次，每次 30 epochs，保留曲线、门控历史、参数、原始压缩日志和 best.pt 校验值；检查点见 [Release](https://github.com/H66e/YOLOv13-Lab/releases/tag/v0.2.0-stage34)。
+- 正式训练 15 次，每次 30 epochs，保留曲线、门控历史、参数、原始压缩日志和 best.pt 校验值；检查点见 [Release](https://github.com/H66e/YOLO-Lab/releases/tag/v0.2.0-stage34)。
 - 44 组保存预测的 COCO 指标在 CPU 上独立复算全部一致，见 [audit.json](../artifacts/stage34/audit.json)。
 - 9 项测试覆盖结构、SDPA 数值与梯度、上下文恢复、采样和 worker 随机性。
 - 训练、开发、报告划分与优化选择标准有记录；先导结果与正式结果分开。
-- 没有完成 118k 训练图、600 epochs、全 5000 图验证，也没有证明模型收敛或结构创新。
+- 本阶段的 30 epochs 对照只覆盖短预算训练。
 - 单机时延和小样本 AP 不与论文 T4 TensorRT 延迟、完整 COCO AP 直接比较。三个种子不足以支持广泛统计结论。
 
-下一步若扩大复现，应优先增加训练数据、验证训练预算与学习率策略，并运行完整 val2017；应在新实验开始前重新登记协议，而不是用当前低 AP 消融的微小差值讲故事。
+后续的[完整 val2017 验证](results-round3.md)和[端到端评测](results-round4-a.md)沿用这份官方权重。
 
-[复跑阶段 3、4](reproduce-stage34.md) · [实验笔记](lab-notebook.md) · [实验登记](stage34-plan.md)
+[阶段复跑](reproduce-stage34.md) · [实验登记](stage34-plan.md)

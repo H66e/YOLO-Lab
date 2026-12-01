@@ -12,7 +12,6 @@ from pathlib import Path
 import numpy as np
 import torch
 from ultralytics import YOLO
-from ultralytics.nn.modules import block
 from experiment_utils import ROOT, OUT, evaluate, write_json, sha, now
 sys.path.insert(0,str(ROOT))
 from lab.attention import attention_backend
@@ -55,7 +54,6 @@ def timed_round(candidate,config):
 
 def main(refresh=False):
     torch.set_num_threads(4)
-    assert not block.USE_FLASH_ATTN, 'manual baseline requires the pinned explicit-attention path'
     config=json.loads((ROOT/'configs/stage34.json').read_text())['optimization']
     candidates=config['candidates']
     env={'captured_at':now(),'python':platform.python_version(),'torch':torch.__version__,

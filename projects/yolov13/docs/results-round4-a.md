@@ -94,5 +94,3 @@
 原始 [训练汇总](../artifacts/round4-a/training-summary.json)、[端到端数据](../artifacts/round4-a/e2e/summary.json)、[追加容量探针](../artifacts/round4-a/capacity-scale1024/results.json)均可追溯到协议、源码和环境指纹。六个最终检查点通过 [v0.4.0-round4-a](https://github.com/H66e/YOLO-Lab/releases/tag/v0.4.0-round4-a) 提供，[清单](../artifacts/round4-a/checkpoint-manifest.json)包含 SHA-256。复跑命令见[复跑文档](reproduce-round4-a.md)。
 
 全部 8 张实验图表都从保存数据重新编程绘制，逐像素一致；4 张 COCO 检测示例重新推理和叠加后文件哈希一致。未使用生成图片替代测量结果，详见[图表来源与核对](figure-provenance.md)。本轮管理目录按文件大小合计约 108.5MB，含发布用硬链接；去重后约 75.0MB。连同代码、Git 增量及额外余量的保守核算约 134.1MB，低于 1GB 上限。
-
-下一步应先明确要解决的是小目标监督不足还是输入几何敏感性，分别设计受控实验；完整 COCO 从零训练及达到有效精度后的模块消融仍需单独安排资源。当前证据不支持宣称已复现论文的全部训练结论，也没有启动 YOLOE。

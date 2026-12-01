@@ -1,3 +1,11 @@
-# 先导实验：不作为独立种子统计
+# 固定采样种子的先导实验
 
-这些已完成的运行使用上游固定 DataLoader generator。预训练路线出现相同曲线，因此不把这批结果当作独立的三种子重复。正式实验将实验 seed 传入采样器和 worker，其他超参数、数据划分均保持不变。保留先导曲线、运行记录、日志和评价指标以追溯研究判断。先导权重与原始预测保留在本地 runs，正式发布的权重来自修正后的运行。
+预训练路线的三个种子产生相同曲线。正式实验将 seed 传入采样器和 worker 后重新运行，统计使用[正式训练汇总](../training-summary.json)。
+
+[原始训练记录](training.tar.gz)包含 15 组先导运行的配置、逐轮指标、门控历史、运行记录和控制台日志，共 75 个文件。归档保留原目录结构。在本目录可直接读取一条曲线：
+
+```bash
+tar -xOzf training.tar.gz training/pretrained_seed42/results.csv
+```
+
+[评价指标](evaluation-metrics.json) · [训练选择记录](training-selection.json)

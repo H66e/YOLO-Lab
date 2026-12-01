@@ -8,7 +8,7 @@
 
 `scripts/run_round4_a.py` 为每个子进程保存开始与结束时间、命令、退出码、用时和峰值文件大小。失败运行同样计入时间。同名任务不能覆盖，存在未结算运行时也不能继续；发生主进程中断，应先检查子进程并如实结算。账本和压缩日志位于 `artifacts/round4-a/`，训练目录位于 `runs/round4-a/`。
 
-已发布的 `artifacts/round4-a/` 是原始证据。复跑请使用单独的 Git 工作副本，复用已有数据与环境，不必复制大目录；先将该副本中已有的这一证据目录归档，并从干净的运行目录开始。不要在包含历史账本的目录中重置预算。需要下载原始检查点时使用文末命令，无需再次训练。
+已发布的 `artifacts/round4-a/` 是原始证据。复跑请使用单独的 Git 工作副本，复用已有数据与环境，不必复制大目录；先将该副本中已有的这一证据目录归档，并从干净的运行目录开始。不要在包含历史账本的目录中重置预算。如只需发布的权重，请在包含原始 `checkpoint-manifest.json` 的工作副本中执行 `scripts/download_checkpoints.py --stage round4-a`。
 
 ## 六组训练轨迹
 
@@ -53,16 +53,14 @@ trace 来自训练模型的即时参数，最终验证沿用上游保存的 EMA 
 
 该探针每个 microbatch 更新一次，不含 EMA、验证、checkpoint 保存或多卡通信；统一权重衰减也不同于官方分组参数配方。条件时间估算只计算 `118287 × 600 / 吞吐`，不能据此声称单卡配方等价于官方训练，也不能视为完整数据集的实际耗时。
 
-## 审计和检查点
+## 核对指标与图表
+
+八张统计图的复绘需要阶段 3、4 的检查点。数据准备和复绘命令见[图表来源与复核](figure-provenance.md)。
 
 ```bash
 .venv/bin/python scripts/analyze_round4_a.py
 .venv/bin/python scripts/audit_tiny_geometry.py
-.venv/bin/python scripts/audit_figures.py
 .venv/bin/python -m pytest -q
-
-# 只下载发布的最终权重，并逐个核对 SHA-256
-.venv/bin/python scripts/download_checkpoints.py --stage round4-a
 ```
 
 分析脚本在 CPU 上重新读取原始 YOLO 标签和保存的像素坐标预测，按验证器相同的 resize、letterbox、逆变换及裁剪处理标签，再重建 IoU 匹配并复算全部 12 组同图验证 AP。它复用固定上游的匹配与 AP 积分函数，同时核对 6000 步、132000 条目标记录、配对初始化与采样顺序，以及 seed42/320 对旧曲线的重现。这属于独立执行的预测重放，不能称为独立实现了另一套 AP 算法。几何审计另保存变换后的原图坐标标签，便于检查 IoU 边界。

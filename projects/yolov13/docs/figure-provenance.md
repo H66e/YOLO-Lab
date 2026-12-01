@@ -19,15 +19,12 @@
 
 ## 复核命令
 
-在 `projects/yolov13/` 使用项目环境运行。阶段 3、4 的汇总程序也核对历史 checkpoint；若本地没有这些文件，可先用 `scripts/download_checkpoints.py --stage stage34` 下载已发布的权重，无需重新训练：
+在项目目录按[数据准备步骤](reproduce-stage34.md)取得 COCO128 和固定验证子集，并准备官方 Nano 权重。阶段 3、4 绘图程序还会核对 15 个训练检查点。下载和复核命令如下。
 
 ```bash
-# CPU：所有统计图复绘，写入独立目录并比较像素
-.venv/bin/python scripts/audit_figures.py
-
-# GPU：四张固定 COCO 示例重新预测和叠加；计入本轮预算
-.venv/bin/python scripts/run_round4_a.py photo-replay \
-  .venv/bin/python scripts/replay_detection_figures.py
+.venv/bin/python scripts/download_checkpoints.py --stage stage34
+.venv/bin/python scripts/audit_figures.py           # CPU 复绘 8 张统计图
+.venv/bin/python scripts/replay_detection_figures.py  # GPU 重放 4 张检测示例
 ```
 
-复绘输出保存在 `runs/round4-a/figure-audit/`，不会覆盖历史图片。训练、评价和图像来源不变时，绘图不需要再次运行训练。跨 Matplotlib、字体或渲染库版本可能产生像素差异，应核对环境，不可用重新生成的曲线覆盖测量数据。
+CPU 复绘每次在 `runs/round4-a/figure-audit/charts-*/` 新建目录，记录本次生成的图片和哈希。示例照片和本次预测的核对记录写入同级的 `photos/`。跨环境比较像素时需核对 Matplotlib、字体和渲染库版本。
