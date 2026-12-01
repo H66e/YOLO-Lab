@@ -1,0 +1,33 @@
+{
+  "name": "scratch_seed42",
+  "variant": "scratch",
+  "seed": 42,
+  "status": "completed",
+  "started_at": "2026-12-01T11:42:40.431604+08:00",
+  "protocol_sha256": "7e40c8e490dba04f7f66c2021ae13e91e50c31712a6242c20f20e8fcafe5ff89",
+  "script_sha256": "e6a51f906b24ccb6ca8ea7de18e0fb72dd9068c7a2d47a9151599aab92ac33b0",
+  "dataset_manifest_sha256": "3c12b7286049ff119b3867128396b514aa4f134d49c51554a8c6824d61a52a0b",
+  "initial_state_sha256": "7ceae95f8085e5e01cde746edd09111a2673e79d6cb3b4bdc8696fecfe2151ec",
+  "train_images": 128,
+  "dev_images": 64,
+  "batches_per_epoch": 8,
+  "gate_requires_grad": {
+    "model.12": true,
+    "model.13": true,
+    "model.14": true,
+    "model.18": true,
+    "model.23": true,
+    "model.27": true,
+    "model.31": true
+  },
+  "best_dev_epoch": 18,
+  "best_dev_fitness": 0.00095,
+  "finished_at": "2026-12-01T11:43:06.976198+08:00",
+  "epochs_completed": 30,
+  "best_checkpoint": "runs/stage34_train/scratch_seed42/weights/best.pt",
+  "best_checkpoint_sha256": "a063a763b57a2bc2af83ba58a48e9168808ddb6fe82060f434f024fd89a23d92",
+  "last_checkpoint_sha256": "2f1ecaef533fa5af8dfd89c0b20eb4b0571b994ad8b63feba84d1197f70532d3",
+  "initialization": "random",
+  "best_selection": "development framework AP50:95",
+  "gate_history_epochs": 30
+}

@@ -1,4 +1,4 @@
-........                                                                 [100%]
+.........                                                                [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:64
   /home/hejin/yolo/.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
@@ -26,5 +26,48 @@
   /home/hejin/yolo/.venv/lib/python3.11/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
     ParserElement.enablePackrat()
 
+tests/test_loader_seed.py::test_seed_controls_both_shuffle_and_worker_randomness
+  /home/hejin/yolo/.venv/lib/python3.11/site-packages/_pytest/threadexception.py:82: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-3 (_pin_memory_loop)
+  
+  Traceback (most recent call last):
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+      self.run()
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/threading.py", line 982, in run
+      self._target(*self._args, **self._kwargs)
+    File "/home/hejin/yolo/.venv/lib/python3.11/site-packages/torch/utils/data/_utils/pin_memory.py", line 61, in _pin_memory_loop
+      do_one_step()
+    File "/home/hejin/yolo/.venv/lib/python3.11/site-packages/torch/utils/data/_utils/pin_memory.py", line 37, in do_one_step
+      r = in_queue.get(timeout=MP_STATUS_CHECK_INTERVAL)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/queues.py", line 122, in get
+      return _ForkingPickler.loads(res)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/home/hejin/yolo/.venv/lib/python3.11/site-packages/torch/multiprocessing/reductions.py", line 541, in rebuild_storage_fd
+      fd = df.detach()
+           ^^^^^^^^^^^
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_sharer.py", line 57, in detach
+      with _resource_sharer.get_connection(self._id) as conn:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/resource_sharer.py", line 86, in get_connection
+      c = Client(address, authkey=process.current_process().authkey)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 526, in Client
+      deliver_challenge(c, authkey)
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 757, in deliver_challenge
+      response = connection.recv_bytes(256)        # reject large message
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 216, in recv_bytes
+      buf = self._recv_bytes(maxlength)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
+      buf = self._recv(4)
+            ^^^^^^^^^^^^^
+    File "/home/hejin/dl2/.tools/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 395, in _recv
+      chunk = read(handle, remaining)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  ConnectionResetError: [Errno 104] Connection reset by peer
+  
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-8 passed, 14 warnings in 0.87s
+9 passed, 15 warnings in 1.02s

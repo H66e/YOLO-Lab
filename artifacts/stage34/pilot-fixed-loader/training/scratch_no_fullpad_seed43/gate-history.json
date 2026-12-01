@@ -1,0 +1,362 @@
+[
+  {
+    "epoch": 1,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 2,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 3,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 4,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 5,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 6,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 7,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 8,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 9,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 10,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 11,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 12,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 13,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 14,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 15,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 16,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 17,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 18,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 19,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 20,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 21,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 22,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 23,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 24,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 25,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 26,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 27,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 28,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 29,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  },
+  {
+    "epoch": 30,
+    "gates": {
+      "model.12": 0.0,
+      "model.13": 0.0,
+      "model.14": 0.0,
+      "model.18": 0.0,
+      "model.23": 0.0,
+      "model.27": 0.0,
+      "model.31": 0.0
+    }
+  }
+]

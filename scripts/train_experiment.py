@@ -10,6 +10,8 @@ from ultralytics import YOLO
 from ultralytics.utils.torch_utils import init_seeds
 from ultralytics.nn.modules.block import FullPAD_Tunnel
 from experiment_utils import ROOT, OUT, now, sha, write_json, verify_data
+sys.path.insert(0,str(ROOT))
+from lab.trainer import SeededDetectionTrainer
 
 
 def state_hash(model):
@@ -43,6 +45,10 @@ def main(variant,seed):
     history=[]
     def start(trainer):
         record['initial_state_sha256']=state_hash(trainer.model)
+        record['torch_initial_seed']=torch.initial_seed()
+        record['train_loader_generator_seed']=trainer.train_loader.generator.initial_seed()
+        record['trainer_source_sha256']=sha(ROOT/'lab/trainer.py')
+        assert record['train_loader_generator_seed']==6148914691236517205+seed
         record['train_images']=len(trainer.train_loader.dataset)
         record['dev_images']=len(trainer.test_loader.dataset)
         record['batches_per_epoch']=len(trainer.train_loader)
@@ -68,7 +74,7 @@ def main(variant,seed):
     args={**config['train'], **followup['variants'].get(variant, {}), 'data':str(ROOT/'data/stage34/dataset.yaml'),
           'seed':seed,'project':str(ROOT/'runs/stage34_train'),'name':name,'exist_ok':False,
           'freeze':config['fullpad_layers'] if variant=='scratch_no_fullpad' else None}
-    model.train(**args)
+    model.train(trainer=SeededDetectionTrainer,**args)
     trainer=model.trainer
     shutil.copy2(trainer.csv,folder/'results.csv')
     shutil.copy2(trainer.save_dir/'args.yaml',folder/'args.yaml')
