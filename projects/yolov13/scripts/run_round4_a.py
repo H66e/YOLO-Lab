@@ -45,7 +45,7 @@ def run(name,command):
         used=sum(j['seconds'] for j in ledger['jobs'])
         remaining=limits['gpu_process_seconds']-used
         # Reserve enough for a checkpoint written between monitor polls.
-        if remaining<=0 or size(MANAGED)>limits['managed_output_bytes']-100_000_000:
+        if remaining<=8 or size(MANAGED)>limits['managed_output_bytes']-100_000_000:
             raise RuntimeError('Registered experiment budget exhausted')
         entry={'name':name,'command':command,'started_at':now(),'status':'running'}
         ledger['jobs'].append(entry);write(path,ledger)
@@ -60,8 +60,8 @@ def run(name,command):
                 while process.poll() is None:
                     elapsed=time.monotonic()-start
                     peak=max(peak,size(MANAGED))
-                    if elapsed>=remaining-6 or peak>limits['managed_output_bytes']-100_000_000:
-                        reason='time budget' if elapsed>=remaining-6 else 'disk reserve'
+                    if elapsed>=remaining-8 or peak>limits['managed_output_bytes']-100_000_000:
+                        reason='time budget' if elapsed>=remaining-8 else 'disk reserve'
                         break
                     time.sleep(min(2,max(.01,remaining-elapsed)))
             finally:
