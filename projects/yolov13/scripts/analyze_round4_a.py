@@ -177,20 +177,25 @@ def main():
                        next(r['median_ms'] for r in timing if r['round']==i and r['backend']=='manual')) for i in range(5)]
     np.testing.assert_allclose(reductions,e2e['paired_round_reduction_percent'],rtol=0,atol=1e-12)
     assert e2e['consistent_reduction']==(all(v>0 for v in reductions) and np.median(reductions)>=5)
-    capacity=json.loads((OUT/'capacity/results.json').read_text())
-    for result in capacity['results']:
-        assert len(result['samples'])==50
-        speed=result['microbatch']*50/(sum(s['total_ms'] for s in result['samples'])/1000)
-        np.testing.assert_allclose(speed,result['images_per_second'],rtol=0,atol=1e-12)
-        np.testing.assert_allclose(118287*600/speed/3600,result['conditional_600epoch_hours'],rtol=0,atol=1e-12)
+    skipped={}
+    for name in ('capacity','capacity-scale1024'):
+        capacity=json.loads((OUT/name/'results.json').read_text())
+        skipped[name]=[]
+        for result in capacity['results']:
+            assert len(result['samples'])==50
+            speed=result['microbatch']*50/(sum(s['total_ms'] for s in result['samples'])/1000)
+            np.testing.assert_allclose(speed,result['images_per_second'],rtol=0,atol=1e-12)
+            np.testing.assert_allclose(118287*600/speed/3600,result['conditional_600epoch_hours'],rtol=0,atol=1e-12)
+            assert result['measured_updates_skipped']==sum(s['optimizer_update_skipped'] for s in result['samples'])
+            skipped[name].append(result['measured_updates_skipped'])
     audit.update(all_passed=True,e2e_latency_samples_checked=1280,reference_comparisons=256,
-                 capacity_samples_checked=100,e2e_acceptance_recomputed=True)
+                 capacity_samples_checked=200,capacity_updates_skipped=skipped,e2e_acceptance_recomputed=True)
     write_json(OUT/'audit.json',audit)
     fig,axes=plt.subplots(1,2,figsize=(11,4))
     for backend,color in [('manual','#2867b2'),('sdpa','#d05a24')]:
         rows=[r for r in timing if r['backend']==backend]
         axes[0].plot([r['round']+1 for r in rows],[r['median_ms'] for r in rows],'o-',color=color,label=backend)
-    axes[0].set_xlabel('Paired round');axes[0].set_ylabel('JPEG-to-CPU median (ms)');axes[0].legend();axes[0].set_title('Primary: no intermediate timing barriers')
+    axes[0].set_xlabel('Paired round');axes[0].set_xticks(range(1,6));axes[0].set_ylabel('JPEG-to-CPU median (ms)');axes[0].legend();axes[0].set_title('Primary: no intermediate timing barriers')
     stages=list(e2e['stage_summary']['manual']);bottom=np.zeros(2)
     for stage in stages:
         values=[e2e['stage_summary'][b][stage]['mean_ms'] for b in ('manual','sdpa')]

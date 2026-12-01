@@ -1,0 +1,1425 @@
+{
+  "started_at": "2026-12-01T16:02:12.350199+08:00",
+  "config": {
+    "imgsz": 640,
+    "microbatches": [
+      8,
+      16
+    ],
+    "warmup": 10,
+    "measured_steps": 50,
+    "precision": "AMP",
+    "source": "repeat locally available training images for a throughput probe only",
+    "full_dataset_images": 118287,
+    "full_epochs": 600,
+    "interpretation": "conditional compute estimate, not full-COCO training or a promise of wall time"
+  },
+  "runtime": {
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "numpy": "1.26.4",
+      "opencv-python": "4.9.0.80",
+      "scipy": "1.13.1",
+      "pycocotools": "2.0.8",
+      "PyYAML": "6.0.2"
+    },
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "driver": "595.99.02",
+    "threads": 4,
+    "deterministic": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "attention": {
+      "external_flash_attn_version": null,
+      "upstream_flash_attn_enabled": false,
+      "implementations": {
+        "manual": "lab.attention.manual_forward: explicit matmul, input dtype",
+        "sdpa": "lab.attention.sdpa_forward: PyTorch dispatch"
+      },
+      "sdpa_enabled": {
+        "flash_sdp_enabled": true,
+        "mem_efficient_sdp_enabled": true,
+        "math_sdp_enabled": true,
+        "cudnn_sdp_enabled": true
+      },
+      "float32_matmul_precision": "highest"
+    }
+  },
+  "implementation": {
+    "upstream_commit": "73289949533efac82bb5f72ec19b746618656bd2",
+    "source_tree_sha256": "1eaaeee80bd0478d1e02bfeddcd122103304a8f0b5faafbdc89b7d3fdabcaf7e"
+  },
+  "dataset_manifest_sha256": "3c12b7286049ff119b3867128396b514aa4f134d49c51554a8c6824d61a52a0b",
+  "scope": "128 local COCO128 images, two loader workers, warmed file cache; SGD update every microbatch, FP16 AMP, manual attention",
+  "limitations": [
+    "not full COCO or a convergence experiment",
+    "no EMA, validation, checkpoint writes or distributed communication in timed steps",
+    "no accumulation; a different effective batch changes update cost and optimization",
+    "uniform optimizer weight decay for this capacity probe, not the official grouped training recipe",
+    "thermal and shared-machine conditions can vary over long runs"
+  ],
+  "results": [
+    {
+      "microbatch": 8,
+      "samples": [
+        {
+          "step": 10,
+          "total_ms": 82.605214,
+          "data_wait_ms": 0.365894,
+          "loss": [
+            3.2775275707244873,
+            5.706398963928223,
+            4.2273149490356445
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 11,
+          "total_ms": 73.778161,
+          "data_wait_ms": 0.077296,
+          "loss": [
+            3.1574203968048096,
+            5.606111526489258,
+            4.217896461486816
+          ],
+          "optimizer_update_skipped": true
+        },
+        {
+          "step": 12,
+          "total_ms": 76.019085,
+          "data_wait_ms": 0.146549,
+          "loss": [
+            3.3982489109039307,
+            5.661736011505127,
+            4.2098565101623535
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 13,
+          "total_ms": 79.046572,
+          "data_wait_ms": 0.06333,
+          "loss": [
+            3.8284149169921875,
+            5.746065139770508,
+            4.283838748931885
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 14,
+          "total_ms": 76.92391,
+          "data_wait_ms": 0.065997,
+          "loss": [
+            3.631479024887085,
+            5.682399749755859,
+            4.315063953399658
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 15,
+          "total_ms": 75.34731,
+          "data_wait_ms": 0.061477,
+          "loss": [
+            4.079317092895508,
+            5.776935577392578,
+            4.440436840057373
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 16,
+          "total_ms": 73.162604,
+          "data_wait_ms": 0.265658,
+          "loss": [
+            3.781465530395508,
+            5.737517356872559,
+            4.3160080909729
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 17,
+          "total_ms": 76.738719,
+          "data_wait_ms": 0.157403,
+          "loss": [
+            3.5295286178588867,
+            5.763737678527832,
+            4.320106506347656
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 18,
+          "total_ms": 76.791614,
+          "data_wait_ms": 0.128301,
+          "loss": [
+            3.85619854927063,
+            5.765580177307129,
+            4.211432933807373
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 19,
+          "total_ms": 75.33647,
+          "data_wait_ms": 0.066393,
+          "loss": [
+            3.309028387069702,
+            5.703252792358398,
+            4.333812713623047
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 20,
+          "total_ms": 76.024585,
+          "data_wait_ms": 0.063116,
+          "loss": [
+            3.689682960510254,
+            5.75586462020874,
+            4.181242942810059
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 21,
+          "total_ms": 75.111093,
+          "data_wait_ms": 0.065591,
+          "loss": [
+            3.527153730392456,
+            5.687910079956055,
+            4.193639278411865
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 22,
+          "total_ms": 75.725144,
+          "data_wait_ms": 0.067564,
+          "loss": [
+            3.329599380493164,
+            5.727391242980957,
+            4.245599746704102
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 23,
+          "total_ms": 75.530561,
+          "data_wait_ms": 0.062571,
+          "loss": [
+            3.4464521408081055,
+            5.671131134033203,
+            4.303615570068359
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 24,
+          "total_ms": 76.787366,
+          "data_wait_ms": 0.059181,
+          "loss": [
+            3.2698514461517334,
+            5.774791240692139,
+            4.199665069580078
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 25,
+          "total_ms": 76.11739,
+          "data_wait_ms": 0.057723,
+          "loss": [
+            3.447324514389038,
+            5.765679836273193,
+            4.211695671081543
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 26,
+          "total_ms": 77.618145,
+          "data_wait_ms": 0.167743,
+          "loss": [
+            3.5266709327697754,
+            5.6862077713012695,
+            4.213855266571045
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 27,
+          "total_ms": 75.460498,
+          "data_wait_ms": 0.061852,
+          "loss": [
+            3.6633481979370117,
+            5.580576419830322,
+            4.212519645690918
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 28,
+          "total_ms": 74.614097,
+          "data_wait_ms": 0.105501,
+          "loss": [
+            3.5693488121032715,
+            5.665811061859131,
+            4.212205410003662
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 29,
+          "total_ms": 75.215585,
+          "data_wait_ms": 0.063764,
+          "loss": [
+            3.4273290634155273,
+            5.611640453338623,
+            4.274418830871582
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 30,
+          "total_ms": 78.470201,
+          "data_wait_ms": 0.061642,
+          "loss": [
+            3.423231601715088,
+            5.752880096435547,
+            4.284443378448486
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 31,
+          "total_ms": 77.356161,
+          "data_wait_ms": 0.145935,
+          "loss": [
+            3.825990915298462,
+            5.921297550201416,
+            4.20857048034668
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 32,
+          "total_ms": 76.105019,
+          "data_wait_ms": 0.142032,
+          "loss": [
+            3.5437018871307373,
+            5.658147811889648,
+            4.395376682281494
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 33,
+          "total_ms": 77.386361,
+          "data_wait_ms": 0.060136,
+          "loss": [
+            3.525132894515991,
+            5.621570110321045,
+            4.294101715087891
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 34,
+          "total_ms": 76.134794,
+          "data_wait_ms": 0.065577,
+          "loss": [
+            3.6108808517456055,
+            5.717160224914551,
+            4.175813674926758
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 35,
+          "total_ms": 78.23558,
+          "data_wait_ms": 0.060563,
+          "loss": [
+            3.9522135257720947,
+            5.713627338409424,
+            4.228724002838135
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 36,
+          "total_ms": 77.549329,
+          "data_wait_ms": 0.113792,
+          "loss": [
+            4.0408124923706055,
+            5.843359470367432,
+            4.175819396972656
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 37,
+          "total_ms": 75.854662,
+          "data_wait_ms": 0.076339,
+          "loss": [
+            3.4149329662323,
+            5.673583030700684,
+            4.21473503112793
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 38,
+          "total_ms": 79.371499,
+          "data_wait_ms": 0.061956,
+          "loss": [
+            3.57562255859375,
+            5.877439498901367,
+            4.205659866333008
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 39,
+          "total_ms": 77.105136,
+          "data_wait_ms": 0.066852,
+          "loss": [
+            3.690120220184326,
+            5.809784889221191,
+            4.230710506439209
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 40,
+          "total_ms": 77.300584,
+          "data_wait_ms": 0.116506,
+          "loss": [
+            3.5712661743164062,
+            5.724992275238037,
+            4.290039539337158
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 41,
+          "total_ms": 77.717386,
+          "data_wait_ms": 0.059847,
+          "loss": [
+            3.3324148654937744,
+            5.436220169067383,
+            4.293060779571533
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 42,
+          "total_ms": 75.717251,
+          "data_wait_ms": 0.095691,
+          "loss": [
+            3.8232860565185547,
+            5.728561878204346,
+            4.1771650314331055
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 43,
+          "total_ms": 77.174768,
+          "data_wait_ms": 0.06469,
+          "loss": [
+            3.9013991355895996,
+            5.6858062744140625,
+            4.194345951080322
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 44,
+          "total_ms": 76.398445,
+          "data_wait_ms": 0.098798,
+          "loss": [
+            3.802928924560547,
+            5.659102916717529,
+            4.188510417938232
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 45,
+          "total_ms": 78.3112,
+          "data_wait_ms": 0.203055,
+          "loss": [
+            3.7582626342773438,
+            5.7719831466674805,
+            4.172405242919922
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 46,
+          "total_ms": 76.971813,
+          "data_wait_ms": 0.070943,
+          "loss": [
+            3.597111463546753,
+            5.652487754821777,
+            4.174027442932129
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 47,
+          "total_ms": 76.313256,
+          "data_wait_ms": 0.107194,
+          "loss": [
+            3.2998695373535156,
+            5.77933406829834,
+            4.215761661529541
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 48,
+          "total_ms": 76.319713,
+          "data_wait_ms": 0.082321,
+          "loss": [
+            3.4202539920806885,
+            5.659730434417725,
+            4.145458698272705
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 49,
+          "total_ms": 75.332942,
+          "data_wait_ms": 0.065698,
+          "loss": [
+            3.4712917804718018,
+            5.894482135772705,
+            4.155141830444336
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 50,
+          "total_ms": 76.479283,
+          "data_wait_ms": 0.134355,
+          "loss": [
+            3.5591025352478027,
+            5.696324348449707,
+            4.155662536621094
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 51,
+          "total_ms": 74.700267,
+          "data_wait_ms": 0.05773,
+          "loss": [
+            3.3675878047943115,
+            5.8907246589660645,
+            4.149937629699707
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 52,
+          "total_ms": 78.638533,
+          "data_wait_ms": 0.064175,
+          "loss": [
+            3.6436212062835693,
+            5.660419940948486,
+            4.168490409851074
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 53,
+          "total_ms": 74.498196,
+          "data_wait_ms": 0.095515,
+          "loss": [
+            3.6367509365081787,
+            5.877926349639893,
+            4.110442161560059
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 54,
+          "total_ms": 75.804475,
+          "data_wait_ms": 0.059899,
+          "loss": [
+            3.5124895572662354,
+            5.649772644042969,
+            4.1356611251831055
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 55,
+          "total_ms": 76.435415,
+          "data_wait_ms": 0.064874,
+          "loss": [
+            3.71077561378479,
+            5.665853023529053,
+            4.128108024597168
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 56,
+          "total_ms": 77.359374,
+          "data_wait_ms": 0.2362,
+          "loss": [
+            3.643721103668213,
+            5.64402437210083,
+            4.202577114105225
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 57,
+          "total_ms": 78.023658,
+          "data_wait_ms": 0.094907,
+          "loss": [
+            3.5874691009521484,
+            5.709178924560547,
+            4.1039838790893555
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 58,
+          "total_ms": 77.618771,
+          "data_wait_ms": 0.059946,
+          "loss": [
+            3.7324721813201904,
+            5.626816749572754,
+            4.126901626586914
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 59,
+          "total_ms": 74.878946,
+          "data_wait_ms": 0.061255,
+          "loss": [
+            3.844315528869629,
+            5.7556891441345215,
+            4.151525974273682
+          ],
+          "optimizer_update_skipped": false
+        }
+      ],
+      "images_per_second": 104.45181083470703,
+      "step_median_ms": 76.41693000000001,
+      "step_p95_ms": 78.86295444999999,
+      "peak_allocated_bytes": 2127150592,
+      "peak_reserved_bytes": 2384461824,
+      "measured_updates_skipped": 1,
+      "conditional_600epoch_hours": 188.7425391906112,
+      "effective_config": {
+        "task": "detect",
+        "mode": "train",
+        "model": null,
+        "data": "/home/hejin/yolo/projects/yolov13/data/stage34/dataset.yaml",
+        "epochs": 100,
+        "time": null,
+        "patience": 100,
+        "batch": 8,
+        "imgsz": 640,
+        "save": true,
+        "save_period": -1,
+        "cache": false,
+        "device": null,
+        "workers": 2,
+        "project": null,
+        "name": null,
+        "exist_ok": false,
+        "pretrained": true,
+        "optimizer": "auto",
+        "verbose": true,
+        "seed": 0,
+        "deterministic": true,
+        "single_cls": false,
+        "rect": false,
+        "cos_lr": false,
+        "close_mosaic": 10,
+        "resume": false,
+        "amp": true,
+        "fraction": 1.0,
+        "profile": false,
+        "freeze": null,
+        "multi_scale": false,
+        "overlap_mask": true,
+        "mask_ratio": 4,
+        "dropout": 0.0,
+        "val": true,
+        "split": "val",
+        "save_json": false,
+        "save_hybrid": false,
+        "conf": null,
+        "iou": 0.7,
+        "max_det": 300,
+        "half": false,
+        "dnn": false,
+        "plots": true,
+        "source": null,
+        "vid_stride": 1,
+        "stream_buffer": false,
+        "visualize": false,
+        "augment": false,
+        "agnostic_nms": false,
+        "classes": null,
+        "retina_masks": false,
+        "embed": null,
+        "show": false,
+        "save_frames": false,
+        "save_txt": false,
+        "save_conf": false,
+        "save_crop": false,
+        "show_labels": true,
+        "show_conf": true,
+        "show_boxes": true,
+        "line_width": null,
+        "format": "torchscript",
+        "keras": false,
+        "optimize": false,
+        "int8": false,
+        "dynamic": false,
+        "simplify": true,
+        "opset": null,
+        "workspace": null,
+        "nms": false,
+        "lr0": 0.01,
+        "lrf": 0.01,
+        "momentum": 0.937,
+        "weight_decay": 0.0005,
+        "warmup_epochs": 3.0,
+        "warmup_momentum": 0.8,
+        "warmup_bias_lr": 0.0,
+        "box": 7.5,
+        "cls": 0.5,
+        "dfl": 1.5,
+        "pose": 12.0,
+        "kobj": 1.0,
+        "nbs": 64,
+        "hsv_h": 0.015,
+        "hsv_s": 0.7,
+        "hsv_v": 0.4,
+        "degrees": 0.0,
+        "translate": 0.1,
+        "scale": 0.5,
+        "shear": 0.0,
+        "perspective": 0.0,
+        "flipud": 0.0,
+        "fliplr": 0.5,
+        "bgr": 0.0,
+        "mosaic": 1.0,
+        "mixup": 0.0,
+        "copy_paste": 0.1,
+        "copy_paste_mode": "flip",
+        "auto_augment": "randaugment",
+        "erasing": 0.4,
+        "crop_fraction": 1.0,
+        "cfg": null,
+        "tracker": "botsort.yaml"
+      }
+    },
+    {
+      "microbatch": 16,
+      "samples": [
+        {
+          "step": 10,
+          "total_ms": 147.189089,
+          "data_wait_ms": 0.116503,
+          "loss": [
+            3.8464365005493164,
+            5.806492328643799,
+            4.37799596786499
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 11,
+          "total_ms": 144.084044,
+          "data_wait_ms": 0.076276,
+          "loss": [
+            3.6526429653167725,
+            5.627199649810791,
+            4.264430046081543
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 12,
+          "total_ms": 144.882532,
+          "data_wait_ms": 0.163478,
+          "loss": [
+            3.8348159790039062,
+            5.816880702972412,
+            4.249290466308594
+          ],
+          "optimizer_update_skipped": true
+        },
+        {
+          "step": 13,
+          "total_ms": 150.542128,
+          "data_wait_ms": 0.11408,
+          "loss": [
+            3.4860973358154297,
+            5.622836112976074,
+            4.28270149230957
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 14,
+          "total_ms": 145.917656,
+          "data_wait_ms": 0.070765,
+          "loss": [
+            3.7812633514404297,
+            5.734504699707031,
+            4.261626243591309
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 15,
+          "total_ms": 143.716845,
+          "data_wait_ms": 0.172536,
+          "loss": [
+            3.556403636932373,
+            5.764565944671631,
+            4.205268383026123
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 16,
+          "total_ms": 142.23187,
+          "data_wait_ms": 0.081113,
+          "loss": [
+            3.5695250034332275,
+            5.702591419219971,
+            4.263069152832031
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 17,
+          "total_ms": 143.319022,
+          "data_wait_ms": 0.067505,
+          "loss": [
+            3.6811554431915283,
+            5.761936187744141,
+            4.365390300750732
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 18,
+          "total_ms": 141.346319,
+          "data_wait_ms": 0.0686,
+          "loss": [
+            3.5515944957733154,
+            5.74870491027832,
+            4.293496608734131
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 19,
+          "total_ms": 145.120989,
+          "data_wait_ms": 0.087829,
+          "loss": [
+            3.6211371421813965,
+            5.824100494384766,
+            4.308151721954346
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 20,
+          "total_ms": 148.695715,
+          "data_wait_ms": 0.100448,
+          "loss": [
+            3.563154697418213,
+            5.680012226104736,
+            4.327819347381592
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 21,
+          "total_ms": 147.615509,
+          "data_wait_ms": 0.066911,
+          "loss": [
+            3.781069755554199,
+            5.650496959686279,
+            4.3004655838012695
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 22,
+          "total_ms": 146.937246,
+          "data_wait_ms": 0.060022,
+          "loss": [
+            3.547441005706787,
+            5.739771366119385,
+            4.2180495262146
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 23,
+          "total_ms": 144.960006,
+          "data_wait_ms": 0.067137,
+          "loss": [
+            3.2495455741882324,
+            5.63433837890625,
+            4.297697067260742
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 24,
+          "total_ms": 144.017546,
+          "data_wait_ms": 0.084232,
+          "loss": [
+            3.2727580070495605,
+            5.614246368408203,
+            4.235959053039551
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 25,
+          "total_ms": 141.418376,
+          "data_wait_ms": 0.060101,
+          "loss": [
+            3.7612040042877197,
+            5.702913761138916,
+            4.320365905761719
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 26,
+          "total_ms": 144.83076,
+          "data_wait_ms": 0.066749,
+          "loss": [
+            3.5882909297943115,
+            5.678785800933838,
+            4.250582695007324
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 27,
+          "total_ms": 150.943602,
+          "data_wait_ms": 0.062664,
+          "loss": [
+            3.722421407699585,
+            5.7525553703308105,
+            4.377606391906738
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 28,
+          "total_ms": 147.553911,
+          "data_wait_ms": 0.100638,
+          "loss": [
+            3.599113702774048,
+            5.74265193939209,
+            4.224353313446045
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 29,
+          "total_ms": 145.897794,
+          "data_wait_ms": 0.06775,
+          "loss": [
+            3.6229546070098877,
+            5.770610809326172,
+            4.238943576812744
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 30,
+          "total_ms": 144.026915,
+          "data_wait_ms": 0.059864,
+          "loss": [
+            3.660712480545044,
+            5.718556880950928,
+            4.224055767059326
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 31,
+          "total_ms": 147.129989,
+          "data_wait_ms": 0.140115,
+          "loss": [
+            3.6933329105377197,
+            5.683680534362793,
+            4.226283073425293
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 32,
+          "total_ms": 145.771494,
+          "data_wait_ms": 0.105199,
+          "loss": [
+            3.5967214107513428,
+            5.796640396118164,
+            4.2485246658325195
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 33,
+          "total_ms": 146.411279,
+          "data_wait_ms": 0.276783,
+          "loss": [
+            3.5978474617004395,
+            5.738918304443359,
+            4.209250450134277
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 34,
+          "total_ms": 149.37638,
+          "data_wait_ms": 0.060395,
+          "loss": [
+            3.539001941680908,
+            5.849853038787842,
+            4.208826541900635
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 35,
+          "total_ms": 146.564486,
+          "data_wait_ms": 0.163727,
+          "loss": [
+            3.2298266887664795,
+            5.728190898895264,
+            4.244221210479736
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 36,
+          "total_ms": 144.414736,
+          "data_wait_ms": 0.098239,
+          "loss": [
+            3.79427170753479,
+            5.751210689544678,
+            4.183938503265381
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 37,
+          "total_ms": 144.367018,
+          "data_wait_ms": 0.066731,
+          "loss": [
+            3.7850565910339355,
+            5.6797895431518555,
+            4.185868740081787
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 38,
+          "total_ms": 146.268214,
+          "data_wait_ms": 0.063756,
+          "loss": [
+            3.6729037761688232,
+            5.696991920471191,
+            4.214871406555176
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 39,
+          "total_ms": 145.700998,
+          "data_wait_ms": 0.064041,
+          "loss": [
+            3.7130913734436035,
+            5.769189834594727,
+            4.207545280456543
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 40,
+          "total_ms": 146.108997,
+          "data_wait_ms": 0.074089,
+          "loss": [
+            3.777784585952759,
+            5.79373836517334,
+            4.206459999084473
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 41,
+          "total_ms": 143.816061,
+          "data_wait_ms": 0.061831,
+          "loss": [
+            3.421034336090088,
+            5.776400089263916,
+            4.17677640914917
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 42,
+          "total_ms": 145.837775,
+          "data_wait_ms": 0.099603,
+          "loss": [
+            3.458613872528076,
+            5.66036319732666,
+            4.200325012207031
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 43,
+          "total_ms": 145.951591,
+          "data_wait_ms": 0.071893,
+          "loss": [
+            3.502277135848999,
+            5.683298587799072,
+            4.186854839324951
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 44,
+          "total_ms": 146.275805,
+          "data_wait_ms": 0.092724,
+          "loss": [
+            3.7934629917144775,
+            5.778120517730713,
+            4.173515319824219
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 45,
+          "total_ms": 143.384068,
+          "data_wait_ms": 0.066048,
+          "loss": [
+            3.7374706268310547,
+            5.7481369972229,
+            4.180579662322998
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 46,
+          "total_ms": 147.475557,
+          "data_wait_ms": 0.07398,
+          "loss": [
+            3.4273757934570312,
+            5.71985387802124,
+            4.176224708557129
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 47,
+          "total_ms": 144.478275,
+          "data_wait_ms": 0.065224,
+          "loss": [
+            3.835472583770752,
+            5.753899574279785,
+            4.165433883666992
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 48,
+          "total_ms": 147.166562,
+          "data_wait_ms": 0.080295,
+          "loss": [
+            3.769545316696167,
+            5.783572673797607,
+            4.141138076782227
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 49,
+          "total_ms": 143.784766,
+          "data_wait_ms": 0.063762,
+          "loss": [
+            3.763322591781616,
+            5.6457200050354,
+            4.135576248168945
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 50,
+          "total_ms": 143.336225,
+          "data_wait_ms": 0.064639,
+          "loss": [
+            3.6222522258758545,
+            5.650074005126953,
+            4.142861843109131
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 51,
+          "total_ms": 142.913692,
+          "data_wait_ms": 0.06845,
+          "loss": [
+            3.565645217895508,
+            5.602086544036865,
+            4.126293182373047
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 52,
+          "total_ms": 145.297066,
+          "data_wait_ms": 0.097809,
+          "loss": [
+            3.9252023696899414,
+            5.769988536834717,
+            4.117734909057617
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 53,
+          "total_ms": 144.925659,
+          "data_wait_ms": 0.070599,
+          "loss": [
+            3.535595178604126,
+            5.604291915893555,
+            4.121053695678711
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 54,
+          "total_ms": 149.027035,
+          "data_wait_ms": 0.07149,
+          "loss": [
+            3.7761318683624268,
+            5.519370079040527,
+            4.119112968444824
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 55,
+          "total_ms": 148.459227,
+          "data_wait_ms": 0.060046,
+          "loss": [
+            3.551142454147339,
+            5.667604446411133,
+            4.0848469734191895
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 56,
+          "total_ms": 143.775671,
+          "data_wait_ms": 0.08174,
+          "loss": [
+            3.659353256225586,
+            5.5128326416015625,
+            4.089202880859375
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 57,
+          "total_ms": 145.227765,
+          "data_wait_ms": 0.066168,
+          "loss": [
+            3.567200183868408,
+            5.484338760375977,
+            4.104476451873779
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 58,
+          "total_ms": 143.173346,
+          "data_wait_ms": 0.069017,
+          "loss": [
+            3.3268699645996094,
+            5.343206405639648,
+            4.091775894165039
+          ],
+          "optimizer_update_skipped": false
+        },
+        {
+          "step": 59,
+          "total_ms": 144.023496,
+          "data_wait_ms": 0.056479,
+          "loss": [
+            3.614518404006958,
+            5.505185127258301,
+            4.029666423797607
+          ],
+          "optimizer_update_skipped": false
+        }
+      ],
+      "images_per_second": 109.95519026781022,
+      "step_median_ms": 145.2624155,
+      "step_p95_ms": 149.21917475,
+      "peak_allocated_bytes": 4172770304,
+      "peak_reserved_bytes": 4645191680,
+      "measured_updates_skipped": 1,
+      "conditional_600epoch_hours": 179.29576541118942,
+      "effective_config": {
+        "task": "detect",
+        "mode": "train",
+        "model": null,
+        "data": "/home/hejin/yolo/projects/yolov13/data/stage34/dataset.yaml",
+        "epochs": 100,
+        "time": null,
+        "patience": 100,
+        "batch": 16,
+        "imgsz": 640,
+        "save": true,
+        "save_period": -1,
+        "cache": false,
+        "device": null,
+        "workers": 2,
+        "project": null,
+        "name": null,
+        "exist_ok": false,
+        "pretrained": true,
+        "optimizer": "auto",
+        "verbose": true,
+        "seed": 0,
+        "deterministic": true,
+        "single_cls": false,
+        "rect": false,
+        "cos_lr": false,
+        "close_mosaic": 10,
+        "resume": false,
+        "amp": true,
+        "fraction": 1.0,
+        "profile": false,
+        "freeze": null,
+        "multi_scale": false,
+        "overlap_mask": true,
+        "mask_ratio": 4,
+        "dropout": 0.0,
+        "val": true,
+        "split": "val",
+        "save_json": false,
+        "save_hybrid": false,
+        "conf": null,
+        "iou": 0.7,
+        "max_det": 300,
+        "half": false,
+        "dnn": false,
+        "plots": true,
+        "source": null,
+        "vid_stride": 1,
+        "stream_buffer": false,
+        "visualize": false,
+        "augment": false,
+        "agnostic_nms": false,
+        "classes": null,
+        "retina_masks": false,
+        "embed": null,
+        "show": false,
+        "save_frames": false,
+        "save_txt": false,
+        "save_conf": false,
+        "save_crop": false,
+        "show_labels": true,
+        "show_conf": true,
+        "show_boxes": true,
+        "line_width": null,
+        "format": "torchscript",
+        "keras": false,
+        "optimize": false,
+        "int8": false,
+        "dynamic": false,
+        "simplify": true,
+        "opset": null,
+        "workspace": null,
+        "nms": false,
+        "lr0": 0.01,
+        "lrf": 0.01,
+        "momentum": 0.937,
+        "weight_decay": 0.0005,
+        "warmup_epochs": 3.0,
+        "warmup_momentum": 0.8,
+        "warmup_bias_lr": 0.0,
+        "box": 7.5,
+        "cls": 0.5,
+        "dfl": 1.5,
+        "pose": 12.0,
+        "kobj": 1.0,
+        "nbs": 64,
+        "hsv_h": 0.015,
+        "hsv_s": 0.7,
+        "hsv_v": 0.4,
+        "degrees": 0.0,
+        "translate": 0.1,
+        "scale": 0.5,
+        "shear": 0.0,
+        "perspective": 0.0,
+        "flipud": 0.0,
+        "fliplr": 0.5,
+        "bgr": 0.0,
+        "mosaic": 1.0,
+        "mixup": 0.0,
+        "copy_paste": 0.1,
+        "copy_paste_mode": "flip",
+        "auto_augment": "randaugment",
+        "erasing": 0.4,
+        "crop_fraction": 1.0,
+        "cfg": null,
+        "tracker": "botsort.yaml"
+      }
+    }
+  ],
+  "disk": {
+    "total": 85378473984,
+    "used": 62459174912,
+    "free": 18535256064,
+    "existing_paths": {
+      "data/val2017.zip": 235406,
+      "data/round3-full": 296829,
+      "data/coco128.zip": 6983030,
+      "data/val2017-full.zip.parts": 815585330,
+      "data/round4-a": 2511,
+      "data/coco": 839097738,
+      "data/coco128": 7051543,
+      "data/stage34": 21383,
+      "data/round3-overfit": 2340,
+      "data/coco128.zip.parts": 6983030,
+      "data/val2017-full.zip": 815585330
+    }
+  },
+  "finished_at": "2026-12-01T16:02:28.082585+08:00"
+}

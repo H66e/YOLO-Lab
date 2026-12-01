@@ -1,5 +1,6 @@
 """Small local-data training throughput probe; not an accuracy or full-dataset experiment."""
 import gc
+import argparse
 import json
 import shutil
 import sys
@@ -18,7 +19,7 @@ from lab.trainer import seeded_loader
 from lab.attention import attention_backend
 
 
-def probe(batch,config):
+def probe(batch,config,init_scale):
     init_seeds(42,deterministic=True)
     model=YOLO('yolov13n.yaml').model.cuda().float().train()
     args=get_cfg(overrides={'data':str(ROOT/'data/stage34/dataset.yaml'),'imgsz':config['imgsz'],
@@ -30,7 +31,7 @@ def probe(batch,config):
     iterator=iter(loader)
     model.args=args
     optimizer=torch.optim.SGD(model.parameters(),lr=.01,momentum=.937,weight_decay=.0005,nesterov=True)
-    scaler=torch.amp.GradScaler('cuda')
+    scaler=torch.amp.GradScaler('cuda',init_scale=init_scale)
     samples=[]
     with attention_backend('manual'):
         for step in range(config['warmup']+config['measured_steps']):
@@ -55,6 +56,7 @@ def probe(batch,config):
             if step>=config['warmup']:
                 samples.append({'step':step,'total_ms':(end-start)/1e6,'data_wait_ms':(loaded-start)/1e6,
                                 'loss':components.detach().cpu().tolist(),
+                                'scale_before':scale,'scale_after':scaler.get_scale(),
                                 'optimizer_update_skipped':scaler.get_scale()<scale})
     seconds=sum(s['total_ms'] for s in samples)/1000
     throughput=batch*len(samples)/seconds
@@ -71,12 +73,13 @@ def probe(batch,config):
     return result
 
 
-def main():
-    out=ROOT/'artifacts/round4-a/capacity';out.mkdir(parents=True,exist_ok=False)
+def main(init_scale=65536.,name='capacity'):
+    assert name in ('capacity','capacity-scale1024')
+    out=ROOT/'artifacts/round4-a'/name;out.mkdir(parents=True,exist_ok=False)
     config=json.loads((ROOT/'configs/round4-a.json').read_text())['training_capacity']
     verify_data()
     torch.set_num_threads(4)
-    record={'started_at':now(),'config':config,'runtime':runtime_identity(),
+    record={'started_at':now(),'config':config,'init_scale':init_scale,'runtime':runtime_identity(),
             'implementation':implementation_identity([__file__,ROOT/'lab/trainer.py']),
             'dataset_manifest_sha256':sha(ROOT/'artifacts/stage34/data-manifest.json'),
             'scope':'128 local COCO128 images, two loader workers, warmed file cache; SGD update every microbatch, FP16 AMP, manual attention',
@@ -84,7 +87,7 @@ def main():
                            'no accumulation; a different effective batch changes update cost and optimization',
                            'uniform optimizer weight decay for this capacity probe, not the official grouped training recipe',
                            'thermal and shared-machine conditions can vary over long runs']}
-    record['results']=[probe(b,config) for b in config['microbatches']]
+    record['results']=[probe(b,config,init_scale) for b in config['microbatches']]
     disk=shutil.disk_usage(ROOT)
     record['disk']={'total':disk.total,'used':disk.used,'free':disk.free,
                     'existing_paths':{str(p.relative_to(ROOT)):sum(f.stat().st_size for f in p.rglob('*') if f.is_file())
@@ -95,4 +98,8 @@ def main():
     for r in record['results']:print(json.dumps({k:v for k,v in r.items() if k not in ('samples','effective_config')},indent=2))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--init-scale',type=float,default=65536.)
+    parser.add_argument('--name',default='capacity')
+    args=parser.parse_args();main(args.init_scale,args.name)
