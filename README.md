@@ -1,22 +1,42 @@
 <h1 align="center">YOLO-Lab</h1>
 
 <p align="center">
+  <strong>YOLOv13</strong> for object detection · <strong>YOLOE</strong> for prompt-driven instance segmentation
+</p>
+
+<p align="center">
   <a href="#reproduced-results">Results</a> ·
   <a href="#inside-the-experiments">Experiments</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#data-code-and-releases">Data &amp; code</a>
 </p>
 
-<p align="center">
-  <img src="projects/yolov13/artifacts/figures/000000005529.jpg" width="22%" alt="YOLOv13 detects a skier and their skis in deep snow">
-  <img src="projects/yolov13/artifacts/figures/000000009448.jpg" width="27.3%" alt="YOLOv13 detects a person beneath a blue umbrella">
-  <img src="projects/yolov13/artifacts/figures/000000021167.jpg" width="21.1%" alt="YOLOv13 detects two people, a tie and a wine glass at a reception">
-  <img src="projects/yolov13/artifacts/figures/000000022705.jpg" width="23.9%" alt="YOLOv13 detects a person in a kitchen, misses the glass in her hand and labels an extra refrigerator">
-</p>
+<table align="center">
+  <thead>
+    <tr>
+      <th width="50%"><a href="projects/yolov13/README.md">YOLOv13-N</a></th>
+      <th width="50%"><a href="projects/yoloe/README.md">YOLOE-v8-S</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="projects/yolov13/artifacts/figures/000000021167.jpg" width="200" alt="YOLOv13 draws boxes around people, a tie and a wine glass"></td>
+      <td align="center"><img src="projects/yoloe/artifacts/examples/000000021167-person.jpg" width="200" alt="YOLOE shades the two people in the same photograph in response to the text prompt person"></td>
+    </tr>
+    <tr>
+      <td valign="top"><strong>Detect objects.</strong> The model searches its 80 COCO classes and draws boxes for people, a tie and a wine glass.</td>
+      <td valign="top"><strong>Choose what to segment.</strong> Given the single text prompt <code>person</code>, the model returns a separate mask for each of the two people.</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="projects/yolov13/README.md">Project report</a> · <a href="projects/yolov13/docs/reproduce.md">Setup</a></td>
+      <td align="center"><a href="projects/yoloe/README.md">Project report</a> · <a href="projects/yoloe/docs/reproduce.md">Setup</a></td>
+    </tr>
+  </tbody>
+</table>
 
-*Four YOLOv13-N predictions on COCO val2017. At the same 0.25 confidence threshold, the wine glass is detected in the third image and missed in the fourth.* [Photo credits](projects/yolov13/artifacts/figures/ATTRIBUTION.md) · [Prediction replay](projects/yolov13/artifacts/round4-a/photo-replay.json)
+*Both models ran on COCO val2017 image 21167 at a confidence threshold of 0.25. Photograph by ChefMattRock, with model predictions overlaid.* [Original photograph](https://www.flickr.com/photos/chefmattrock/3397730036/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [Reproduce the overlays](#reproduce-the-opening-images)
 
-Can the released checkpoints match the papers on COCO and LVIS? How much changes when we replace the attention operator or choose a different image as a visual prompt? Each project includes the pinned author code, evaluation settings, saved predictions and instructions for repeating the measurements. The detailed lab reports are in Chinese. [YOLOv13 report](projects/yolov13/README.md) · [YOLOE report](projects/yoloe/README.md)
+The experiments below validate the authors’ checkpoints, then test how faster attention affects YOLOv13 latency and how the choice of reference images affects YOLOE accuracy. The two project reports are in Chinese. Each links the pinned code, measurements and replay commands.
 
 ## Reproduced results
 
@@ -28,6 +48,8 @@ Can the released checkpoints match the papers on COCO and LVIS? How much changes
 | YOLOE-v8-S · open weights, 1,203 text prompts | LVIS minival · 4,809 images | **27.94**¹ | — | [LVIS scores](projects/yoloe/artifacts/lvis-text4809/metrics.json) |
 
 COCO AP is averaged over IoU thresholds from 0.50 to 0.95 and shown on a 0–100 scale. ¹ LVIS uses **Fixed AP**, retaining up to 10,000 predictions per category across the dataset. The two YOLOE rows on COCO use the same images and evaluation pipeline. The transfer checkpoint has seen COCO training labels, which matters when interpreting its 2.51-point box AP gain. [COCO protocol](projects/yoloe/docs/coco-evaluation.md) · [LVIS protocol](projects/yoloe/docs/lvis.md)
+
+**Training scope.** The full-dataset scores above come from released checkpoints. Local training covers short multi-seed runs, linear probing and eight-image diagnostics. Training YOLOv13 from scratch on all of COCO and repeating YOLOE pretraining on Objects365 and GoldG remain open. [YOLOv13 training record](projects/yolov13/docs/results-stage34.md) · [YOLOE training record](projects/yoloe/docs/scratch-diagnostic.md) · [Roadmap](docs/roadmap.md)
 
 ## Inside the experiments
 
@@ -45,8 +67,6 @@ Five groups of reference images were fixed before inference. For each of six cla
 
 ![Pooled minus mean single-reference box AP for five support groups, with class-level results on the 1,000-image confirmation set](projects/yoloe/artifacts/prompt-banks/paired-ap.png)
 
-**How far the reproductions go.** The full-dataset scores above come from released checkpoints. Local training covers short multi-seed runs, linear probing and eight-image diagnostics. Training YOLOv13 from scratch on all of COCO and repeating YOLOE pretraining on Objects365 and GoldG remain open. [YOLOv13 training record](projects/yolov13/docs/results-stage34.md) · [YOLOE training record](projects/yoloe/docs/scratch-diagnostic.md) · [Roadmap](docs/roadmap.md)
-
 ## Quick start
 
 Clone with submodules to obtain the pinned implementations. The project registry and repository checks use the Python standard library.
@@ -55,6 +75,7 @@ Clone with submodules to obtain the pinned implementations. The project registry
 git clone --recurse-submodules https://github.com/H66e/YOLO-Lab.git
 cd YOLO-Lab
 python3 tools/lab.py list
+python3 tools/lab.py show yolov13
 python3 tools/lab.py show yoloe
 ```
 
@@ -87,6 +108,16 @@ python3 tools/lab.py run yoloe predict -- third_party/yoloe/ultralytics/assets/b
 ```
 
 Both examples write annotated images under the selected project's `runs/` directory. Choose a fresh output filename when repeating the YOLOE example.
+
+### Reproduce the opening images
+
+The left overlay uses the official YOLOv13-N checkpoint and the saved four-image replay. For the right overlay, run the command below from the repository root after setting up YOLOE. Point `COCO_VAL2017` to the directory of **original** COCO validation JPEGs. The resulting file is written under `projects/yoloe/runs/`. [YOLOv13 replay instructions](projects/yolov13/docs/figure-provenance.md) · [Source and output hashes](projects/yolov13/artifacts/round4-a/photo-replay.json) · [YOLOE prediction script](projects/yoloe/scripts/predict.py)
+
+```bash
+COCO_VAL2017=/absolute/path/to/val2017
+python3 tools/lab.py run yoloe predict -- "$COCO_VAL2017/000000021167.jpg" \
+  --names person --device cpu --conf 0.25 --output runs/21167-person.jpg
+```
 
 ## Data, code and releases
 
