@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "pannuke-fusion",
+  "title": "Reference-guided nuclei segmentation on PanNuke",
+  "kind": "study",
+  "status": "active",
+  "summary": "Controlled comparison of an unfused YOLOE segmentation head, a convolutional residual and a YOLOv13 HyperACE residual for two prompted nucleus types.",
+  "entrypoints": {"prepare": "prepare.py", "experiment": "experiment.py", "score": "score.py"},
+  "tests": ["-m", "unittest", "-q", "test_study"],
+  "evidence": ["PROTOCOL.md", "evidence/smoke.json"],
+  "depends_on": ["yoloe", "yolov13"],
+  "python": "3.11"
+}
