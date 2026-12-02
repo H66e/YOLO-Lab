@@ -1,0 +1,137 @@
+{
+  "proposals_sha256": "eca47df9d4ff923b3c64d1621f39901daa20ac33d93df073f0f320bd71782263",
+  "fits": [
+    {
+      "delta": -0.783052921295166,
+      "candidate_offsets": 2010,
+      "balanced_accuracy": 0.5700108602488392,
+      "zero_balanced_accuracy": 0.5248895800022626,
+      "class_counts_by_bank": [
+        [
+          257,
+          688
+        ],
+        [
+          265,
+          798
+        ]
+      ],
+      "seed": 17,
+      "held_out_bank": 0,
+      "fitting_banks": [
+        1,
+        2
+      ]
+    },
+    {
+      "delta": 1.0721611976623535,
+      "candidate_offsets": 1943,
+      "balanced_accuracy": 0.5683739735063441,
+      "zero_balanced_accuracy": 0.5345578092021741,
+      "class_counts_by_bank": [
+        [
+          245,
+          633
+        ],
+        [
+          265,
+          798
+        ]
+      ],
+      "seed": 17,
+      "held_out_bank": 1,
+      "fitting_banks": [
+        0,
+        2
+      ]
+    },
+    {
+      "delta": 1.0721611976623535,
+      "candidate_offsets": 1825,
+      "balanced_accuracy": 0.566800464261534,
+      "zero_balanced_accuracy": 0.5267311646808635,
+      "class_counts_by_bank": [
+        [
+          245,
+          633
+        ],
+        [
+          257,
+          688
+        ]
+      ],
+      "seed": 17,
+      "held_out_bank": 2,
+      "fitting_banks": [
+        0,
+        1
+      ]
+    },
+    {
+      "delta": -0.8478941917419434,
+      "candidate_offsets": 2109,
+      "balanced_accuracy": 0.5705842083027075,
+      "zero_balanced_accuracy": 0.5405570630549933,
+      "class_counts_by_bank": [
+        [
+          262,
+          770
+        ],
+        [
+          267,
+          809
+        ]
+      ],
+      "seed": 31,
+      "held_out_bank": 0,
+      "fitting_banks": [
+        1,
+        2
+      ]
+    },
+    {
+      "delta": 0.9945006370544434,
+      "candidate_offsets": 2013,
+      "balanced_accuracy": 0.6022321818563379,
+      "zero_balanced_accuracy": 0.5598072369330807,
+      "class_counts_by_bank": [
+        [
+          257,
+          678
+        ],
+        [
+          267,
+          809
+        ]
+      ],
+      "seed": 31,
+      "held_out_bank": 1,
+      "fitting_banks": [
+        0,
+        2
+      ]
+    },
+    {
+      "delta": 0.9945006370544434,
+      "candidate_offsets": 1969,
+      "balanced_accuracy": 0.5825600013773631,
+      "zero_balanced_accuracy": 0.5257982059986386,
+      "class_counts_by_bank": [
+        [
+          257,
+          678
+        ],
+        [
+          262,
+          770
+        ]
+      ],
+      "seed": 31,
+      "held_out_bank": 2,
+      "fitting_banks": [
+        0,
+        1
+      ]
+    }
+  ]
+}

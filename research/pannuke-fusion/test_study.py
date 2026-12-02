@@ -10,9 +10,35 @@ from model import Fusion, parameters
 from score import match, metrics
 from switch_audit import equal_counts
 from switch_score import paired_counts, statistics
+from typing_study import assign, confusion, fit_offset, proposal_union, recalls
 
 
 class StudyTests(unittest.TestCase):
+    def test_typing_union_preserves_original_streams_and_shared_identity(self):
+        streams = [np.array([4, 1]), np.array([1, 7])]
+        anchors, flags = proposal_union(streams)
+        np.testing.assert_equal(anchors, [1, 4, 7])
+        np.testing.assert_equal(flags, [3, 1, 2])
+        np.testing.assert_equal(streams, [[4, 1], [1, 7]])
+        np.testing.assert_equal(assign([-1., 0., 1.], 0), [1, 1, 0])
+        a = confusion([0, 1, 0], assign([-1., 0., 1.], 0))
+        b = confusion([0, 1, 0], assign([-1., 0., 1.], 1))
+        np.testing.assert_equal(a.sum(1), b.sum(1))
+
+    def test_offset_search_matches_exhaustive_balanced_bank_objective(self):
+        banks = [(np.array([2., 3., 0., 1.]), np.array([0, 0, 1, 1])),
+                 (np.array([4., 4., 4., -1., 2.]), np.array([0, 0, 0, 1, 1]))]
+        d = np.unique(np.concatenate([b[0] for b in banks]))
+        grid = np.unique(np.r_[0., np.nextafter(d[0], -np.inf), (d[:-1]+d[1:])/2, d[-1]])
+        values = [np.mean([recalls(confusion(y, assign(x, t))).mean() for x, y in banks]) for t in grid]
+        expected = min([t for t, v in zip(grid, values) if v >= max(values)-1e-12], key=lambda t: (abs(t), t))
+        fit = fit_offset(banks)
+        self.assertEqual(fit["delta"], expected)
+        self.assertAlmostEqual(fit["balanced_accuracy"], max(values))
+        tied = fit_offset([(np.ones(2), np.array([0, 1]))])
+        self.assertEqual(tied["delta"], 0.)
+        self.assertEqual(tied["balanced_accuracy"], .5)
+
     def test_hard_background_sampling_excludes_positives_and_retains_random_examples(self):
         logits = np.column_stack((np.arange(400), -np.arange(400)))
         pool = np.arange(300)

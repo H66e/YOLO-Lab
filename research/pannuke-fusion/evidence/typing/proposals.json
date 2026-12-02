@@ -1,0 +1,67 @@
+{
+  "protocol_sha256": "5d20dca8d54d2d37cb60645b0ad36b144cde2a00b14e93082d8f14ff84d013e3",
+  "code_sha256": "3831bec2ef900d61b0a2d9abc4ac3624a789cc4d7f1e8a9ce368eb9b0508cb67",
+  "sources": {
+    "split.json": "be910c58a84daac7777f67712ccc4f72e23c9e4b06e74ac0cc6cc7dbd1f4e08d",
+    "truth.jsonl.gz": "c536dd1c196b8174a5fa97131140b051ea2675b52a9ee3203fa3c831fe398c7a",
+    "development.json": "8c6b814c5a75de3b52de24a9e75b3443d5bd65892f60692b9e791e8873a7f645",
+    "test.json": "99997ceb09e6a7463fb0ae9a60ec3050170f33fc3d459fac449ad508e1e08d0d",
+    "predictions.jsonl.gz": "7f52029e11f95e4e3154123ce08d46362532f8e03284da066f58734085346d36",
+    "tile_scores.npz": "85d8025c72da22dba64b692764834aa3734fa7c8a39871b0e6991b01b1ae957b",
+    "development-17.npz": "ef2052f1cfd88d826e506f6b2acf645406e509806808db0702a029fd8d048905",
+    "development-31.npz": "c556be20ead33773b0cb13588fdbf49e1ab055a454f9a46e68e0e0d69dc2e36e",
+    "test-17.npz": "eab8acb795f9afc92ed28ca14ef553e1d814a99a8ec4b95c27cc260a61d2fdea",
+    "test-31.npz": "bad0970d4de01f2d481291b90544f25c5bef073440d7f34a6571cef7e0b83d05"
+  },
+  "files": {
+    "fit": {
+      "sha256": "1c2666d88f71c9ca8ecfe474174632e9a1a1542e104542d52ac3bef36d2f3e9c",
+      "records": 384
+    },
+    "development": {
+      "sha256": "fb0149fbb53efd912c243d874750d52fd4ed288b9988a006e6230372a8d35a58",
+      "records": 192
+    },
+    "audit": {
+      "sha256": "eca4dfee811286a30b9b5b5669dc2e2aa35da47263fbf543c649024773cfd947",
+      "records": 768
+    }
+  },
+  "groups": [
+    {
+      "seed": 17,
+      "bank": 1
+    },
+    {
+      "seed": 17,
+      "bank": 2
+    },
+    {
+      "seed": 17,
+      "bank": 3
+    },
+    {
+      "seed": 31,
+      "bank": 1
+    },
+    {
+      "seed": 31,
+      "bank": 2
+    },
+    {
+      "seed": 31,
+      "bank": 3
+    }
+  ],
+  "baseline": {
+    "confidence": [
+      0.02,
+      0.002
+    ],
+    "nms_iou": 0.2,
+    "max_det_per_prompt": 150,
+    "mask_iou": 0.5
+  },
+  "reused_images": true,
+  "original_audit_records_checked": 768
+}
