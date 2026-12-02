@@ -16,4 +16,23 @@
 - **Fixed AP。** 先跨图像按类别稳定排序，每类最多保留 10,000 框，余下 4,393,925 框。随后由 LVIS API 处理每张图中哪些类确认存在、哪些明确不存在、哪些没有穷尽标注。先在图像上过滤未知类别再截全局排名，会改变计分边界。
 - **实现复核。** 为适应 16 GB 级主机内存，复算按类别分开调用固定的 LVIS API，最后拼接官方 precision/recall 张量。在前 8 张实际图的 33 个有标注类别上，将每类上限收紧到 20，和一次性评分比较，所有汇总指标的最大绝对误差为 0。完整预测另行在 CPU 上重放，逐类和汇总指标一致。
 
-[原始推理清单](../artifacts/lvis-text4809/manifest.json) · [逐类指标与核对记录](../artifacts/lvis-text4809/metrics.json) · [运行与 CPU 复算](reproduce.md) · [完整预测下载](https://github.com/H66e/YOLO-Lab/releases/tag/v0.5.0-yoloe)
+[原始推理清单](../artifacts/lvis-text4809/manifest.json) · [逐类指标与核对记录](../artifacts/lvis-text4809/metrics.json) · [完整预测下载](https://github.com/H66e/YOLO-Lab/releases/tag/v0.5.0-yoloe)
+
+## 重新推理或复算归档
+
+按[环境与数据准备](reproduce.md)安装依赖后，从项目目录执行。重新推理使用开放权重、MobileCLIP 和 val2017 图像，文本编码器每次处理 32 个类名。输出目录取一个新名字。
+
+```bash
+.venv/bin/python scripts/fetch_assets.py model encoder lvis
+.venv/bin/python scripts/lvis_text.py --images data/val2017 --output runs/lvis-reproduction
+.venv/bin/python scripts/score_lvis.py --run runs/lvis-reproduction --output runs/lvis-reproduction/metrics.json
+```
+
+只核验已发布的结果时，准备原始标注和约 59 MB 的压缩预测即可。已有预测可直接执行最后一条命令。评分器先核对文件哈希和图像顺序，再比较汇总指标及逐类 AP。
+
+```bash
+.venv/bin/python scripts/fetch_assets.py lvis
+gh release download v0.5.0-yoloe --repo H66e/YOLO-Lab \
+  --pattern lvis-text4809-predictions.jsonl.gz --output artifacts/lvis-text4809/predictions.jsonl.gz
+.venv/bin/python scripts/score_lvis.py --verify artifacts/lvis-text4809/metrics.json
+```

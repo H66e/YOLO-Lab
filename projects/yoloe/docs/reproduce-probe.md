@@ -18,11 +18,10 @@
 
 ## 复跑与核验
 
-训练用公开 YOLOE-v8-S-seg 开放权重。先完成项目环境和阶段二的 COCO80 文本提示实验。训练脚本核对该实验的权重和投影后类别向量的 SHA-256，避免两轮实验使用不同分类器初始化。以下命令从 `projects/yoloe/` 执行，训练脚本会创建新的输出目录。
+训练用公开 YOLOE-v8-S-seg 开放权重。安装项目环境后，可直接使用已归档的 [COCO80 类别向量](../artifacts/coco-text128/text-pe.npy)。脚本核对权重和向量的 SHA-256 后初始化分类器。以下命令从 `projects/yoloe/` 执行，训练脚本会创建新的输出目录。
 
 ```bash
-mkdir -p data
-curl -fL https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128-seg.zip -o data/coco128-seg.zip
+.venv/bin/python scripts/fetch_assets.py model train
 .venv/bin/python scripts/train_probe.py --out runs/probe-rerun
 ```
 

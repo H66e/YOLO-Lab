@@ -1,8 +1,8 @@
 # YOLOE-v8-S · 开放词表检测与实例分割复现
 
-给一张图和一个从未在配置里写死的类别名，模型能否找到对应的实例？如果只给另一张图上的一个框，能否表达同样的查找意图？YOLOE 把这两种输入与免提示检测放进同一模型家族。本项目使用 ICCV 2025 作者发布的 v8-S 实现，在一张 RTX 5070 Ti Laptop 12 GB 上分别核对提示、训练和推理。[论文](https://arxiv.org/abs/2503.07465v2) · [固定作者代码](https://github.com/THU-MIG/yoloe/tree/40cd606cabdbe2b566d6f14a6b162c89206e9a1b) · [实测环境](artifacts/environment.json)
+本项目复现 ICCV 2025 的 YOLOE-v8-S，在一张 RTX 5070 Ti Laptop 12 GB 上验证了类别名称、跨图参考框和免提示三种输入方式。完整 LVIS minival 的文本检测得到 **27.94 框 Fixed AP**。在完整 COCO val2017 上，作者发布的迁移权重得到 **35.62 框 AP、30.31 掩码 AP**。两项官方权重基准按一位小数均与作者报告一致。[论文](https://arxiv.org/abs/2503.07465v2) · [作者实现与模型表](https://github.com/THU-MIG/yoloe/tree/40cd606cabdbe2b566d6f14a6b162c89206e9a1b) · [实测环境](artifacts/environment.json)
 
-**两个可以对照论文的结果。** 在完整 LVIS minival 上，开放权重配合 1,203 个英文类名测得 **27.94 框 Fixed AP**，作者报告 27.9。在完整 COCO val2017 上，作者发布的线性探测迁移权重测得 **35.62 框 AP、30.31 掩码 AP**，按一位小数均与公开基准一致。这两项都从作者权重出发。下文另列本机实际进行的短训练。[LVIS 结果](docs/lvis.md) · [COCO 结果](docs/coco-evaluation.md) · [实验设计](docs/design.md)
+复现中有两个结果影响了后续判断。在另取的 1,000 张查询图上，三例视觉提示相对同组平均单例的提升中位数为 **8.92 个框 AP 点**。在固定 80 类词表下，折叠分类头的端到端时延降幅为 **3.41%**，低于事前设定的 5% 门槛。下面按四个阶段给出对照、训练诊断和复跑入口。[五组参考图实验](docs/prompt-banks.md) · [端到端测量](docs/folding.md) · [四阶段原始登记](https://github.com/H66e/YOLO-Lab/blob/c9f411b2f82b96d7a613a8e38aa1e2b90ca126de/projects/yoloe/docs/design.md)
 
 ## 跑一次文本提示分割
 
@@ -24,7 +24,7 @@
 | 视觉提示 · SAVPE | 通过参考图特征和框指定的区域，提取描述目标的类别向量。 | 支持图来自 train2017，查询图来自 val2017。检查两组图的 ID 和内容哈希，再将同一个参考框走两条实现路径核对。 |
 | 免提示 · LRPC | 专用检查点先筛选候选位置，再用内置的大词表为候选目标命名。 | 保留完整 4,585 词推理结果，预测完成后才将其中六个同名标签投影到 COCO 类别。 |
 
-这里必须先分清三份权重。开放权重用于文本与视觉提示，PF 权重用于免提示推理，COCO-PE 权重的分类层已经使用 COCO 训练标注完成迁移。即使在相同图片上评价，权重获得的类别信息也不同。[论文与源码对应](docs/design.md) · [权重来源和 SHA-256](scripts/fetch_assets.py)
+这里必须先分清三份权重。开放权重用于文本与视觉提示，PF 权重用于免提示推理，COCO-PE 权重的分类层已经使用 COCO 训练标注完成迁移。即使在相同图片上评价，权重获得的类别信息也不同。[作者检测头](https://github.com/THU-MIG/yoloe/blob/40cd606cabdbe2b566d6f14a6b162c89206e9a1b/ultralytics/nn/modules/head.py) · [模型与提示入口](https://github.com/THU-MIG/yoloe/blob/40cd606cabdbe2b566d6f14a6b162c89206e9a1b/ultralytics/nn/tasks.py) · [权重来源和 SHA-256](scripts/fetch_assets.py)
 
 ## 阶段二 · 完整基准与小子集各能回答什么
 
@@ -46,7 +46,7 @@
 
 ### 同一批查询图，四种提示条件
 
-固定 128 张查询图，评价人、汽车、公交车、狗、瓶子和椅子六类。每个类别按预先规定的顺序从 COCO128 选三张参考图。单例条件使用第一张图的框，三例条件对三个框分别提取向量，取平均后归一化。所有查询图使用同一方形输入和 NMS 设置。[数据与事前协议](docs/prompt-protocol.md)
+固定 128 张查询图，评价人、汽车、公交车、狗、瓶子和椅子六类。每个类别按预先规定的顺序从 COCO128 选三张参考图。单例条件使用第一张图的框，三例条件对三个框分别提取向量，取平均后归一化。所有查询图使用同一方形输入和 NMS 设置。[参考框选择、评价与复跑](docs/prompt-results.md)
 
 | 条件 | 六类框 AP | AP50 |
 | --- | ---: | ---: |
@@ -94,8 +94,8 @@
 | 目标 | 入口 |
 | --- | --- |
 | 在新机器上准备权重、验证图像和标注 | [环境与数据](docs/reproduce.md) |
-| 跳过 GPU 推理，在 CPU 重算完整精度 | [原始预测 Release](https://github.com/H66e/YOLO-Lab/releases/tag/v0.5.0-yoloe) · [LVIS 重放](docs/reproduce.md) · [COCO 重放](docs/coco-evaluation.md) |
-| 改变参考图或比较新的支持集 | [提示脚本与原协议](docs/prompt-protocol.md) |
+| 从原始预测重算完整基准 | [LVIS Fixed AP](docs/lvis.md) · [COCO 框和掩码 AP](docs/coco-evaluation.md) · [全量预测下载](https://github.com/H66e/YOLO-Lab/releases/tag/v0.5.0-yoloe) |
+| 重跑跨图提示或更换参考图 | [四种提示的 128 图对照](docs/prompt-results.md) · [五组配对实验及 42 份预测的重放](docs/prompt-banks-protocol.md) |
 | 查看每张统计图对应的实测数据与绘图命令 | [五张统计图的来源与一键复绘](docs/figures.md) |
 
 **范围。** 已核验 v8-S 的完整 LVIS minival 文本检测、完整 COCO 权重验证，以及本机的跨图提示、短训练和重参数化实验。Objects365/GoldG 大规模预训练、LVIS 全验证集的实例分割、论文的完整视觉提示参考库，以及 T4 TensorRT 和移动端部署仍需对应数据、训练预算和硬件。后续比较可以从已归档的图像 ID、提示、原始预测和逐类 AP 起步。[作者实验设置](https://github.com/THU-MIG/yoloe/tree/40cd606cabdbe2b566d6f14a6b162c89206e9a1b) · [第三方来源](../../NOTICE.md)

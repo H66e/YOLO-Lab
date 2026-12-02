@@ -4,7 +4,7 @@
   "title": "YOLOE 开放提示检测与实例分割",
   "kind": "reproduction",
   "status": "completed",
-  "summary": "v8-S 四阶段已完成。LVIS 文本检测 27.94 Fixed AP，COCO 迁移框/掩码 35.62/30.31 AP。含三类提示、两项三种子训练和端到端测量。",
+  "summary": "v8-S 四阶段已完成。LVIS 文本检测 27.94 Fixed AP，COCO 迁移框/掩码 35.62/30.31 AP。五组视觉提示的配对收益中位数为 8.92 框 AP 点，另有三种子训练诊断与端到端测量。",
   "entrypoints": {
     "fetch": "scripts/fetch_assets.py",
     "predict": "scripts/predict.py",

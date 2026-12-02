@@ -2,7 +2,13 @@
 
 在移动端或服务端运行固定类别的分割时，类别向量可以预先算好。接下来要量的开销是图像在三个尺度上与这些向量的匹配。未折叠路径先做 512 维图像投影和 BN，再逐位置与 80 个类别向量计算相似度，乘上学习到的比例并加偏置。固定类别后，这些线性运算可以组合成一个输出 80 通道的 1×1 卷积。改变词表时需要重新折叠。[作者实现](https://github.com/THU-MIG/yoloe/blob/40cd606cabdbe2b566d6f14a6b162c89206e9a1b/ultralytics/nn/modules/head.py)
 
-两个对照都使用相同的预计算 COCO80 向量和开放权重，省去了每帧文本编码。先统一折叠普通 Conv–BN，再复制模型，仅对其中一份调用作者的分类头折叠。已设置类别时，直接调用整网 `fuse()` 会同时改变公共卷积和分类头。先统一普通卷积才能单独测量类别匹配。[代码](../scripts/benchmark_prompt.py) · [预先登记的协议](stage4-protocol.md)
+两个对照都使用相同的预计算 COCO80 向量和开放权重，省去了每帧文本编码。先统一折叠普通 Conv–BN，再复制模型，仅对其中一份调用作者的分类头折叠。已设置类别时，直接调用整网 `fuse()` 会同时改变公共卷积和分类头。先统一普通卷积才能单独测量类别匹配。[代码](../scripts/benchmark_prompt.py) · [推理前登记的阈值和计时边界](https://github.com/H66e/YOLO-Lab/blob/c9f411b2f82b96d7a613a8e38aa1e2b90ca126de/projects/yoloe/docs/stage4-protocol.md)
+
+## 配对设置
+
+将验证图像按 ID 排序，用种子 42 抽 128 张，再从排好序的样本中隔一张取一张。两个后端在同一轮按相同顺序处理这些图，各预热 12 张，再计时 64 张。单流运行，计时两端同步 CUDA，关闭 TF32。后处理使用置信度 0.25、分类别 NMS IoU 0.7 和每图 300 框上限。
+
+同图同类的检测按框 IoU 做最优配对。事前要求框数相同、框 IoU 至少 0.999、分数绝对误差至多 0.0001、原图二值掩码 IoU 至少 0.995。两个空掩码记 IoU 为 1。通过这些检查后，还要求六轮端到端时延均下降且配对降幅中位数至少为 5%。
 
 ## 测量结果
 
@@ -25,12 +31,12 @@
 
 ## 复跑与复绘
 
-使用项目环境和 COCO val2017 图像。复用阶段二保存的 `text-pe.npy` 及同目录的 `manifest.json`，程序校验图片、权重、原始标注与嵌入的哈希。下例直接使用按 YOLOv13 说明准备的数据布局，从 `projects/yoloe/` 运行。若使用独立数据副本，替换前两个路径即可。
+使用项目环境和 COCO val2017 图像。复用阶段二保存的 `text-pe.npy` 及同目录的 `manifest.json`，程序校验图片、权重、原始标注与嵌入的哈希。从本项目目录运行，前两个路径采用[环境与数据准备](reproduce.md)中的布局。已有 COCO 副本可直接传入对应的标注和图像目录。
 
 ```bash
 .venv/bin/python scripts/benchmark_prompt.py \
-  --annotations ../yolov13/data/coco/annotations/instances_val2017.json \
-  --images ../yolov13/data/coco/images/val2017 \
+  --annotations data/instances_val2017.json \
+  --images data/val2017 \
   --out runs/prompt-benchmark
 .venv/bin/python scripts/benchmark_prompt_report.py runs/prompt-benchmark \
   --out runs/prompt-benchmark
