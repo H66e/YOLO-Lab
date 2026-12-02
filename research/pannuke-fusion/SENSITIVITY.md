@@ -1,0 +1,5 @@
+# Validation-led learning-rate check
+
+Before any fold-3 model scoring, the first six runs showed an operating-point problem. Across the 48 validation tiles and 12 prompts per tile, the convolutional arm emitted only two and zero masks above 0.05 for seeds 17 and 31. The native head emitted 10,862 and 49,696. HyperACE emitted 1,571 and 700. The best validation macro PQ was 0.0186/0.0071 for the native head, 0/0 for the convolution and 0.1080/0.0764 for HyperACE.
+
+This spread could reflect sensitivity to optimization as well as architectural differences. Repeat all six fits at AdamW learning rate 0.0001, keeping the data order, prompts, weight decay, epoch count, initializations, calibration grid, outcome and paired comparisons unchanged. Both learning rates will be reported, including all six held-out results at each rate. No selection across learning rates. If the original architectural ordering reverses or loses support, restrict the claim to the corresponding setting. This check was specified after the first validation and before test inference. No further training settings will be selected using fold 3.

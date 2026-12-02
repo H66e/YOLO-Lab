@@ -3,6 +3,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import platform
 import random
 import sys
 import time
@@ -204,6 +205,13 @@ def main():
             if not (EVIDENCE / "calibration" / (tag(a,s)+".json")).is_file():
                 raise ValueError("Calibrate every comparator before opening fold 3")
     cohort = Cohort(open_model(), split, folds)
+    if args.stage == "fit":
+        pe = cohort.prompts
+        assert pe.shape == (12, 512) and torch.allclose(pe.norm(dim=1), torch.ones(12, device=pe.device), atol=1e-5)
+        write_json(EVIDENCE / "prompt_audit.json", dict(order=QUERIES, cosine=(pe @ pe.T).cpu().tolist()))
+        write_json(EVIDENCE / "environment.json", dict(python=platform.python_version(), torch=torch.__version__,
+                   cuda=torch.version.cuda, gpu=torch.cuda.get_device_name(), input=SIZE,
+                   yoloe_weight_sha256=file_hash(E / "weights/yoloe-v8s-seg.pt")))
     if args.stage == "smoke":
         fit("hyperace", 17, cohort, smoke=True)
         return
@@ -216,14 +224,21 @@ def main():
             model, fusion = fit(arm, seed, cohort)
             val = RUNS / (name+"-val.jsonl.gz")
             predict(model, fusion, cohort, cohort.ids[2], 0.05, val)
-            write_json(cal, calibrate(val, cohort.ids[2]))
+            calibration = calibrate(val, cohort.ids[2])
+            calibration["checkpoint_sha256"] = file_hash(RUNS / (name+".pt"))
+            calibration["split_sha256"] = file_hash(EVIDENCE / "split.json")
+            write_json(cal, calibration)
         else:
             model = open_model()
             fusion = adapter(arm, model)
+            saved = json.loads(cal.read_text())
+            if (saved["checkpoint_sha256"] != file_hash(RUNS / (name+".pt"))
+                    or saved["split_sha256"] != file_hash(EVIDENCE / "split.json")):
+                raise ValueError("Inputs changed after calibration")
             state = torch.load(RUNS / (name+".pt"), map_location="cuda", weights_only=True)
             model.model[-1].load_state_dict(state["head"])
             fusion.load_state_dict(state["fusion"])
-            threshold = json.loads(cal.read_text())["threshold"]
+            threshold = saved["threshold"]
             predict(model, fusion, cohort, cohort.ids[3], threshold, EVIDENCE / "predictions" / (name+".jsonl.gz"))
 
 

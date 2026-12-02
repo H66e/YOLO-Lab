@@ -1,0 +1,20 @@
+{
+  "threshold": 0.5,
+  "grid": [
+    0.05,
+    0.1,
+    0.2,
+    0.35,
+    0.5
+  ],
+  "macro_pq": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "tiles": 48,
+  "checkpoint_sha256": "4ae54234922c6cc28d079e7ce18767f09d38077eaf71ef29d0d1bc33316b36ca",
+  "split_sha256": "f7c5ad18f2c52fb6e8652ea6994f8834f8f9706ec2bf08d457563be643782d31"
+}
