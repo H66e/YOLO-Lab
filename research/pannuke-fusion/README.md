@@ -4,6 +4,8 @@ This study combines a box prompt encoded by YOLOE's SAVPE with the YOLOv13 Hyper
 
 The [prespecified protocol](PROTOCOL.md) fixes the subset, comparisons, seeds and acceptance rule. The [study implementation](experiment.py) trains the unfused YOLOE segmentation head. [The adapter](model.py) runs the pinned upstream HyperACE on the three scales immediately before that head.
 
+A follow-up evaluated **274 fresh mixed tiles** with previously unused reference boxes. The three-shot HyperACE model gained 5.54 percentage points of epithelial recall and lost 8.10 points of inflammatory recall under the corresponding prompt swap. The per-nucleus audit tracks both directions and examines how many masks each prompt returned. [Unseen-reference experiment](switch/README.md)
+
 ## What happened on held-out tiles
 
 HyperACE improved the first training configuration. Lowering the learning rate brought the native YOLOE head up to the same performance range. On the more accurate configuration, switching between the two reference types often selected the same nuclei.
@@ -40,7 +42,7 @@ Across the entire test subset, the lower-rate HyperACE model has 30.67 instance 
 | 2, threshold calibration | 48 | 4 | 294 | 122 |
 | 3, final scoring | 96 | 8 | 195 | 232 |
 
-Another 18 fold-1 tiles supply the reference boxes. None of the 336 selected tiles share a decoded RGB hash. The supervision includes every labelled instance of the two target classes in the training queries. The one- and three-shot counts describe **inference prompts**. The same three banks appear during adaptation and testing. The split supports a tile-level comparison on a subset of one official fold rotation. Patient identifiers and unseen-bank generalization were outside this evaluation. All six lower-rate validation runs chose 0.05, the bottom of the confidence grid. A new study could hold out reference banks entirely and enrich training batches for tiles containing both classes, then test prompt switching on a fresh fold. [Split and exact boxes](evidence/split.json) · [Reference embedding cosines](evidence/prompt_audit.json)
+Another 18 fold-1 tiles supply the reference boxes. None of the 336 selected tiles share a decoded RGB hash. The supervision includes every labelled instance of the two target classes in the training queries. The one- and three-shot counts describe **inference prompts**. The same three banks appear during adaptation and testing. The split supports a tile-level comparison on a subset of one official fold rotation. Patient identifiers and unseen-bank generalization were outside this evaluation. All six lower-rate validation runs chose 0.05, the bottom of the confidence grid. The [unseen-reference follow-up](switch/README.md) evaluates new banks on the remaining mixed tiles of fold 3. [Split and exact boxes](evidence/split.json) · [Reference embedding cosines](evidence/prompt_audit.json)
 
 ## Reproduction
 

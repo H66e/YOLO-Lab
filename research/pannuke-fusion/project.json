@@ -4,13 +4,17 @@
   "title": "Reference-guided nuclei segmentation on PanNuke",
   "kind": "study",
   "status": "completed",
-  "summary": "Two-seed, two-learning-rate PanNuke pilot. At the lower rate YOLOE and YOLOE + HyperACE reached 23.53 and 23.60 macro mask PQ points. Prompt swaps exposed limited subtype selectivity.",
+  "summary": "Two-seed, two-learning-rate PanNuke pilot. At the lower rate YOLOE and YOLOE + HyperACE reached 23.53 and 23.60 macro mask PQ points. Prompt swaps exposed limited subtype selectivity. On 274 fresh mixed tiles, unseen three-shot prompts changed inflammatory/epithelial recall by −8.10/+5.54 percentage points.",
   "entrypoints": {
     "prepare": "prepare.py",
     "experiment": "experiment.py",
     "score": "score.py",
     "figure": "figure.py",
-    "audit": "error_audit.py"
+    "audit": "error_audit.py",
+    "switch-study": "switch_study.py",
+    "switch-score": "switch_score.py",
+    "switch-audit": "switch_audit.py",
+    "switch-figures": "switch_figures.py"
   },
   "tests": [
     "-m",
@@ -25,7 +29,11 @@
     "evidence/split.json",
     "evidence/results.json",
     "evidence/lower-lr/results.json",
-    "evidence/error_audit.json"
+    "evidence/error_audit.json",
+    "switch/PROTOCOL.md",
+    "switch/README.md",
+    "evidence/switch/results.json",
+    "evidence/switch/equal_counts.json"
   ],
   "depends_on": [
     "yoloe",

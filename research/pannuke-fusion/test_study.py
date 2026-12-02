@@ -5,6 +5,8 @@ import torch
 
 from model import Fusion, parameters
 from score import match, metrics
+from switch_audit import equal_counts
+from switch_score import paired_counts, statistics
 
 
 class StudyTests(unittest.TestCase):
@@ -18,6 +20,23 @@ class StudyTests(unittest.TestCase):
         scored = metrics(np.sum(rows, axis=0))
         self.assertEqual(scored["count_mae"], 1)
         self.assertEqual(scored["pq"], 0)
+
+    def test_switch_follows_instance_identity_across_prompts(self):
+        labels = np.array([0, 0, 0, 0, 1])
+        hits = np.array([[0.7, 0.9, 0, 0, 0], [0.8, 0, 0.6, 0, 0.8]])
+        counts = paired_counts(labels, hits, (2, 3))
+        np.testing.assert_equal(counts[:, :4], [[1, 1, 1, 1], [1, 0, 0, 0]])
+        np.testing.assert_equal(statistics(counts)["recall_gain"], [0, 1])
+        flipped = paired_counts(labels, hits[::-1], (3, 2))
+        np.testing.assert_equal(statistics(flipped)["recall_gain"], [0, -1])
+        identical = paired_counts(labels, hits[[0, 0]], (2, 2))
+        np.testing.assert_equal(statistics(identical)["recall_gain"], [0, 0])
+
+    def test_equal_count_audit_keeps_highest_score_and_zero_budget_pairs(self):
+        first = [(0.6, "a"), (0.9, "b"), (0.9, "c")]
+        second = [(0.7, "d")]
+        self.assertEqual(equal_counts(first, second), [[(0.9, "b")], second])
+        self.assertEqual(equal_counts(first, []), [[], []])
 
     def test_adapters_match_initial_features_and_capacity(self):
         levels = [torch.randn(1, c, s, s) for c, s in [(128, 16), (256, 8), (512, 4)]]
