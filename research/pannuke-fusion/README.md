@@ -8,6 +8,8 @@ A follow-up evaluated **274 fresh mixed tiles** with previously unused reference
 
 On the same 274 tiles, 88.71% of inflammatory and 88.65% of epithelial nuclei had a raw HyperACE candidate mask above 0.50 IoU. Ranking these fixed masks by the difference of the two prompt probabilities gave a within-tile AUROC of 0.553, with three of six seed/bank estimates below chance. [Fixed-candidate coverage and ranking](candidates/README.md)
 
+The [local parameter dashboard](web/README.md) runs new confidence, NMS, matching and ranking experiments on all 274 mixed tiles and saves each run with its parameters and per-tile results. Start it from the repository root with `python3 tools/lab.py run pannuke-fusion dashboard`.
+
 ## What happened on held-out tiles
 
 HyperACE improved the first training configuration. Lowering the learning rate brought the native YOLOE head up to the same performance range. On the more accurate configuration, switching between the two reference types often selected the same nuclei.

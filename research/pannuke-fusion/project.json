@@ -17,7 +17,8 @@
     "switch-figures": "switch_figures.py",
     "candidate-infer": "candidate_infer.py",
     "candidate-score": "candidate_score.py",
-    "candidate-figure": "candidate_figure.py"
+    "candidate-figure": "candidate_figure.py",
+    "dashboard": "dashboard.py"
   },
   "tests": [
     "-m",
@@ -39,7 +40,9 @@
     "evidence/switch/equal_counts.json",
     "candidates/PROTOCOL.md",
     "candidates/README.md",
-    "evidence/candidates/results.json"
+    "evidence/candidates/results.json",
+    "web/README.md",
+    "evidence/candidates/dashboard-experiments.json"
   ],
   "depends_on": [
     "yoloe",

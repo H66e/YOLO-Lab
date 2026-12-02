@@ -32,6 +32,8 @@ The primary AUROC's 95% interval was [0.537, 0.569]. Its mean exceeded chance, b
 
 The prespecified logit check used the same anchors. Subtracting the scores **before** sigmoid gave AUROC 0.700 [0.683, 0.717], with all six estimates above 0.5. The paired increase over the probability margin was 0.148 [0.132, 0.164]. Sigmoid preserves the ordering of the two prompts on any one nucleus, but compresses their score gap by a different amount on different nuclei. That changes how nuclei rank against one another. The native YOLOE head showed a similar shift from 0.551 to 0.700. These results locate a type signal in the frozen scoring head. Its value for selecting masks at deployment requires a separate precision and recall evaluation.
 
+Use the [local parameter dashboard](../web/README.md) to change thresholds, inspect a tile and run comparative experiments on this cohort.
+
 ## Checks and replay
 
 1. We froze the split, three reference banks, four checkpoint hashes, matching rule and ranking endpoints before measuring the cohort. Geometry was checked on every inference batch by reversing the prompt order. Boxes, coefficients and mask prototypes were identical, and score channels followed the permutation. [Inference manifest](../evidence/candidates/inference.json)
