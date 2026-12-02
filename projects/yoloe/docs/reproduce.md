@@ -9,7 +9,8 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
-python -m pip install --no-deps -e third_party/yoloe -e third_party/yoloe/third_party/CLIP \
+python -m pip install setuptools==79.0.1 wheel==0.45.1
+python -m pip install --no-build-isolation --no-deps -e third_party/yoloe -e third_party/yoloe/third_party/CLIP \
   -e third_party/yoloe/third_party/ml-mobileclip -e third_party/yoloe/third_party/lvis-api
 python -m pip check
 python -m pytest -q
@@ -46,4 +47,4 @@ python scripts/lvis_text.py --images data/val2017 --output runs/lvis-reproductio
 python scripts/score_lvis.py --run runs/lvis-reproduction --output runs/lvis-reproduction/metrics.json
 ```
 
-推理使用 1,203 个英文类别名。文本编码器每次处理 32 个类名，使词表准备适配本机显存。GPU 上对完整 4,809 图生成候选框，CPU 按类取全局前 10,000 个预测，再应用 LVIS 评价规则。内存有限时逐类运行同一 LVIS API，最后拼接 precision/recall 张量计算整体指标。脚本还在最初 8 张真实图像上，用每类上限 20 同一次性参考计算比较，覆盖并列分数、排位和评价分组。[推理](../scripts/lvis_text.py) · [Fixed AP 复算](../scripts/score_lvis.py)
+推理使用 1,203 个英文类别名。文本编码器每次处理 32 个类名，使词表准备适配本机显存。GPU 上对完整 4,809 图生成候选框，CPU 按类取全局前 10,000 个预测，再应用 LVIS 评价规则。内存有限时逐类运行同一 LVIS API，最后拼接 precision/recall 张量计算整体指标。脚本还在最初 8 张真实图像上，用每类上限 20 同一次性参考计算比较，核对排位和评价分组。另有合成测试专门检查同分时的稳定排序与未标注类别的截断顺序。[推理](../scripts/lvis_text.py) · [Fixed AP 复算](../scripts/score_lvis.py)
