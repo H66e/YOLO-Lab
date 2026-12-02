@@ -30,12 +30,11 @@
 
 ## 在本地复跑
 
-从项目目录执行。环境需安装本仓库固定的作者源码。可使用已有数据副本，也可以从 COCO 取得下列两个文件并解压到同一目录。评价脚本会核对完整实例标注的 SHA-256，并保存每张实际输入图片的哈希。[验证图像](https://s3.amazonaws.com/images.cocodataset.org/zips/val2017.zip) · [训练及验证标注](https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip)
+从项目目录执行。使用[环境与数据准备](reproduce.md)中的默认布局，已有 COCO 数据时可调整下面两个路径。评价脚本核对完整实例标注的 SHA-256，并保存每张实际输入图片的哈希。
 
 ```bash
-COCO_DIR=/absolute/path/to/coco
-images="$COCO_DIR/val2017"
-ann="$COCO_DIR/annotations/instances_val2017.json"
+images=data/val2017
+ann=data/instances_val2017.json
 
 .venv/bin/python scripts/evaluate_text.py --mode transferred \
   --weights weights/yoloe-v8s-seg-coco-pe.pt --images "$images" --annotations "$ann" \
@@ -52,7 +51,7 @@ ann="$COCO_DIR/annotations/instances_val2017.json"
   --annotations "$ann" --output runs/coco-text128/metrics.json
 ```
 
-用 `--count 0` 选择全部 5,000 张，子集与全量使用同一模型设置。已按 YOLOv13 复跑说明准备数据时，可分别把 `images` 和 `ann` 指向 `../yolov13/data/coco/images/val2017` 与 `../yolov13/data/coco/annotations/instances_val2017.json`。每次 GPU 推理需指定新的输出目录。CPU 复算只读取发布的预测、manifest 和原始标注，可在另一台机器执行。
+用 `--count 0` 选择全部 5,000 张，子集与全量使用同一模型设置。已按 YOLOv13 复跑说明准备数据时，可分别把 `images` 和 `ann` 指向 `../yolov13/data/coco/images/val2017` 与 `../yolov13/data/coco/annotations/instances_val2017.json`。每次 GPU 推理需指定新的输出目录。128 图与 5,000 图两次文本推理得到的 COCO80 类别向量逐字节一致，两份运行清单均保存其 SHA-256。归档共用[这份类别向量](../artifacts/coco-text128/text-pe.npy)。CPU 复算只读取发布的预测、manifest 和原始标注，可在另一台机器执行。
 
 ## 上游一致性检查
 

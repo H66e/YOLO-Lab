@@ -33,14 +33,13 @@
 .venv/bin/python scripts/scratch_diagnostic.py --out runs/scratch-repeat
 ```
 
-已在 CPU 上从保存的 6 组检测框和分割 RLE 逐项复算两种任务的 COCO 指标与逐类 AP。分割标注来自训练归档的原始多边形，每个评价实例均在原图坐标下匹配；分割预测单独传给 COCOeval，使用掩码面积分组。以下命令可在项目目录执行同一复核。
+三个种子独立初始化并各自评价零步。每次都在相同 8 张图上得到空预测，逐字节核对过三份预测压缩包、运行清单和指标。归档以种子 42 的零步目录保存这份共同输出，每个种子仍有各自的初始化哈希、训练轨迹和终点预测。重新训练会为每个种子分别写出零步结果。[原始三次记录](https://github.com/H66e/YOLO-Lab/tree/v0.5.0-yoloe/projects/yoloe/artifacts/scratch) · [三次训练的汇总](../artifacts/scratch/summary.json)
+
+下面在 CPU 上复核归档的共同零步与三个终点。分割标注来自训练归档的原始多边形，按原图坐标与预测匹配，按掩码面积计算尺度指标。
 
 ```bash
-for seed in 42 43 44; do
-  for endpoint in zero final; do
-    run="artifacts/scratch/seed${seed}/${endpoint}"
-    .venv/bin/python scripts/evaluate_coco.py --annotations artifacts/scratch/annotations.json \
-      --run "$run" --verify "$run/metrics.json"
-  done
+for run in artifacts/scratch/seed42/zero artifacts/scratch/seed{42,43,44}/final; do
+  .venv/bin/python scripts/evaluate_coco.py --annotations artifacts/scratch/annotations.json \
+    --run "$run" --verify "$run/metrics.json"
 done
 ```
