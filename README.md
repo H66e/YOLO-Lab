@@ -1,7 +1,5 @@
 <h1 align="center">YOLO-Lab</h1>
 
-<p align="center"><strong>Reproducing YOLO papers on a single 12 GB GPU</strong></p>
-
 <p align="center">
   <a href="#reproduced-results">Results</a> ·
   <a href="#inside-the-experiments">Experiments</a> ·
