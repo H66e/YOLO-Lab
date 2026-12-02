@@ -31,6 +31,13 @@ def verify(annotations):
                 "--figure",
                 out / "class-ap.png",
             ],
+            "artifacts/prompt-banks/paired-ap.png": [
+                "prompt_bank_score.py",
+                "--plot-saved",
+                "artifacts/prompt-banks/metrics.json",
+                "--figure",
+                out / "paired-ap.png",
+            ],
             "artifacts/probe/linear-probe.png": [
                 "plot_probe.py",
                 "artifacts/probe",

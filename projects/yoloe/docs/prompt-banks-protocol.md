@@ -34,3 +34,18 @@ cmp runs/bank-manifest.json artifacts/prompt-banks/manifest.json
 ```
 
 每跑完一个条件即归档压缩预测、图像数、检测框数和 SHA-256。中途恢复可以对同一推理命令加 `--resume`。模型权重、输入清单、软件实现和已完成的预测通过校验后才接续。重跑产生的索引另含本次运行时间，比较实验结果时请使用其中指向的逐图预测与数值指标。
+
+## 从发布的检测框在 CPU 上复算
+
+只复算已发布的指标时，需要原始 COCO 验证标注、仓库里的清单和索引，以及 [Release 中的 42 份预测](https://github.com/H66e/YOLO-Lab/releases/tag/v0.5.1-yoloe-prompt-banks)。ZIP 包的 SHA-256 为 `b2d9677ccce333ba6bdbd69d2493c57a0c72ac2f686b3f0fd8dd1e8f7ef4decf`。每个 gzip 文件按查询图顺序保存 `image_id` 和原图坐标下的检测框，框记录依次为六类输出索引、置信分数、左上角 x 和 y、宽、高。索引中的词表顺序将输出索引映射回六个 COCO 类别。以下命令从项目目录下载并复算，校验每份压缩预测的 SHA-256、图像顺序、检测框数、12 项 COCO 指标、六类 AP 和全部配对差值。
+
+```bash
+mkdir -p runs/banks-release
+gh release download v0.5.1-yoloe-prompt-banks --repo H66e/YOLO-Lab \
+  --pattern yoloe-prompt-banks-predictions.zip --dir runs/banks-release
+python3 -m zipfile -e runs/banks-release/yoloe-prompt-banks-predictions.zip runs/banks-release
+.venv/bin/python scripts/prompt_bank_score.py --annotations "$COCO_ANN" \
+  --manifest artifacts/prompt-banks/manifest.json --index artifacts/prompt-banks/inference.json \
+  --predictions runs/banks-release --verify artifacts/prompt-banks/metrics.json \
+  --figure runs/banks-release/paired-ap.png
+```

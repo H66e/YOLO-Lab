@@ -31,6 +31,7 @@
     "artifacts/coco-text5000/metrics.json",
     "artifacts/coco-text128/metrics.json",
     "artifacts/prompts/metrics.json",
+    "artifacts/prompt-banks/metrics.json",
     "artifacts/probe/summary.json",
     "artifacts/scratch/summary.json",
     "artifacts/stage4/summary.json"

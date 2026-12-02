@@ -7,7 +7,7 @@
 | 项目 | 当前状态 | 入口 |
 | --- | --- | --- |
 | YOLOv13 | 已结项，覆盖官方权重验证、小预算训练和推理评测 | [结论与复跑入口](projects/yolov13/README.md) |
-| YOLOE | 已结项，v8-S 完整 LVIS 文本检测 27.94 Fixed AP，COCO 迁移 35.62 框 AP、30.31 掩码 AP | [四阶段报告与复跑入口](projects/yoloe/README.md) |
+| YOLOE | 已结项，v8-S 完整 LVIS 文本检测 27.94 Fixed AP，COCO 迁移 35.62 框 AP、30.31 掩码 AP | [四阶段报告](projects/yoloe/README.md) · [五组视觉参考图配对实验](projects/yoloe/docs/prompt-banks.md) |
 | 后续研究 | 可新增论文复现，也可围绕已有基线建立独立研究课题；当前没有宣称已验证的创新结果 | [研究入口](research/README.md) |
 
 ## 仓库布局
