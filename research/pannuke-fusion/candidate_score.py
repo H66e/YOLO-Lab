@@ -3,6 +3,8 @@ import json
 
 import numpy as np
 from pycocotools import mask as coco
+from scipy.special import expit
+from scipy.stats import rankdata
 
 from prepare import EVIDENCE, NAMES, TYPES, file_hash, write_json
 from score import matched_indices, rle
@@ -49,6 +51,7 @@ def score_run(name, archive, ground, record):
     offsets, score_offsets = archive["gt_offsets"], archive["score_offsets"]
     anchor_ids = archive["scored_anchors"]
     probabilities, logits = archive["probability"], archive["logit"]
+    np.testing.assert_allclose(expit(logits.astype(float)), probabilities, rtol=1e-6, atol=1e-7)
     final = final_hits(name, ground, record)
     coverage = np.zeros((len(ids), 2, 3, len(STAGES)), int)
     ranking = np.full((len(ids), 3, len(RANK)), np.nan)
@@ -79,6 +82,13 @@ def score_run(name, archive, ground, record):
         for b in range(3):
             scores = (signed[:,b], logit_diff[:,b], chosen_prob[:,b,0], -chosen_prob[:,b,1])
             ranking[t,b] = [auc(x[is_inflammatory], x[~is_inflammatory]) for x in scores]
+            # Independent Mann–Whitney rank-sum identity, with tied pooled ranks.
+            n_i = int(is_inflammatory.sum())
+            n_e = len(is_inflammatory) - n_i
+            if n_i and n_e:
+                for metric, x in enumerate(scores[:2]):
+                    u = rankdata(x)[is_inflammatory].sum() - n_i*(n_i+1)/2
+                    np.testing.assert_allclose(u/(n_i*n_e), ranking[t,b,metric], atol=1e-12)
         for c in range(2):
             at_type = labels == c
             covers = valid[anchors][:,at_type]
@@ -110,18 +120,22 @@ def summarize(runs, counts, draws):
     eligible = np.isfinite(ranks[:,:,:,0])
     assert np.array_equal(eligible, np.broadcast_to(eligible[:,:,:1], eligible.shape))
     auc_cells = np.nanmean(ranks, axis=1)
-    av_ranks = np.nan_to_num(ranks[:,:,:,0]).mean(axis=2)
+    av_ranks = np.nan_to_num(ranks).mean(axis=2)
     weights = eligible[:,:,0].astype(int)
-    auc_boot = ((draws @ av_ranks.T) / (draws @ weights.T)).mean(axis=1)
+    rank_sums = np.einsum("dt,stm->dsm", draws, av_ranks, optimize=True)
+    auc_boot = (rank_sums / (draws @ weights.T)[:,:,None]).mean(axis=1)
     coverage_boot = (draws @ coverage[:,:,:,0,0].mean(0)) / (draws @ counts)
     coverage_ci = np.quantile(coverage_boot, [.025,.975], axis=0).T
-    auc_ci = np.quantile(auc_boot, [.025,.975])
+    auc_ci = np.quantile(auc_boot[:,0], [.025,.975])
     return dict(coverage=dict(zip(STAGES, rates.mean(axis=(0,2)).T.tolist())),
                 coverage_iou50_by_seed=rates[:,:,0,0].tolist(), coverage_iou50_ci=coverage_ci.tolist(),
                 eligible_tiles_by_seed=weights.sum(axis=1).tolist(),
                 eligible_tile_fraction_by_seed=weights.mean(axis=1).tolist(),
                 auc=dict(zip(RANK, auc_cells.mean(axis=(0,1)).tolist())),
                 auc_ci=auc_ci.tolist(), auc_by_seed_bank=auc_cells[:,:,0].tolist(),
+                logit_auc_by_seed_bank=auc_cells[:,:,1].tolist(),
+                logit_auc_ci=np.quantile(auc_boot[:,1], [.025,.975]).tolist(),
+                logit_minus_probability_ci=np.quantile(auc_boot[:,1]-auc_boot[:,0], [.025,.975]).tolist(),
                 own_prompt_win_by_type=(wins / coverage.sum(axis=1)[:,:,:,4]).mean(axis=(0,2)).tolist(),
                 own_prompt_win_by_seed_bank_type=(wins / coverage.sum(axis=1)[:,:,:,4]).transpose(0,2,1).tolist(),
                 consistent_ranking=bool(auc_ci[0] > .5 and np.all(auc_cells[:,:,0] > .5)))

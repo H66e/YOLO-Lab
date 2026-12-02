@@ -44,8 +44,8 @@ def geometry(proto, coeff, boxes, annotations, check_coco=False):
         flat = masks.flatten(1).float()
         sizes.append(flat.sum(1, dtype=torch.int32))
         overlaps.append((targets @ flat.T).to(torch.int32))
-        if check_coco and start == 0:
-            # Independent CPU RLE audit on the first chunk, including empty candidates.
+        if check_coco:
+            # Independently replay every anchor on the first tile, across all three scales.
             encoded = coco.encode(np.asfortranarray(masks.byte().cpu().numpy().transpose(1, 2, 0)))
             inter = overlaps[-1].cpu().numpy().T
             union = sizes[-1].cpu().numpy()[:, None] + coco.area(annotations).astype(int) - inter
@@ -104,7 +104,7 @@ def collect(name, record, cohort, ground, limit=None):
     print(f"{name} completed, {len(ids)*N_ANCHORS} decoded masks", flush=True)
     return dict(checkpoint_sha256=record["checkpoint_sha256"], evidence_sha256=file_hash(path),
                 candidates=len(ids)*N_ANCHORS, exact_geometry=True, max_score_permutation_error=max_error,
-                coco_iou_crosscheck_masks=96)
+                coco_iou_crosscheck_masks=N_ANCHORS)
 
 
 def main():

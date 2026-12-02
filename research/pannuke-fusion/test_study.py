@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 import torch
 
+from candidate_score import auc
 from model import Fusion, parameters
 from score import match, metrics
 from switch_audit import equal_counts
@@ -14,6 +15,13 @@ class StudyTests(unittest.TestCase):
         iou = np.array([[0.9, 0.58], [0.51, 0.50]])
         np.testing.assert_allclose(match(iou, 2, 2), [2, 0, 0, 1.09, 0, 1])
         self.assertEqual(match(np.array([[0.5]]), 1, 1), [0, 1, 1, 0, 0, 1])
+
+    def test_nucleus_ranking_ties_missing_types_and_swapped_prompt(self):
+        i, e = np.array([2., 3.]), np.array([1., 2.])
+        self.assertEqual(auc(i, e), .875)
+        self.assertEqual(auc(-i, -e), .125)
+        self.assertEqual(auc(np.ones(2), np.ones(3)), .5)
+        self.assertTrue(np.isnan(auc(i, np.array([]))))
 
     def test_absent_targets_and_empty_tiles_contribute_to_count_error(self):
         rows = [match(None, 2, 0), match(None, 0, 1), match(None, 0, 0)]

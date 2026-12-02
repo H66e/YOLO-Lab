@@ -6,6 +6,8 @@ The [prespecified protocol](PROTOCOL.md) fixes the subset, comparisons, seeds an
 
 A follow-up evaluated **274 fresh mixed tiles** with previously unused reference boxes. The three-shot HyperACE model gained 5.54 percentage points of epithelial recall and lost 8.10 points of inflammatory recall under the corresponding prompt swap. The per-nucleus audit tracks both directions and examines how many masks each prompt returned. [Unseen-reference experiment](switch/README.md)
 
+On the same 274 tiles, 88.71% of inflammatory and 88.65% of epithelial nuclei had a raw HyperACE candidate mask above 0.50 IoU. Ranking these fixed masks by the difference of the two prompt probabilities gave a within-tile AUROC of 0.553, with three of six seed/bank estimates below chance. [Fixed-candidate coverage and ranking](candidates/README.md)
+
 ## What happened on held-out tiles
 
 HyperACE improved the first training configuration. Lowering the learning rate brought the native YOLOE head up to the same performance range. On the more accurate configuration, switching between the two reference types often selected the same nuclei.

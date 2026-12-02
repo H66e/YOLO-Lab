@@ -47,6 +47,8 @@ In a **post-hoc diagnostic**, each prompt kept its highest-scoring K masks, with
 
 The native head showed nearly the same reversal. Familiar banks reversed the direction again, but those banks used different source images across types, so this comparison mixes familiarity and reference construction. The positive one-shot averages also hide a seed reversal. Seed 17 lost inflammatory recall, while seed 31 lost epithelial recall. The data support a reference-dependent change of output, with limited ability to select both requested types reliably. This study covers mixed tiles from one fold, two nucleus types and three new reference banks. Separate patients, new fold rotations and other nucleus types remain open. [Full controls, PQ and tile summaries](../evidence/switch/results.json)
 
+The [fixed-candidate follow-up](../candidates/README.md) decoded every anchor on these same tiles to measure which annotated nuclei already had a usable mask before thresholding, then scored each matched mask under both references.
+
 ## Reproduce the readout
 
 Run from `research/pannuke-fusion/` using the [study environment](../README.md#reproduction). CPU replay uses the archived prediction and ground-truth RLE streams and requires no training or original tissue images. A second run on the study machine regenerated the same split, annotation archive, eight prediction streams, per-tile counts and summary file byte for byte.

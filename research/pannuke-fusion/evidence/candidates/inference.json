@@ -18,7 +18,7 @@
       "candidates": 828576,
       "exact_geometry": true,
       "max_score_permutation_error": 0.0,
-      "coco_iou_crosscheck_masks": 96
+      "coco_iou_crosscheck_masks": 3024
     },
     "hyperace-31": {
       "checkpoint_sha256": "d6d09788f34bc35611a47aab53b63dc817a17b9e5aebc595efe62db788e4c452",
@@ -26,7 +26,7 @@
       "candidates": 828576,
       "exact_geometry": true,
       "max_score_permutation_error": 0.0,
-      "coco_iou_crosscheck_masks": 96
+      "coco_iou_crosscheck_masks": 3024
     },
     "head-17": {
       "checkpoint_sha256": "14d7617d37dc56aaad16cfe6908ab81c7b35566432ed31c592792ce7e9561817",
@@ -34,7 +34,7 @@
       "candidates": 828576,
       "exact_geometry": true,
       "max_score_permutation_error": 0.0,
-      "coco_iou_crosscheck_masks": 96
+      "coco_iou_crosscheck_masks": 3024
     },
     "head-31": {
       "checkpoint_sha256": "44539e9cb72526f27451e0290c145eebaa1b010d6b7aec4d50b61c17db003a4c",
@@ -42,7 +42,7 @@
       "candidates": 828576,
       "exact_geometry": true,
       "max_score_permutation_error": 0.0,
-      "coco_iou_crosscheck_masks": 96
+      "coco_iou_crosscheck_masks": 3024
     }
   }
 }
