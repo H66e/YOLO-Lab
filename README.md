@@ -7,7 +7,7 @@
 | 项目 | 当前状态 | 入口 |
 | --- | --- | --- |
 | YOLOv13 | 已结项，覆盖官方权重验证、小预算训练和推理评测 | [结论与复跑入口](projects/yolov13/README.md) |
-| YOLOE | 进行中，核对开放提示、实例分割和重参数化 | [项目说明](projects/yoloe/README.md) |
+| YOLOE | 已结项，v8-S 完整 LVIS 文本检测 27.94 Fixed AP，COCO 迁移 35.62 框 AP、30.31 掩码 AP | [四阶段报告与复跑入口](projects/yoloe/README.md) |
 | 后续研究 | 可新增论文复现，也可围绕已有基线建立独立研究课题；当前没有宣称已验证的创新结果 | [研究入口](research/README.md) |
 
 ## 仓库布局
@@ -34,6 +34,7 @@ git clone --recurse-submodules https://github.com/H66e/YOLO-Lab.git
 cd YOLO-Lab
 python3 tools/lab.py list
 python3 tools/lab.py show yolov13
+python3 tools/lab.py show yoloe
 
 # 先按 YOLOv13 的复跑文档创建 projects/yolov13/.venv，再执行：
 python3 tools/lab.py test yolov13
@@ -41,12 +42,15 @@ python3 tools/lab.py run yolov13 predict -- /absolute/path/to/image.jpg
 # 只查看实际命令和工作目录：
 python3 tools/lab.py --dry-run run yolov13 validate-full -- --backend both
 
+# 已按 YOLOE 说明安装环境并取得权重后，查询自定义类别
+python3 tools/lab.py run yoloe predict -- third_party/yoloe/ultralytics/assets/bus.jpg --names person bus --output runs/example.jpg
+
 # 仓库自身检查不需要 PyTorch、GPU 或任何项目环境：
 python3 tools/check_repository.py
 python3 -m unittest discover -s tests -v
 ```
 
-统一入口使用项目的 Python 和工作目录，透传原脚本参数；没有注册的训练或评价不会自动启动。`planned` 项目不能通过入口运行。已有脚本也可在项目目录内直接执行，详见 [YOLOv13 复跑文档](projects/yolov13/docs/reproduce.md)。
+统一入口使用项目的 Python 和工作目录，透传原脚本参数；没有注册的训练或评价不会自动启动。`planned` 项目不能通过入口运行。已有脚本也可在项目目录内直接执行，详见 [YOLOv13 复跑文档](projects/yolov13/docs/reproduce.md)和 [YOLOE 复跑文档](projects/yoloe/docs/reproduce.md)。
 
 ## 研究组织
 
@@ -58,4 +62,4 @@ python3 -m unittest discover -s tests -v
 
 ## 来源与许可
 
-独立辅助代码与文档沿用根目录 [MIT](LICENSE)。各项目引用的上游及改编代码保留自身许可；YOLOv13 子模块和相关改编文件为 AGPL-3.0。详见 [NOTICE](NOTICE.md) 和项目内的来源说明。
+独立辅助代码与文档沿用根目录 [MIT](LICENSE)。各项目引用的上游及改编代码保留自身许可；YOLOv13 和 YOLOE 作者实现及其各自的第三方组件保留上游声明。详见 [NOTICE](NOTICE.md) 和项目内的来源说明。

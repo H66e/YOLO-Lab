@@ -3,15 +3,20 @@
   "id": "yoloe",
   "title": "YOLOE 开放提示检测与实例分割",
   "kind": "reproduction",
-  "status": "active",
-  "summary": "复现 YOLOE-v8-S 的开放提示、迁移基线与重参数化。",
+  "status": "completed",
+  "summary": "v8-S 四阶段已完成。LVIS 文本检测 27.94 Fixed AP，COCO 迁移框/掩码 35.62/30.31 AP。含三类提示、两项三种子训练和端到端测量。",
   "entrypoints": {
     "fetch": "scripts/fetch_assets.py",
     "predict": "scripts/predict.py",
     "coco-infer": "scripts/evaluate_text.py",
     "coco-replay": "scripts/evaluate_coco.py",
     "lvis-infer": "scripts/lvis_text.py",
-    "lvis-replay": "scripts/score_lvis.py"
+    "lvis-replay": "scripts/score_lvis.py",
+    "compare-prompts": "scripts/compare_prompts.py",
+    "train-probe": "scripts/train_probe.py",
+    "scratch": "scripts/scratch_diagnostic.py",
+    "benchmark": "scripts/benchmark_prompt.py",
+    "figures": "scripts/replay_figures.py"
   },
   "tests": [
     "-m",
@@ -19,8 +24,14 @@
     "-q"
   ],
   "evidence": [
-    "artifacts/coco-parity.json",
-    "artifacts/coco-text128/metrics.json"
+    "artifacts/lvis-text4809/metrics.json",
+    "artifacts/coco-transfer5000/metrics.json",
+    "artifacts/coco-text5000/metrics.json",
+    "artifacts/coco-text128/metrics.json",
+    "artifacts/prompts/metrics.json",
+    "artifacts/probe/summary.json",
+    "artifacts/scratch/summary.json",
+    "artifacts/stage4/summary.json"
   ],
   "depends_on": [],
   "python": "3.11",
