@@ -1,0 +1,11 @@
+{
+  "script": "evaluate_plot.py",
+  "script_sha256": "82500fb94104c5f9687a415371e2d8f87617ac3a986662b4f833c5b64f3f5951",
+  "matplotlib": "3.9.2",
+  "inputs": {
+    "metrics.json": "bfd61bc4db772a4bd3ce2079f0fe43e9bf8be920eb9a04aa2636684d08945056",
+    "metrics128.json": "86bad20d83dcaed0944389bb4d7f63958ba5db02e83ac8980fc917dfeb5215af"
+  },
+  "figure": "size-ap.png",
+  "figure_sha256": "c6e78d30f8cab56e69ccce90a1ba2e81e1e15f2c9d72e56a1f1a0bbd1aa0a01f"
+}
