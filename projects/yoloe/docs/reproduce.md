@@ -48,3 +48,17 @@ python scripts/score_lvis.py --run runs/lvis-reproduction --output runs/lvis-rep
 ```
 
 推理使用 1,203 个英文类别名。文本编码器每次处理 32 个类名，使词表准备适配本机显存。GPU 上对完整 4,809 图生成候选框，CPU 按类取全局前 10,000 个预测，再应用 LVIS 评价规则。内存有限时逐类运行同一 LVIS API，最后拼接 precision/recall 张量计算整体指标。脚本还在最初 8 张真实图像上，用每类上限 20 同一次性参考计算比较，核对排位和评价分组。另有合成测试专门检查同分时的稳定排序与未标注类别的截断顺序。[推理](../scripts/lvis_text.py) · [Fixed AP 复算](../scripts/score_lvis.py)
+
+## 在 CPU 上复算发布的 LVIS 结果
+
+归档预测逐图保存原图坐标和作者精度下的分数。使用与发布版对应的项目 checkout，从公开 Release 下载约 59 MB 的文件，与仓库中的清单放在一起。此路径只需原始标注和评价依赖，无需验证图像、模型或 GPU。
+
+```bash
+python scripts/fetch_assets.py lvis
+gh release download v0.5.0-yoloe --repo H66e/YOLO-Lab \
+  --pattern lvis-text4809-predictions.jsonl.gz \
+  --output artifacts/lvis-text4809/predictions.jsonl.gz
+python scripts/score_lvis.py --verify artifacts/lvis-text4809/metrics.json
+```
+
+核验包括压缩预测和标注的 SHA-256、4,809 条图像记录的顺序、候选框总数、全部总体/频率指标及逐类 AP。[归档指标](../artifacts/lvis-text4809/metrics.json) · [运行清单](../artifacts/lvis-text4809/manifest.json)

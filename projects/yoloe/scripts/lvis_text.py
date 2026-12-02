@@ -15,6 +15,7 @@ import numpy as np
 import torch
 import yaml
 from evaluate_coco import sha256
+from fetch_assets import ASSETS
 from ultralytics import YOLOE
 from ultralytics.data.augment import LetterBox
 from ultralytics.nn.text_model import build_text_model
@@ -33,6 +34,9 @@ def infer(args):
         raise ValueError(
             "Expected pinned minival annotation and open YOLOE-v8-S weights"
         )
+    encoder_sha = sha256(args.encoder)
+    if encoder_sha != ASSETS["encoder"][2]:
+        raise ValueError("Expected the official MobileCLIP-B(LT) checksum")
     data = json.loads(ann_path.read_bytes())
     images = {im["id"]: im for im in data["images"]}
     listed = (SOURCE / "tools/lvis/minival.txt").read_text().splitlines()
@@ -133,7 +137,7 @@ def infer(args):
         info = {
             "checkpoint_sha256": MODEL_SHA,
             "annotations_sha256": ANN_SHA,
-            "encoder_sha256": sha256(args.encoder),
+            "encoder_sha256": encoder_sha,
             "class_names": names,
             "images_sha256": image_digests,
             "ordered_ids": ids,
@@ -142,7 +146,9 @@ def infer(args):
             "embeddings_sha256": sha256(out / "text-pe.npy"),
             "torch": str(torch.__version__),
             "device": args.device,
-            "gpu": torch.cuda.get_device_name(args.device),
+            "gpu": torch.cuda.get_device_name(args.device)
+            if torch.device(args.device).type == "cuda"
+            else None,
             "start_utc": start,
             "end_utc": datetime.now(UTC).isoformat(),
             "protocol": {

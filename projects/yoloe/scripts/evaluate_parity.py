@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from evaluate_coco import METRICS, evaluate, read_predictions, select_images, sha256
+from evaluate_coco import METRICS, evaluate, select_images, sha256
 from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 from ultralytics import YOLOE
@@ -99,7 +99,10 @@ def run(args):
         ours = {r["image_id"]: r["detections"] for r in map(json.loads, stream) if r["image_id"] in ids}
     if any(ref[i] != ours[i] for i in ids):
         raise AssertionError("Rounded boxes, scores, category IDs, or lossless mask RLE differ")
-    grouped = read_predictions(archive, {im["id"]: im for im in images}, set(gt.getCatIds()))
+    grouped = defaultdict(list)
+    for image_id, records in ours.items():
+        for record in records:
+            grouped[record["category_id"]].append({**record, "image_id": image_id})
     for kind in ("bbox", "segm"):
         chunked = evaluate(gt, grouped, sorted(ids), kind)
         omit = "bbox" if kind == "segm" else "segmentation"

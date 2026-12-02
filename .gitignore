@@ -25,6 +25,7 @@ runs/
 
 # Full YOLOE prediction streams are distributed in the experiment release.
 projects/yoloe/artifacts/coco-transfer5000/predictions.jsonl.gz
+projects/yoloe/artifacts/coco-text5000/predictions.jsonl.gz
 projects/yoloe/artifacts/lvis-text4809/predictions.jsonl.gz
 projects/yoloe/artifacts/.coco-*/
 projects/yoloe/artifacts/.lvis-*/

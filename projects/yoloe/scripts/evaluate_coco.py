@@ -7,8 +7,9 @@ import io
 import json
 import random
 from collections import defaultdict
-from contextlib import redirect_stdout
+from contextlib import ExitStack, redirect_stdout
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from pycocotools.coco import COCO
@@ -44,10 +45,15 @@ def select_images(images, count):
     return sorted(random.Random(42).sample(ordered, count), key=lambda item: item["id"])
 
 
-def read_predictions(path, images, category_ids):
-    by_category = defaultdict(list)
+def partition_predictions(path, images, category_ids, directory):
+    """Stream images into one compressed file per category to bound RAM on full COCO."""
+    by_category = {i: directory / f"{i}.jsonl.gz" for i in category_ids}
+    count = 0
     seen = set()
-    with gzip.open(path, "rt", encoding="utf-8") as stream:
+    with ExitStack() as stack, gzip.open(path, "rt", encoding="utf-8") as stream:
+        outputs = {
+            i: stack.enter_context(gzip.open(p, "wt", compresslevel=1)) for i, p in by_category.items()
+        }
         for line in stream:
             record = json.loads(line)
             image_id = record["image_id"]
@@ -60,10 +66,20 @@ def read_predictions(path, images, category_ids):
             for pred in record["detections"]:
                 if pred["category_id"] not in category_ids or pred["segmentation"]["size"] != shape:
                     raise ValueError(f"Unexpected class ID or mask dimensions in image {image_id}")
-                by_category[pred["category_id"]].append({**pred, "image_id": image_id})
+                pred["image_id"] = image_id
+                outputs[pred["category_id"]].write(json.dumps(pred, separators=(",", ":")) + "\n")
+                count += 1
     if not images.keys() <= seen:
         raise ValueError(f"Missing predictions for {len(images.keys() - seen)} images")
-    return by_category
+    return by_category, count
+
+
+def group_records(source):
+    if isinstance(source, Path):
+        with gzip.open(source, "rt") as stream:
+            yield from map(json.loads, stream)
+    else:
+        yield from source
 
 
 def evaluate(ground_truth, by_category, image_ids, kind):
@@ -78,7 +94,7 @@ def evaluate(ground_truth, by_category, image_ids, kind):
         rows = [
             {key: prediction[key] for key in ("image_id", "category_id", "score", prediction_key)}
             for cat_id in categories
-            for prediction in by_category[cat_id]
+            for prediction in group_records(by_category[cat_id])
         ]
         with redirect_stdout(io.StringIO()):
             if rows:
@@ -128,19 +144,21 @@ def score(args):
     images = {im["id"]: im for im in selected}
     if not images.keys() <= set(manifest["image_ids"]):
         raise ValueError("Requested images fall outside this inference run")
-    predictions = read_predictions(prediction_file, images, set(gt.getCatIds()))
     result = {
         "dataset": manifest.get("dataset", "COCO val2017"),
         "images": len(images),
         "image_ids": list(images),
-        "detections": sum(map(len, predictions.values())),
         "unit": "fraction (0–1)",
         "annotation_sha256": manifest["annotation_sha256"],
         "predictions_sha256": manifest["predictions_sha256"],
     }
-    for kind in ("bbox", "segm"):
-        result[kind] = evaluate(gt, predictions, sorted(images), kind)
-        print(kind, result[kind]["metrics"], flush=True)
+    with TemporaryDirectory(prefix="yoloe-coco-scores-") as scratch:
+        predictions, result["detections"] = partition_predictions(
+            prediction_file, images, set(gt.getCatIds()), Path(scratch)
+        )
+        for kind in ("bbox", "segm"):
+            result[kind] = evaluate(gt, predictions, sorted(images), kind)
+            print(kind, result[kind]["metrics"], flush=True)
     if args.verify:
         expected = json.loads(args.verify.read_text())
         if expected != result:
