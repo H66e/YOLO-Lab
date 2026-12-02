@@ -53,6 +53,18 @@ python scripts/score_lvis.py --run runs/lvis-reproduction --output runs/lvis-rep
 
 归档预测逐图保存原图坐标和作者精度下的分数。使用与发布版对应的项目 checkout，从公开 Release 下载约 59 MB 的文件，与仓库中的清单放在一起。此路径只需原始标注和评价依赖，无需验证图像、模型或 GPU。
 
+若只做 CPU 指标复算，可在项目目录单独创建下面的小环境。已经按本文开头安装完整环境的读者可以直接使用现有 Python。
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install setuptools==79.0.1 wheel==0.45.1 numpy==1.26.4 pycocotools==2.0.8 \
+  matplotlib==3.9.2 opencv-python-headless==4.9.0.80
+python -m pip install --no-build-isolation --no-deps -e third_party/yoloe/third_party/lvis-api
+```
+
+取得已归档预测并复算。
+
 ```bash
 python scripts/fetch_assets.py lvis
 gh release download v0.5.0-yoloe --repo H66e/YOLO-Lab \
