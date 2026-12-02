@@ -4,6 +4,7 @@ import numpy as np
 import torch
 
 from candidate_score import auc
+from calibrate_scores import counts as calibrated_counts, features as score_features, optimize, predict, select
 from dashboard_engine import DEFAULT, one_tile, parameters as validate_parameters
 from model import Fusion, parameters
 from score import match, metrics
@@ -12,6 +13,32 @@ from switch_score import paired_counts, statistics
 
 
 class StudyTests(unittest.TestCase):
+    def test_joint_scoring_removes_duplicate_type_outputs(self):
+        boxes = np.array([[0, 0, 2, 2], [0, 0, 2, 2], [3, 3, 5, 5]], np.float32)
+        logits = np.array([[3., 1.], [2., 1.], [1., 3.]])
+        fitted = dict(method="raw", mean=[0, 0], scale=[1, 1],
+                      coefficients=[[0, 1, 0], [0, 0, 1], [0, 0, 0]])
+        selected = select(boxes, logits, fitted, .5)
+        self.assertEqual([a.tolist() for a in selected], [[0], [2]])
+        self.assertFalse(set(selected[0]) & set(selected[1]))
+        # A prediction that matches the wrong type counts as FP, not a correct detection.
+        iou = np.array([[.9, 0], [.8, 0], [0, .9]])
+        np.testing.assert_equal(calibrated_counts(selected, iou, np.array([1, 0])), [[0, 1, 1], [0, 1, 1]])
+
+    def test_rank_features_preserve_ties_and_ignore_prompt_offset(self):
+        logits = np.array([[1., 3.], [1., 2.], [2., 1.]])
+        a = score_features(logits, "rank")
+        np.testing.assert_equal(a[:, 2:], [[.25, 1], [.25, .5], [1, 0]])
+        np.testing.assert_equal(a[:, 2:], score_features(logits + [8, -4], "rank")[:, 2:])
+
+    def test_calibrator_learns_all_three_classes(self):
+        x = np.array([[-3., -3.], [-4., -4.], [4., -3.], [3., -4.], [-3., 4.], [-4., 3.]])
+        y = np.array([0, 0, 1, 1, 2, 2])
+        fitted = optimize(x, y) | {"method": "raw"}
+        probability = predict(x, fitted)
+        np.testing.assert_equal(probability.argmax(1), y)
+        np.testing.assert_allclose(probability.sum(1), 1.)
+
     def test_overlap_tie_uses_one_to_one_and_strict_cutoff(self):
         iou = np.array([[0.9, 0.58], [0.51, 0.50]])
         np.testing.assert_allclose(match(iou, 2, 2), [2, 0, 0, 1.09, 0, 1])
