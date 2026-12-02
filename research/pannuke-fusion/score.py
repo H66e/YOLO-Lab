@@ -26,10 +26,10 @@ def truth(key, category):
     return [rle(x["rle"]) for x in labels if x["type"] == category]
 
 
-def matched_indices(ious):
+def matched_indices(ious, threshold=0.5):
     if not ious.size:
         return np.empty(0, dtype=int), np.empty(0, dtype=int)
-    valid = ious > 0.5
+    valid = ious > threshold
     # Maximize cardinality first, then IoU among the admissible matchings.
     rewards = valid * (min(ious.shape) + 1 + ious)
     i, j = linear_sum_assignment(rewards, maximize=True)

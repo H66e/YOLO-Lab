@@ -4,6 +4,7 @@ import numpy as np
 import torch
 
 from candidate_score import auc
+from dashboard_engine import DEFAULT, one_tile, parameters
 from model import Fusion, parameters
 from score import match, metrics
 from switch_audit import equal_counts
@@ -15,6 +16,21 @@ class StudyTests(unittest.TestCase):
         iou = np.array([[0.9, 0.58], [0.51, 0.50]])
         np.testing.assert_allclose(match(iou, 2, 2), [2, 0, 0, 1.09, 0, 1])
         self.assertEqual(match(np.array([[0.5]]), 1, 1), [0, 1, 1, 0, 0, 1])
+
+    def test_dashboard_filter_changes_detections_but_not_fixed_ranking(self):
+        boxes = np.array([[0,0,2,2], [0,0,2,2], [3,3,5,5]], dtype=np.float32)
+        prob = np.array([[.9,.1], [.75,.2], [.06,.9]], dtype=np.float32)
+        logits = np.log(prob/(1-prob))
+        iou = np.array([[.85,0], [.90,0], [0,.90]])
+        labels = np.array([0,1])
+        original = one_tile(DEFAULT, boxes, prob, logits, iou, labels)
+        stricter = one_tile(DEFAULT | {"confidence":1.0}, boxes, prob, logits, iou, labels)
+        self.assertEqual(original["classes"][0]["detections"], 2)
+        self.assertEqual(stricter["classes"][0]["detections"], 0)
+        self.assertEqual(original["auc"], stricter["auc"])
+        self.assertEqual(one_tile(DEFAULT | {"mask_iou":1.0}, boxes, prob, logits, iou, labels)["auc"], None)
+        with self.assertRaises(ValueError):
+            parameters(DEFAULT | {"confidence":float("nan")})
 
     def test_nucleus_ranking_ties_missing_types_and_swapped_prompt(self):
         i, e = np.array([2., 3.]), np.array([1., 2.])
