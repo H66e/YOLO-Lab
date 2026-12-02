@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from pycocotools import mask as coco
 
-from dashboard_engine import Engine, DEFAULT, retained_candidates
+from candidate_engine import Engine, DEFAULT, retained_candidates
 from prepare import EVIDENCE, file_hash, write_json
 from score import matched_indices
 from switch_study import OUT as SWITCH

@@ -19,7 +19,7 @@ from prepare import ROOT, file_hash
 from score import matched_indices
 from switch_score import load_inputs
 
-RUNS = ROOT/"runs/candidate-dashboard"
+RUNS = ROOT/"runs/candidate-evaluation"
 DEFAULT = dict(model="hyperace", seed=17, bank=1, shots=3, confidence=.05, mask_iou=.5,
                nms_iou=.5, max_det=150, ranking="probability")
 OPTIONS = dict(model=("hyperace","head"), seed=(17,31), bank=(1,2,3), shots=(1,3), ranking=("probability","logit"))
@@ -93,7 +93,7 @@ class Engine:
         self.manifest = json.loads((RUNS/"cache/manifest.json").read_text())
         self.provenance = json.loads((OUT/"inference.json").read_text())
         if self.manifest["source"] != file_hash(OUT/"inference.json"):
-            raise ValueError("本地缓存需要用 dashboard_cache.py 更新")
+            raise ValueError("本地缓存需要用 candidate_cache.py 更新")
         self.history = RUNS/"experiments"
         self.history.mkdir(parents=True, exist_ok=True)
         self.lock = threading.Lock()
@@ -161,3 +161,37 @@ class Engine:
             run = self.get(path.stem)
             records.append({k:run[k] for k in ("id","created","parameters","summary")})
         return records
+
+
+def main():
+    import argparse
+    from pathlib import Path
+    from prepare import write_json
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--parameters", type=Path, help="Parameter JSON or a previously exported full run")
+    source.add_argument("--replay", help="Load the parameters of a locally saved run ID")
+    for name, default in DEFAULT.items():
+        parser.add_argument("--" + name.replace("_", "-"), type=type(default), choices=OPTIONS.get(name))
+    parser.add_argument("--confidence-epithelial", type=float)
+    parser.add_argument("--output", type=Path, help="Write the full per-tile JSON to this path")
+    args = parser.parse_args()
+    torch.set_num_threads(1)
+    engine = Engine()
+    config = DEFAULT.copy()
+    if args.parameters:
+        loaded = json.loads(args.parameters.read_text())
+        config = loaded.get("parameters", loaded)
+    if args.replay:
+        config = engine.get(args.replay)["parameters"]
+    config = config | {k: v for k, v in vars(args).items()
+                       if k in {*DEFAULT, "confidence_epithelial"} and v is not None}
+    result = engine.run(config)
+    if args.output:
+        write_json(args.output, engine.get(result["id"]))
+    print(json.dumps({k: result[k] for k in ("id", "parameters", "summary")}, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

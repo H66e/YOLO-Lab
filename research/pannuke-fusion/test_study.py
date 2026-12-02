@@ -5,7 +5,7 @@ import torch
 
 from candidate_score import auc
 from calibrate_scores import background_samples, counts as calibrated_counts, features as score_features, optimize, predict, select
-from dashboard_engine import DEFAULT, one_tile, parameters as validate_parameters
+from candidate_engine import DEFAULT, one_tile, parameters as validate_parameters
 from model import Fusion, parameters
 from score import match, metrics
 from switch_audit import equal_counts
@@ -53,7 +53,7 @@ class StudyTests(unittest.TestCase):
         np.testing.assert_allclose(match(iou, 2, 2), [2, 0, 0, 1.09, 0, 1])
         self.assertEqual(match(np.array([[0.5]]), 1, 1), [0, 1, 1, 0, 0, 1])
 
-    def test_dashboard_filter_changes_detections_but_not_fixed_ranking(self):
+    def test_candidate_filter_changes_detections_but_not_fixed_ranking(self):
         boxes = np.array([[0,0,2,2], [0,0,2,2], [3,3,5,5]], dtype=np.float32)
         prob = np.array([[.9,.1], [.75,.2], [.06,.9]], dtype=np.float32)
         logits = np.log(prob/(1-prob))

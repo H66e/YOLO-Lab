@@ -1,0 +1,35 @@
+{
+  "split_sha256": "be910c58a84daac7777f67712ccc4f72e23c9e4b06e74ac0cc6cc7dbd1f4e08d",
+  "frozen_fits_sha256": "f75bda4374eb65189ef03f912670294684b8f9c436994a7d2bfc03eb13d90253",
+  "runs": {
+    "17": {
+      "evidence_sha256": "eab8acb795f9afc92ed28ca14ef553e1d814a99a8ec4b95c27cc260a61d2fdea",
+      "checkpoint_sha256": "11bdd6315d9d57d99aff91f6c6860673362f9c2c49627adf75a5c54f3cf9683c",
+      "anchors_per_image": 3024,
+      "images": 128,
+      "max_permutation_error": 0.0,
+      "independently_checked_coco_masks": 3024
+    },
+    "31": {
+      "evidence_sha256": "bad0970d4de01f2d481291b90544f25c5bef073440d7f34a6571cef7e0b83d05",
+      "checkpoint_sha256": "d6d09788f34bc35611a47aab53b63dc817a17b9e5aebc595efe62db788e4c452",
+      "anchors_per_image": 3024,
+      "images": 128,
+      "max_permutation_error": 0.0,
+      "independently_checked_coco_masks": 3024
+    }
+  },
+  "environment": {
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "input_size": 384,
+    "tf32": false
+  },
+  "code_sha256": {
+    "calibration_study.py": "f9697946d50fb002fff41fe113f5b8dd8182d1acfe0b434167c0dbd313a2f6be",
+    "candidate_infer.py": "6bd3b196316c310a31b6f3c6849d9b0a7153a25f39b1d3c6a3e686b19ff2359f",
+    "experiment.py": "c8259431b77d94763da4332d058afb0c0ef6e31f69abd519befc21663a7d2bec",
+    "model.py": "38f411aecbd0efd0c365d55e4827c5df151157f581793e56fd323c7d1f2818ed"
+  }
+}

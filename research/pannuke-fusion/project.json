@@ -4,7 +4,7 @@
   "title": "Reference-guided nuclei segmentation on PanNuke",
   "kind": "study",
   "status": "completed",
-  "summary": "Two-seed, two-learning-rate PanNuke pilot. At the lower rate YOLOE and YOLOE + HyperACE reached 23.53 and 23.60 macro mask PQ points. Prompt swaps exposed limited subtype selectivity. On 274 fresh mixed tiles, unseen three-shot prompts changed inflammatory/epithelial recall by −8.10/+5.54 percentage points.",
+  "summary": "YOLOE + HyperACE PanNuke study with paired reference controls, candidate diagnostics and command-line parameter experiments. On 128 new mixed images with held-out scoring banks, three joint calibration variants failed to improve the frozen per-type threshold baseline; development revisions and all negative results are retained.",
   "entrypoints": {
     "prepare": "prepare.py",
     "experiment": "experiment.py",
@@ -18,9 +18,16 @@
     "candidate-infer": "candidate_infer.py",
     "candidate-score": "candidate_score.py",
     "candidate-figure": "candidate_figure.py",
-    "dashboard": "dashboard.py",
     "tune-thresholds": "tune_thresholds.py",
-    "tuning-figure": "tuning_figure.py"
+    "tuning-figure": "tuning_figure.py",
+    "calibration-study": "calibration_study.py",
+    "calibrate-scores": "calibrate_scores.py",
+    "calibration-audit": "calibration_audit.py",
+    "calibration-figure": "calibration_figure.py",
+    "evaluate-candidates": "candidate_engine.py",
+    "cache-candidates": "candidate_cache.py",
+    "verify-candidates": "candidate_verify.py",
+    "parameter-history": "parameter_history.py"
   },
   "tests": [
     "-m",
@@ -43,11 +50,19 @@
     "candidates/PROTOCOL.md",
     "candidates/README.md",
     "evidence/candidates/results.json",
-    "web/README.md",
     "evidence/candidates/dashboard-experiments.json",
     "tuning/PROTOCOL.md",
     "evidence/tuning/selection.json",
-    "evidence/tuning/results.json"
+    "evidence/tuning/results.json",
+    "calibration/PROTOCOL.md",
+    "calibration/DEVELOPMENT.md",
+    "calibration/README.md",
+    "evidence/score-calibration/fits.json",
+    "evidence/score-calibration/results.json",
+    "evidence/score-calibration/audit.json",
+    "candidates/EVALUATION.md",
+    "evidence/parameter-history/manifest.json",
+    "evidence/parameter-history/experiments.tar.gz"
   ],
   "depends_on": [
     "yoloe",

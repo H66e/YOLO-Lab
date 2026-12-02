@@ -1,14 +1,12 @@
-"""Check the dashboard against the archived operating point and run controlled examples."""
-import argparse
-import json
+"""Check the command-line evaluator against archived predictions and controlled examples."""
 import tempfile
 from pathlib import Path
-from urllib.request import Request, urlopen
 
 import numpy as np
+import torch
 
 from candidate_score import OUT
-from dashboard_engine import DEFAULT, Engine
+from candidate_engine import DEFAULT, Engine
 from prepare import write_json
 from switch_score import rows
 from switch_study import ARMS, OUT as SWITCH, SEEDS
@@ -40,21 +38,16 @@ def compare(engine):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port",type=int,default=8765)
-    args = parser.parse_args()
+    torch.set_num_threads(1)
     with tempfile.TemporaryDirectory() as folder:
         engine = Engine()
         engine.history = Path(folder)
         checks = compare(engine)
-    examples = []
-    for change in ({}, {"confidence":.02}, {"bank":2}, {"bank":2,"ranking":"logit"}):
-        req = Request(f"http://127.0.0.1:{args.port}/api/run", json.dumps(DEFAULT|change).encode(),
-                      {"Content-Type":"application/json"})
-        with urlopen(req,timeout=120) as response:
-            result = json.load(response)
-        examples.append({k:result[k] for k in ("id","parameters","summary")})
-    write_json(OUT/"dashboard-experiments.json",dict(original_tile_prompt_counts_checked=checks, experiments=examples))
+        examples = []
+        for change in ({}, {"confidence":.02}, {"bank":2}, {"bank":2,"ranking":"logit"}):
+            result = engine.run(DEFAULT | change)
+            examples.append({k:result[k] for k in ("id","parameters","summary")})
+    write_json(OUT/"cli-experiments.json",dict(original_tile_prompt_counts_checked=checks, experiments=examples))
     print(f"Verified {checks} tile/prompt detection and true-positive counts")
 
 

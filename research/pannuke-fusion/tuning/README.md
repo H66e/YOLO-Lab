@@ -40,11 +40,11 @@ Across all 274 tiles, seed 17/bank 1 went from inflammatory recall/F1 **54.38/37
 
 With per-type confidence across all 274 tiles, average inflammatory recall/F1 was 46.89/32.51% and epithelial recall/F1 was 62.18/45.73%, compared with 32.41/27.47% and 18.16/23.97% originally. This gain comes from the decision thresholds with the same weights and candidate masks. Generalization to fresh images and references remains open. [Per-group results](../evidence/tuning/results.json)
 
-## Use the results in the page
+## Reuse and reproduce the results
 
-The [local dashboard](http://127.0.0.1:8765/) has a tuning table with selection, audit and full-cohort results. **载入并运行** applies a policy to the currently selected seed and bank using HyperACE and three-shot prompts. Its lower result panel reports that single group's performance. The **为上皮核使用独立置信度** control also supports manual edits. History rows now include both classes' recall and F1 so previous runs can be compared directly. Existing single-confidence records still load with their original parameters. [Dashboard instructions](../web/README.md)
+The web interface has been removed after archiving all 50 complete experiment records. The evaluator, parameter identities and cache remain available through the [command-line workflow](../candidates/EVALUATION.md). The earlier protocol's references to page controls describe the experiment as originally conducted.
 
-From the repository root, start the page with `python3 tools/lab.py run pannuke-fusion dashboard`. To reproduce the study, run these commands in `research/pannuke-fusion/` after preparing the dashboard cache.
+To reproduce the study, run these commands in `research/pannuke-fusion/` after preparing or reusing the candidate cache.
 
 ```bash
 .venv/bin/python tune_thresholds.py scan

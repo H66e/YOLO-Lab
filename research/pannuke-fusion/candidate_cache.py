@@ -1,4 +1,4 @@
-"""Cache the frozen head outputs for interactive threshold and NMS experiments."""
+"""Cache frozen head outputs for command-line threshold and NMS experiments."""
 import json
 
 import numpy as np
@@ -12,7 +12,7 @@ from prepare import ROOT, file_hash, write_json
 from switch_score import load_inputs
 from switch_study import ARMS, OUT as SWITCH, SEEDS, verify_supports
 
-CACHE = ROOT / "runs/candidate-dashboard/cache"
+CACHE = ROOT / "runs/candidate-evaluation/cache"
 
 
 @torch.inference_mode()

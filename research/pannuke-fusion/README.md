@@ -8,9 +8,11 @@ A follow-up evaluated **274 fresh mixed tiles** with previously unused reference
 
 On the same 274 tiles, 88.71% of inflammatory and 88.65% of epithelial nuclei had a raw HyperACE candidate mask above 0.50 IoU. Ranking these fixed masks by the difference of the two prompt probabilities gave a within-tile AUROC of 0.553, with three of six seed/bank estimates below chance. [Fixed-candidate coverage and ranking](candidates/README.md)
 
-The [local parameter dashboard](web/README.md) runs new confidence, NMS, matching and ranking experiments on all 274 mixed tiles and saves each run with its parameters and per-tile results. Start it from the repository root with `python3 tools/lab.py run pannuke-fusion dashboard`.
+The [command-line evaluator and archived parameter runs](candidates/EVALUATION.md) support confidence, NMS, matching and ranking experiments on all 274 mixed tiles. The former web interface has been removed after preserving all 50 saved runs and their complete per-tile records.
 
-A [confidence and NMS study](tuning/README.md) subsequently improved both classes’ mean recall and F1 on a fixed 137-tile internal audit. The per-type policy uses confidence 0.02/0.002 and NMS 0.20, with all four improvements in three of six seed/bank groups. The dashboard includes the study table and reusable presets.
+A [confidence and NMS study](tuning/README.md) subsequently improved both classes’ mean recall and F1 on a fixed 137-tile internal audit. The per-type policy uses confidence 0.02/0.002 and NMS 0.20, with all four improvements in three of six seed/bank groups. Its selections and per-tile evidence remain available for command-line replay.
+
+The next [score-calibration experiment](calibration/README.md) reserved **128 new mixed images** and held one reference bank out of each scoring-model fit. Raw-logit, rank-augmented and hard-negative variants all reduced both classes' F1 relative to the frozen threshold policy. Inflammatory/epithelial F1 were **29.25/43.51** for the baseline and **9.31/19.33** for rank calibration. Increased false detections and lower inflammatory candidate coverage on the new images motivate separating foreground detection from type selection. The report preserves the development-led revision, all 18 fits, every group and the negative results.
 
 ## What happened on held-out tiles
 

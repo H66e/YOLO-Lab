@@ -1,0 +1,2512 @@
+{
+  "records": 50,
+  "archive_sha256": "7b67ce96c39ec2c1952885d5673258c3ce5094e887309206882e3430fbca67e2",
+  "runs": [
+    {
+      "id": "056a57134e7125b5",
+      "sha256": "a17ae7834b416674effd48d78698e8873f6b0c74e105637d16e6802034d5e547",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.11,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1465,
+            "gate": 1163,
+            "final": 1156,
+            "detections": 4925,
+            "tp": 1137,
+            "raw_rate": 0.9871967654986523,
+            "gate_rate": 0.7836927223719676,
+            "final_rate": 0.7789757412398922,
+            "precision": 0.23086294416243655,
+            "recall": 0.7661725067385444,
+            "f1": 0.3548135434545171
+          },
+          {
+            "gt": 4873,
+            "raw": 4774,
+            "gate": 1640,
+            "final": 1626,
+            "detections": 3576,
+            "tp": 1586,
+            "raw_rate": 0.9796839729119639,
+            "gate_rate": 0.33654832751898217,
+            "final_rate": 0.3336753539913811,
+            "precision": 0.44351230425055926,
+            "recall": 0.3254668581982352,
+            "f1": 0.37542904485737955
+          }
+        ],
+        "auc": 0.7539981364826812,
+        "eligible": 270,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "06a83c400b76ef31",
+      "sha256": "3e279dfef823cfeb997cb7a76bd877fffdace876956ce92e6bbc398d3f60ef99",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.05,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 809,
+            "final": 807,
+            "detections": 2797,
+            "tp": 807,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.5451482479784366,
+            "final_rate": 0.543800539083558,
+            "precision": 0.28852341794780123,
+            "recall": 0.543800539083558,
+            "f1": 0.3770147161878066
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 534,
+            "final": 532,
+            "detections": 1356,
+            "tp": 532,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.10958341883849784,
+            "final_rate": 0.10917299404884055,
+            "precision": 0.39233038348082594,
+            "recall": 0.10917299404884055,
+            "f1": 0.17081393482099855
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "0b5369e8d2a6b1cf",
+      "sha256": "91d3d13ef3685f3cdd873f74ad3ab2f609878f2f0a8a36928ae8e162f868db73",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 3,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 611,
+            "final": 607,
+            "detections": 1993,
+            "tp": 607,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.41172506738544473,
+            "final_rate": 0.40902964959568733,
+            "precision": 0.3045659809332664,
+            "recall": 0.40902964959568733,
+            "f1": 0.34915156744319814
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 2263,
+            "final": 2197,
+            "detections": 5044,
+            "tp": 2197,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.4643956494972296,
+            "final_rate": 0.4508516314385389,
+            "precision": 0.43556701030927836,
+            "recall": 0.4508516314385389,
+            "f1": 0.44307754361197943
+          }
+        ],
+        "auc": 0.40583308632157783,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "0ff64e00d34b0a11",
+      "sha256": "d954d8b88ca64e99ad85ba968819b7cf02dd3257c1c7cda8dab2312229eb75c4",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.6,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 1084,
+            "final": 1078,
+            "detections": 5525,
+            "tp": 1078,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.7304582210242587,
+            "final_rate": 0.7264150943396226,
+            "precision": 0.1951131221719457,
+            "recall": 0.7264150943396226,
+            "f1": 0.30760450848908544
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 1525,
+            "final": 1518,
+            "detections": 3776,
+            "tp": 1518,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.31294890211368764,
+            "final_rate": 0.3115124153498871,
+            "precision": 0.4020127118644068,
+            "recall": 0.3115124153498871,
+            "f1": 0.35102323968088794
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "165dc72e5b96dad3",
+      "sha256": "0bbe24fd65d4144eecf0f0274442e083508d84957631663feef756d287f4c05e",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability",
+        "confidence_epithelial": 0.002
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 281,
+            "final": 280,
+            "detections": 879,
+            "tp": 280,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.18935309973045822,
+            "final_rate": 0.18867924528301888,
+            "precision": 0.3185437997724687,
+            "recall": 0.18867924528301888,
+            "f1": 0.2369868810833686
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 3033,
+            "final": 2891,
+            "detections": 7655,
+            "tp": 2891,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.6224091935152883,
+            "final_rate": 0.5932690334496203,
+            "precision": 0.37766165904637494,
+            "recall": 0.5932690334496203,
+            "f1": 0.46152618135376755
+          }
+        ],
+        "auc": 0.39995188588124947,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "210a1f467762399c",
+      "sha256": "8e1bd8cc241beb868dbf343b9547e7f768614dc2bce7ca189016d56f9b7ccb37",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.2,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1448,
+            "gate": 1154,
+            "final": 1150,
+            "detections": 5242,
+            "tp": 1141,
+            "raw_rate": 0.9757412398921833,
+            "gate_rate": 0.7776280323450134,
+            "final_rate": 0.7749326145552561,
+            "precision": 0.2176650133536818,
+            "recall": 0.7688679245283019,
+            "f1": 0.33928040440083257
+          },
+          {
+            "gt": 4873,
+            "raw": 4711,
+            "gate": 1627,
+            "final": 1618,
+            "detections": 3690,
+            "tp": 1595,
+            "raw_rate": 0.9667555920377591,
+            "gate_rate": 0.3338805663862097,
+            "final_rate": 0.3320336548327519,
+            "precision": 0.43224932249322495,
+            "recall": 0.327313769751693,
+            "f1": 0.37253299077426133
+          }
+        ],
+        "auc": 0.7527929887940383,
+        "eligible": 269,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "2180d59b59ea6f24",
+      "sha256": "2c0874a952620a4e47ded797beb5c61ad7ea5d2307e5b2097c5c0772c7355a83",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.7,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 1084,
+            "final": 1079,
+            "detections": 6065,
+            "tp": 1079,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.7304582210242587,
+            "final_rate": 0.727088948787062,
+            "precision": 0.17790601813685078,
+            "recall": 0.727088948787062,
+            "f1": 0.2858656775731885
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 1525,
+            "final": 1519,
+            "detections": 3963,
+            "tp": 1519,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.31294890211368764,
+            "final_rate": 0.3117176277447158,
+            "precision": 0.383295483219783,
+            "recall": 0.3117176277447158,
+            "f1": 0.3438207333635129
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "22f0fe2987d361c9",
+      "sha256": "be0472623aa61225520b5c03e48064ede6f2a8c879418ba23523ffaf2a827f1a",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.06,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 774,
+            "final": 773,
+            "detections": 2564,
+            "tp": 773,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.5215633423180593,
+            "final_rate": 0.52088948787062,
+            "precision": 0.3014820592823713,
+            "recall": 0.52088948787062,
+            "f1": 0.38191699604743085
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 452,
+            "final": 451,
+            "detections": 1157,
+            "tp": 451,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.09275600246254874,
+            "final_rate": 0.09255079006772009,
+            "precision": 0.3898012100259291,
+            "recall": 0.09255079006772009,
+            "f1": 0.1495854063018242
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "23b3729d9becda43",
+      "sha256": "abbaff9c7ed9d328841242af1a8321e5cf542e9413de8105cb8865b22f7d1d28",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.04,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 202,
+            "final": 201,
+            "detections": 583,
+            "tp": 201,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.13611859838274934,
+            "final_rate": 0.13544474393530997,
+            "precision": 0.34476843910806176,
+            "recall": 0.13544474393530997,
+            "f1": 0.19448476052249636
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 829,
+            "final": 823,
+            "detections": 1798,
+            "tp": 823,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.1701210753129489,
+            "final_rate": 0.16888980094397701,
+            "precision": 0.45773081201334814,
+            "recall": 0.16888980094397701,
+            "f1": 0.24673961924748913
+          }
+        ],
+        "auc": 0.45293012331794563,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "2a0b55709466a76d",
+      "sha256": "d8eba67e142a4930002adb97524049235a0597d75a9fb86a4a2045141b4d2b85",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.05,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "logit"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 70,
+            "final": 70,
+            "detections": 187,
+            "tp": 70,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.04716981132075472,
+            "final_rate": 0.04716981132075472,
+            "precision": 0.37433155080213903,
+            "recall": 0.04716981132075472,
+            "f1": 0.08378216636744465
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 301,
+            "final": 301,
+            "detections": 749,
+            "tp": 301,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.06176893084342294,
+            "final_rate": 0.06176893084342294,
+            "precision": 0.40186915887850466,
+            "recall": 0.06176893084342294,
+            "f1": 0.10707933119886162
+          }
+        ],
+        "auc": 0.5839479797096312,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "348b558d847f65a5",
+      "sha256": "380f317a19c74ba94a34d80b6a3a7796148b3feca991af11a0fdb6d6ca9055bf",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 759,
+            "final": 755,
+            "detections": 3134,
+            "tp": 755,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.511455525606469,
+            "final_rate": 0.5087601078167115,
+            "precision": 0.24090619017230377,
+            "recall": 0.5087601078167115,
+            "f1": 0.3269813772195756
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 2164,
+            "final": 2121,
+            "detections": 4767,
+            "tp": 2121,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.4440796224091935,
+            "final_rate": 0.43525548943156167,
+            "precision": 0.44493392070484583,
+            "recall": 0.43525548943156167,
+            "f1": 0.4400414937759336
+          }
+        ],
+        "auc": 0.45293012331794563,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "363ef81cdffa3d64",
+      "sha256": "1f08ffc6a5ea3bdb0696f985d0de704d950d812d5b32865e6c1ef7245c69e4df",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 987,
+            "final": 980,
+            "detections": 4110,
+            "tp": 980,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.6650943396226415,
+            "final_rate": 0.660377358490566,
+            "precision": 0.2384428223844282,
+            "recall": 0.660377358490566,
+            "f1": 0.3503754022166607
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 1040,
+            "final": 1036,
+            "detections": 2552,
+            "tp": 1036,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.21342089062179356,
+            "final_rate": 0.21260004104247895,
+            "precision": 0.4059561128526646,
+            "recall": 0.21260004104247895,
+            "f1": 0.27905723905723906
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "39a956558b5cae72",
+      "sha256": "7266242ed936d8b17b3aa34ad1db4e0da825936879b60275fddd5306474b43a7",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.24,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1433,
+            "gate": 1148,
+            "final": 1139,
+            "detections": 5242,
+            "tp": 1133,
+            "raw_rate": 0.965633423180593,
+            "gate_rate": 0.7735849056603774,
+            "final_rate": 0.7675202156334232,
+            "precision": 0.21613887829072873,
+            "recall": 0.7634770889487871,
+            "f1": 0.3369015759738329
+          },
+          {
+            "gt": 4873,
+            "raw": 4684,
+            "gate": 1615,
+            "final": 1610,
+            "detections": 3690,
+            "tp": 1593,
+            "raw_rate": 0.9612148573773855,
+            "gate_rate": 0.33141801764826595,
+            "final_rate": 0.3303919556741227,
+            "precision": 0.4317073170731707,
+            "recall": 0.3269033449620357,
+            "f1": 0.3720658647670209
+          }
+        ],
+        "auc": 0.7517950669307057,
+        "eligible": 267,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "56f9eea97df01dda",
+      "sha256": "ce2869705b5c925f31739bf3419c413a0e013d5ed320f6d3903518aea3817fcf",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 1116,
+            "final": 1095,
+            "detections": 5167,
+            "tp": 1095,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.7520215633423181,
+            "final_rate": 0.7378706199460916,
+            "precision": 0.2119218114960325,
+            "recall": 0.7378706199460916,
+            "f1": 0.3292737934145241
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 1758,
+            "final": 1730,
+            "detections": 3939,
+            "tp": 1730,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.36076339010876257,
+            "final_rate": 0.3550174430535604,
+            "precision": 0.4391977659304392,
+            "recall": 0.3550174430535604,
+            "f1": 0.3926463912846119
+          }
+        ],
+        "auc": 0.74358378590202,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "58beb2b05ab705c4",
+      "sha256": "ce04b2d56a159f02a85f8210aab8544fb78db914616f450420d914bbd1bd2cb7",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 3,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 854,
+            "final": 846,
+            "detections": 3280,
+            "tp": 846,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.5754716981132075,
+            "final_rate": 0.5700808625336927,
+            "precision": 0.2579268292682927,
+            "recall": 0.5700808625336927,
+            "f1": 0.35516372795969775
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 2372,
+            "final": 2304,
+            "detections": 5135,
+            "tp": 2304,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.4867638005335522,
+            "final_rate": 0.4728093576852042,
+            "precision": 0.4486854917234664,
+            "recall": 0.4728093576852042,
+            "f1": 0.460431654676259
+          }
+        ],
+        "auc": 0.5574258826582578,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "5bc2778bb95085e4",
+      "sha256": "ea8bc6ff512c6d52433e4e38396cdee0db299b1d9f88e2c6911311e82d8839c9",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.32,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1406,
+            "gate": 1132,
+            "final": 1129,
+            "detections": 5242,
+            "tp": 1127,
+            "raw_rate": 0.9474393530997305,
+            "gate_rate": 0.7628032345013477,
+            "final_rate": 0.7607816711590296,
+            "precision": 0.21499427699351392,
+            "recall": 0.7594339622641509,
+            "f1": 0.3351174546535831
+          },
+          {
+            "gt": 4873,
+            "raw": 4598,
+            "gate": 1590,
+            "final": 1581,
+            "detections": 3690,
+            "tp": 1577,
+            "raw_rate": 0.9435665914221218,
+            "gate_rate": 0.3262877077775498,
+            "final_rate": 0.32444079622409194,
+            "precision": 0.42737127371273714,
+            "recall": 0.32361994664477733,
+            "f1": 0.36832885670909726
+          }
+        ],
+        "auc": 0.7523143928763154,
+        "eligible": 266,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "5ec31d2a3fb51472",
+      "sha256": "74c2affc32f1402ada3a4233e3c8237d75b6d07c8b0f0dd677fab55c59021156",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.03,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 308,
+            "final": 307,
+            "detections": 907,
+            "tp": 307,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.20754716981132076,
+            "final_rate": 0.2068733153638814,
+            "precision": 0.33847850055126794,
+            "recall": 0.2068733153638814,
+            "f1": 0.2567963195315767
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 1097,
+            "final": 1089,
+            "detections": 2360,
+            "tp": 1089,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.22511799712702646,
+            "final_rate": 0.2234762979683973,
+            "precision": 0.4614406779661017,
+            "recall": 0.2234762979683973,
+            "f1": 0.3011198672749896
+          }
+        ],
+        "auc": 0.45293012331794563,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "65ad7a98b7fb3512",
+      "sha256": "7de0ea2811f53fbc57261179f238e66ece7b78f3698c8b09030115f8ff5dd5e3",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 759,
+            "final": 757,
+            "detections": 3212,
+            "tp": 757,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.511455525606469,
+            "final_rate": 0.5101078167115903,
+            "precision": 0.23567870485678705,
+            "recall": 0.5101078167115903,
+            "f1": 0.32240204429301533
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 2164,
+            "final": 2143,
+            "detections": 4997,
+            "tp": 2143,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.4440796224091935,
+            "final_rate": 0.4397701621177919,
+            "precision": 0.42885731438863317,
+            "recall": 0.4397701621177919,
+            "f1": 0.4342451874366768
+          }
+        ],
+        "auc": 0.45293012331794563,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "68202dbf7d90a418",
+      "sha256": "404689ae38069f8f79932d121b3080d69dc6f851de29eadf7b094e2d1bf479e4",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.05,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 140,
+            "final": 139,
+            "detections": 373,
+            "tp": 139,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.09433962264150944,
+            "final_rate": 0.09366576819407008,
+            "precision": 0.3726541554959786,
+            "recall": 0.09366576819407008,
+            "f1": 0.14970382337102853
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 636,
+            "final": 632,
+            "detections": 1383,
+            "tp": 632,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.13051508311101992,
+            "final_rate": 0.1296942335317053,
+            "precision": 0.4569775849602314,
+            "recall": 0.1296942335317053,
+            "f1": 0.2020460358056266
+          }
+        ],
+        "auc": 0.45293012331794563,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "6fab275a4db3cea7",
+      "sha256": "0681688bd122fbef5928820a69662c2ca53c666f1955d8e9af2d35d2e9ed77aa",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 1032,
+            "final": 1020,
+            "detections": 4244,
+            "tp": 1020,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.6954177897574124,
+            "final_rate": 0.6873315363881402,
+            "precision": 0.2403393025447691,
+            "recall": 0.6873315363881402,
+            "f1": 0.35614525139664804
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 1249,
+            "final": 1238,
+            "detections": 2793,
+            "tp": 1238,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.2563102811409809,
+            "final_rate": 0.2540529447978658,
+            "precision": 0.44325098460436807,
+            "recall": 0.2540529447978658,
+            "f1": 0.3229846073571615
+          }
+        ],
+        "auc": 0.74358378590202,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "78c57df22635a29e",
+      "sha256": "c69969e9b2f0be137c48c7d9a174de2647bd5e3e4f73bdd63c5d035fdf8b8eda",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 455,
+            "final": 451,
+            "detections": 1569,
+            "tp": 451,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.30660377358490565,
+            "final_rate": 0.30390835579514824,
+            "precision": 0.2874442319949012,
+            "recall": 0.30390835579514824,
+            "f1": 0.2954471012119227
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 1475,
+            "final": 1468,
+            "detections": 3249,
+            "tp": 1468,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.30268828237225526,
+            "final_rate": 0.3012517956084548,
+            "precision": 0.4518313327177593,
+            "recall": 0.3012517956084548,
+            "f1": 0.3614873183944841
+          }
+        ],
+        "auc": 0.45293012331794563,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "79355b345f5bd7e5",
+      "sha256": "b3faec528a7d7c58727392188328966021d9aee85113665a9272fd5ca102c615",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 455,
+            "final": 451,
+            "detections": 1554,
+            "tp": 451,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.30660377358490565,
+            "final_rate": 0.30390835579514824,
+            "precision": 0.2902187902187902,
+            "recall": 0.30390835579514824,
+            "f1": 0.2969058591178407
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 1475,
+            "final": 1460,
+            "detections": 3187,
+            "tp": 1460,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.30268828237225526,
+            "final_rate": 0.29961009644982556,
+            "precision": 0.45811107624725445,
+            "recall": 0.29961009644982556,
+            "f1": 0.36228287841191065
+          }
+        ],
+        "auc": 0.45293012331794563,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "84716f1e55e53266",
+      "sha256": "9aa1b9c3af4c7c36e345c83e0174b7577dc2fc9c3a7922bd94366fa2a5a87dad",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.8,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 1084,
+            "final": 1081,
+            "detections": 7302,
+            "tp": 1081,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.7304582210242587,
+            "final_rate": 0.7284366576819407,
+            "precision": 0.14804163242947138,
+            "recall": 0.7284366576819407,
+            "f1": 0.24607329842931938
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 1525,
+            "final": 1521,
+            "detections": 4480,
+            "tp": 1521,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.31294890211368764,
+            "final_rate": 0.3121280525343731,
+            "precision": 0.33950892857142856,
+            "recall": 0.3121280525343731,
+            "f1": 0.3252432374639153
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "86751c3317bed483",
+      "sha256": "8c409242add3104fd108c225aaa8da15484b3113ff88f608daa07e608f075ff6",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.11,
+        "nms_iou": 0.5,
+        "max_det": 155,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1465,
+            "gate": 1163,
+            "final": 1160,
+            "detections": 5242,
+            "tp": 1146,
+            "raw_rate": 0.9871967654986523,
+            "gate_rate": 0.7836927223719676,
+            "final_rate": 0.7816711590296496,
+            "precision": 0.21861884776802748,
+            "recall": 0.7722371967654986,
+            "f1": 0.3407671721677074
+          },
+          {
+            "gt": 4873,
+            "raw": 4774,
+            "gate": 1640,
+            "final": 1633,
+            "detections": 3690,
+            "tp": 1600,
+            "raw_rate": 0.9796839729119639,
+            "gate_rate": 0.33654832751898217,
+            "final_rate": 0.33511184075518163,
+            "precision": 0.43360433604336046,
+            "recall": 0.32833983172583625,
+            "f1": 0.3737008057923625
+          }
+        ],
+        "auc": 0.7539981364826812,
+        "eligible": 270,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "8a2b8bb234e52f4b",
+      "sha256": "4f86d4325868b9d6e4a1ed5d5fc81b38eff8375cd2c535f528cb2ec0b7d14e19",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.11,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1465,
+            "gate": 1163,
+            "final": 1160,
+            "detections": 5242,
+            "tp": 1146,
+            "raw_rate": 0.9871967654986523,
+            "gate_rate": 0.7836927223719676,
+            "final_rate": 0.7816711590296496,
+            "precision": 0.21861884776802748,
+            "recall": 0.7722371967654986,
+            "f1": 0.3407671721677074
+          },
+          {
+            "gt": 4873,
+            "raw": 4774,
+            "gate": 1640,
+            "final": 1633,
+            "detections": 3690,
+            "tp": 1600,
+            "raw_rate": 0.9796839729119639,
+            "gate_rate": 0.33654832751898217,
+            "final_rate": 0.33511184075518163,
+            "precision": 0.43360433604336046,
+            "recall": 0.32833983172583625,
+            "f1": 0.3737008057923625
+          }
+        ],
+        "auc": 0.7539981364826812,
+        "eligible": 270,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "8c99e7ecf1cbee3b",
+      "sha256": "b47f9fd6fe7c9296df6711b735ec7ff310bf995f0954a672c07190768001f3fc",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 281,
+            "final": 280,
+            "detections": 879,
+            "tp": 280,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.18935309973045822,
+            "final_rate": 0.18867924528301888,
+            "precision": 0.3185437997724687,
+            "recall": 0.18867924528301888,
+            "f1": 0.2369868810833686
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 954,
+            "final": 950,
+            "detections": 2154,
+            "tp": 950,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.19577262466652987,
+            "final_rate": 0.19495177508721526,
+            "precision": 0.44103992571959144,
+            "recall": 0.19495177508721526,
+            "f1": 0.2703856553294436
+          }
+        ],
+        "auc": 0.39995188588124947,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "8e5a987198afa185",
+      "sha256": "be2137bf0655c98fbb20614772c67a7ffc9bfb3880c810c6f7498e5bb7235c79",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability",
+        "confidence_epithelial": 0.002
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 455,
+            "final": 451,
+            "detections": 1554,
+            "tp": 451,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.30660377358490565,
+            "final_rate": 0.30390835579514824,
+            "precision": 0.2902187902187902,
+            "recall": 0.30390835579514824,
+            "f1": 0.2969058591178407
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 3417,
+            "final": 3210,
+            "detections": 8904,
+            "tp": 3210,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.701210753129489,
+            "final_rate": 0.658731787399959,
+            "precision": 0.3605121293800539,
+            "recall": 0.658731787399959,
+            "f1": 0.4659940480510997
+          }
+        ],
+        "auc": 0.45293012331794563,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "977a1f1168e92d65",
+      "sha256": "b84b3c3e2e48cb970ae85b3767ed0962db56df6561bfe65dc12007fe768f4fa8",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 3,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 997,
+            "final": 979,
+            "detections": 4413,
+            "tp": 979,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.671832884097035,
+            "final_rate": 0.6597035040431267,
+            "precision": 0.22184455019261273,
+            "recall": 0.6597035040431267,
+            "f1": 0.3320332372392742
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 2842,
+            "final": 2715,
+            "detections": 6375,
+            "tp": 2715,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.5832136261030166,
+            "final_rate": 0.5571516519597783,
+            "precision": 0.4258823529411765,
+            "recall": 0.5571516519597783,
+            "f1": 0.4827524893314367
+          }
+        ],
+        "auc": 0.5574258826582578,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "9b457fe26875498d",
+      "sha256": "af98313d922b56d3198cbaf8d3c213377d8146d6fa0521253391499bcab96615",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 3,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability",
+        "confidence_epithelial": 0.002
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 611,
+            "final": 607,
+            "detections": 1993,
+            "tp": 607,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.41172506738544473,
+            "final_rate": 0.40902964959568733,
+            "precision": 0.3045659809332664,
+            "recall": 0.40902964959568733,
+            "f1": 0.34915156744319814
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 3644,
+            "final": 3367,
+            "detections": 10291,
+            "tp": 3367,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.7477939667555921,
+            "final_rate": 0.6909501333880567,
+            "precision": 0.32717908852395294,
+            "recall": 0.6909501333880567,
+            "f1": 0.44407807966235824
+          }
+        ],
+        "auc": 0.40583308632157783,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "a0d02d986a46b2d1",
+      "sha256": "ec91af7050d7b976ed8f4c9b5d1333abcd13026926cd6d1b4215185ac67495cc",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 542,
+            "final": 537,
+            "detections": 1938,
+            "tp": 537,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.36522911051212936,
+            "final_rate": 0.3618598382749326,
+            "precision": 0.2770897832817337,
+            "recall": 0.3618598382749326,
+            "f1": 0.3138515488018703
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 1598,
+            "final": 1576,
+            "detections": 3572,
+            "tp": 1576,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.32792940693617895,
+            "final_rate": 0.3234147342499487,
+            "precision": 0.4412094064949608,
+            "recall": 0.3234147342499487,
+            "f1": 0.373238602723505
+          }
+        ],
+        "auc": 0.39995188588124947,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "a4f56b2f1692161f",
+      "sha256": "63cfaebb17143b09ed1c469e88eb67af2e2da8dcf2df324b2625b4459c7981ac",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.28,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1414,
+            "gate": 1138,
+            "final": 1133,
+            "detections": 5242,
+            "tp": 1130,
+            "raw_rate": 0.9528301886792453,
+            "gate_rate": 0.7668463611859838,
+            "final_rate": 0.7634770889487871,
+            "precision": 0.21556657764212134,
+            "recall": 0.761455525606469,
+            "f1": 0.336009515313708
+          },
+          {
+            "gt": 4873,
+            "raw": 4647,
+            "gate": 1607,
+            "final": 1596,
+            "detections": 3690,
+            "tp": 1585,
+            "raw_rate": 0.9536219987687257,
+            "gate_rate": 0.3297763184896368,
+            "final_rate": 0.32751898214652164,
+            "precision": 0.42953929539295393,
+            "recall": 0.32526164580340655,
+            "f1": 0.3701973607380591
+          }
+        ],
+        "auc": 0.7521945918141675,
+        "eligible": 266,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "ab34c9ba371628da",
+      "sha256": "e5dfbfe62d71e9db4e9c565846535f112ab61fcbb8a67b634f76b04482ef31f6",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 2,
+        "shots": 3,
+        "confidence": 0.05,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 70,
+            "final": 70,
+            "detections": 187,
+            "tp": 70,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.04716981132075472,
+            "final_rate": 0.04716981132075472,
+            "precision": 0.37433155080213903,
+            "recall": 0.04716981132075472,
+            "f1": 0.08378216636744465
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 301,
+            "final": 301,
+            "detections": 749,
+            "tp": 301,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.06176893084342294,
+            "final_rate": 0.06176893084342294,
+            "precision": 0.40186915887850466,
+            "recall": 0.06176893084342294,
+            "f1": 0.10707933119886162
+          }
+        ],
+        "auc": 0.39995188588124947,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "ac95912f2db3367a",
+      "sha256": "9c3dfc8c7c928a6f52e56314618713bf497252058ca9c8bce8aceba76a08c466",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.11,
+        "nms_iou": 0.3,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1465,
+            "gate": 1163,
+            "final": 1158,
+            "detections": 4980,
+            "tp": 1140,
+            "raw_rate": 0.9871967654986523,
+            "gate_rate": 0.7836927223719676,
+            "final_rate": 0.7803234501347709,
+            "precision": 0.2289156626506024,
+            "recall": 0.7681940700808625,
+            "f1": 0.3527227722772277
+          },
+          {
+            "gt": 4873,
+            "raw": 4774,
+            "gate": 1640,
+            "final": 1627,
+            "detections": 3590,
+            "tp": 1587,
+            "raw_rate": 0.9796839729119639,
+            "gate_rate": 0.33654832751898217,
+            "final_rate": 0.3338805663862097,
+            "precision": 0.44206128133704736,
+            "recall": 0.3256720705930638,
+            "f1": 0.3750443105281815
+          }
+        ],
+        "auc": 0.7539981364826812,
+        "eligible": 270,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "ad637a55884013ad",
+      "sha256": "41b6d6fc36d668f8fd9937a743aaa45e77891d216c41c576227e3a6afc513550",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 3,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 790,
+            "final": 778,
+            "detections": 2979,
+            "tp": 778,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.532345013477089,
+            "final_rate": 0.5242587601078167,
+            "precision": 0.261161463578382,
+            "recall": 0.5242587601078167,
+            "f1": 0.3486444095899619
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 2734,
+            "final": 2625,
+            "detections": 6261,
+            "tp": 2625,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.5610506874615226,
+            "final_rate": 0.5386825364252,
+            "precision": 0.41926209870627695,
+            "recall": 0.5386825364252,
+            "f1": 0.4715286509789833
+          }
+        ],
+        "auc": 0.40583308632157783,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "b7d81633aebae2d3",
+      "sha256": "7eb7229856205bfb30b8aa8b4a57ed94f046929d868f131b0778a99b791db341",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.13,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1461,
+            "gate": 1163,
+            "final": 1159,
+            "detections": 5242,
+            "tp": 1145,
+            "raw_rate": 0.9845013477088949,
+            "gate_rate": 0.7836927223719676,
+            "final_rate": 0.7809973045822103,
+            "precision": 0.21842808088515833,
+            "recall": 0.7715633423180593,
+            "f1": 0.34046981861433245
+          },
+          {
+            "gt": 4873,
+            "raw": 4763,
+            "gate": 1635,
+            "final": 1630,
+            "detections": 3690,
+            "tp": 1599,
+            "raw_rate": 0.9774266365688488,
+            "gate_rate": 0.3355222655448389,
+            "final_rate": 0.33449620357069565,
+            "precision": 0.43333333333333335,
+            "recall": 0.32813461933100757,
+            "f1": 0.37346724278874227
+          }
+        ],
+        "auc": 0.7547984215560499,
+        "eligible": 270,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "bc101410198f8e4e",
+      "sha256": "e3754638882b03cc18e427da6cd4caf5b99a76df60c00ead1fdcec1fb3077c8d",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.06,
+        "mask_iou": 0.6,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1234,
+            "gate": 746,
+            "final": 732,
+            "detections": 2564,
+            "tp": 732,
+            "raw_rate": 0.8315363881401617,
+            "gate_rate": 0.5026954177897575,
+            "final_rate": 0.49326145552560646,
+            "precision": 0.28549141965678626,
+            "recall": 0.49326145552560646,
+            "f1": 0.3616600790513834
+          },
+          {
+            "gt": 4873,
+            "raw": 4012,
+            "gate": 445,
+            "final": 443,
+            "detections": 1157,
+            "tp": 443,
+            "raw_rate": 0.8233121280525344,
+            "gate_rate": 0.0913195156987482,
+            "final_rate": 0.09090909090909091,
+            "precision": 0.3828867761452031,
+            "recall": 0.09090909090909091,
+            "f1": 0.14693200663349917
+          }
+        ],
+        "auc": 0.7623016576376609,
+        "eligible": 258,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "ca0d6a2dfdd03c7a",
+      "sha256": "7ddc496f06a43c704c6a006ebd468cb469be4690475566b85b8c6833cae20f97",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability",
+        "confidence_epithelial": 0.002
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 987,
+            "final": 971,
+            "detections": 3964,
+            "tp": 971,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.6650943396226415,
+            "final_rate": 0.6543126684636119,
+            "precision": 0.24495459132189706,
+            "recall": 0.6543126684636119,
+            "f1": 0.3564610866372981
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 2652,
+            "final": 2546,
+            "detections": 6528,
+            "tp": 2546,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.5442232710855736,
+            "final_rate": 0.5224707572337369,
+            "precision": 0.3900122549019608,
+            "recall": 0.5224707572337369,
+            "f1": 0.44662748881677045
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "cd2c7b5646b853f3",
+      "sha256": "9cfa5891066c9c453ff0e5ab79eb46bcc3906fba3c021d744051f4abfc6ebfa1",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability",
+        "confidence_epithelial": 0.002
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 1032,
+            "final": 1020,
+            "detections": 4244,
+            "tp": 1020,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.6954177897574124,
+            "final_rate": 0.6873315363881402,
+            "precision": 0.2403393025447691,
+            "recall": 0.6873315363881402,
+            "f1": 0.35614525139664804
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 2896,
+            "final": 2763,
+            "detections": 7009,
+            "tp": 2763,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.5942950954237636,
+            "final_rate": 0.5670018469115534,
+            "precision": 0.3942074475674133,
+            "recall": 0.5670018469115534,
+            "f1": 0.46507321999663354
+          }
+        ],
+        "auc": 0.74358378590202,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "d50d35041542a79d",
+      "sha256": "699080cc2e6c895d1a9a75d5b4331da08329a3bd8200749168fa465875489274",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 1084,
+            "final": 1058,
+            "detections": 4925,
+            "tp": 1058,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.7304582210242587,
+            "final_rate": 0.7129380053908356,
+            "precision": 0.2148223350253807,
+            "recall": 0.7129380053908356,
+            "f1": 0.3301607114994539
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 1525,
+            "final": 1508,
+            "detections": 3576,
+            "tp": 1508,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.31294890211368764,
+            "final_rate": 0.30946029140160064,
+            "precision": 0.4217002237136465,
+            "recall": 0.30946029140160064,
+            "f1": 0.3569653213398035
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "d7265c7db17d6831",
+      "sha256": "9f75982bc0cc9e45b7ec3cbc25fdc20d3d9da7b45072d33bc9f6200e8cb93f26",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 3,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability",
+        "confidence_epithelial": 0.002
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 854,
+            "final": 846,
+            "detections": 3280,
+            "tp": 846,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.5754716981132075,
+            "final_rate": 0.5700808625336927,
+            "precision": 0.2579268292682927,
+            "recall": 0.5700808625336927,
+            "f1": 0.35516372795969775
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 3697,
+            "final": 3404,
+            "detections": 9909,
+            "tp": 3404,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.7586702236815104,
+            "final_rate": 0.6985429919967167,
+            "precision": 0.3435260873952972,
+            "recall": 0.6985429919967167,
+            "f1": 0.46056014071167634
+          }
+        ],
+        "auc": 0.5574258826582578,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "dec3916c41001e47",
+      "sha256": "204e049b9d41ee9c2bfce4af49c7fa1befcf0a255da26d7b5eecbceab8108653",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 3,
+        "shots": 3,
+        "confidence": 0.05,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 631,
+            "final": 629,
+            "detections": 1997,
+            "tp": 629,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.4252021563342318,
+            "final_rate": 0.4238544474393531,
+            "precision": 0.31497245868803203,
+            "recall": 0.4238544474393531,
+            "f1": 0.3613904050560184
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 1668,
+            "final": 1655,
+            "detections": 3672,
+            "tp": 1655,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.34229427457418427,
+            "final_rate": 0.33962651344141187,
+            "precision": 0.45070806100217864,
+            "recall": 0.33962651344141187,
+            "f1": 0.38736102984201287
+          }
+        ],
+        "auc": 0.5574258826582578,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "e2c0cbd485cd04b1",
+      "sha256": "dbd96ecb66f6de130d3dc1373e060bd6228fdf43a1c89d6242a841e07ec473e0",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.3,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1411,
+            "gate": 1133,
+            "final": 1130,
+            "detections": 5242,
+            "tp": 1128,
+            "raw_rate": 0.9508086253369272,
+            "gate_rate": 0.7634770889487871,
+            "final_rate": 0.761455525606469,
+            "precision": 0.21518504387638307,
+            "recall": 0.7601078167115903,
+            "f1": 0.33541480820695807
+          },
+          {
+            "gt": 4873,
+            "raw": 4621,
+            "gate": 1596,
+            "final": 1590,
+            "detections": 3690,
+            "tp": 1580,
+            "raw_rate": 0.9482864765031808,
+            "gate_rate": 0.32751898214652164,
+            "final_rate": 0.3262877077775498,
+            "precision": 0.4281842818428184,
+            "recall": 0.32423558382926326,
+            "f1": 0.36902954571995794
+          }
+        ],
+        "auc": 0.7526971436541162,
+        "eligible": 266,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "e8bc74bee4319ecf",
+      "sha256": "ce1bce04f395e04091c29d9168f16e75416ee0b4a0a5e423c01aa255279b52fc",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 3,
+        "shots": 3,
+        "confidence": 0.05,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 368,
+            "final": 368,
+            "detections": 956,
+            "tp": 368,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.24797843665768193,
+            "final_rate": 0.24797843665768193,
+            "precision": 0.38493723849372385,
+            "recall": 0.24797843665768193,
+            "f1": 0.3016393442622951
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 1519,
+            "final": 1511,
+            "detections": 3519,
+            "tp": 1511,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.3117176277447158,
+            "final_rate": 0.3100759285860866,
+            "precision": 0.4293833475419153,
+            "recall": 0.3100759285860866,
+            "f1": 0.36010486177311724
+          }
+        ],
+        "auc": 0.40583308632157783,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "ee56a3b1efd6c3ac",
+      "sha256": "8c4d5661cdc5ad86d9fa5049b6105e6f866feec824fcf4263524bbb49c861539",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.03,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 910,
+            "final": 907,
+            "detections": 3502,
+            "tp": 907,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.6132075471698113,
+            "final_rate": 0.6111859838274932,
+            "precision": 0.2589948600799543,
+            "recall": 0.6111859838274932,
+            "f1": 0.3638186923385479
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 811,
+            "final": 807,
+            "detections": 1979,
+            "tp": 807,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.16642725220603324,
+            "final_rate": 0.16560640262671866,
+            "precision": 0.40778170793329965,
+            "recall": 0.16560640262671866,
+            "f1": 0.23555166374781086
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "eeb5db00a13704e9",
+      "sha256": "384208dd9c581ed7e269869533cd1e0aee2534a0f8b13a7513a4823e7884779b",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.009,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 1097,
+            "final": 1086,
+            "detections": 5465,
+            "tp": 1086,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.7392183288409704,
+            "final_rate": 0.7318059299191375,
+            "precision": 0.19871912168344008,
+            "recall": 0.7318059299191375,
+            "f1": 0.3125629586990934
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 1578,
+            "final": 1569,
+            "detections": 3866,
+            "tp": 1569,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.323825159039606,
+            "final_rate": 0.3219782474861482,
+            "precision": 0.40584583548887737,
+            "recall": 0.3219782474861482,
+            "f1": 0.3590799862684518
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "eebe6978f8bd208d",
+      "sha256": "fc16e69fe946b14b31e61865e79822975d51a83448d0cc28f83c008fc1a054fe",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 31,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.05,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1321,
+            "gate": 878,
+            "final": 873,
+            "detections": 3175,
+            "tp": 873,
+            "raw_rate": 0.8901617250673854,
+            "gate_rate": 0.5916442048517521,
+            "final_rate": 0.5882749326145552,
+            "precision": 0.27496062992125986,
+            "recall": 0.5882749326145552,
+            "f1": 0.37475853187379266
+          },
+          {
+            "gt": 4873,
+            "raw": 4333,
+            "gate": 681,
+            "final": 679,
+            "detections": 1561,
+            "tp": 679,
+            "raw_rate": 0.8891853067925303,
+            "gate_rate": 0.13974964087830904,
+            "final_rate": 0.13933921608865177,
+            "precision": 0.4349775784753363,
+            "recall": 0.13933921608865177,
+            "f1": 0.21106621075536214
+          }
+        ],
+        "auc": 0.74358378590202,
+        "eligible": 265,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "f294193f248c10f0",
+      "sha256": "142b9c26122744833f412575fedb164487d4e1309ff129cc5e6fd3ca03a3d7db",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.5,
+        "nms_iou": 0.5,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 1084,
+            "final": 1074,
+            "detections": 5242,
+            "tp": 1074,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.7304582210242587,
+            "final_rate": 0.7237196765498652,
+            "precision": 0.20488363220144984,
+            "recall": 0.7237196765498652,
+            "f1": 0.3193577163247101
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 1525,
+            "final": 1517,
+            "detections": 3690,
+            "tp": 1517,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.31294890211368764,
+            "final_rate": 0.3113072029550585,
+            "precision": 0.4111111111111111,
+            "recall": 0.3113072029550585,
+            "f1": 0.3543150764918837
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "f4aa42c194a68e4e",
+      "sha256": "24339668d63abe174ad5a7bc24cb43530bbc2dba6648b91ad848da620c60ffd5",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.11,
+        "nms_iou": 0.9,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1465,
+            "gate": 1163,
+            "final": 1163,
+            "detections": 11818,
+            "tp": 1158,
+            "raw_rate": 0.9871967654986523,
+            "gate_rate": 0.7836927223719676,
+            "final_rate": 0.7836927223719676,
+            "precision": 0.09798612286342867,
+            "recall": 0.7803234501347709,
+            "f1": 0.17410915651781686
+          },
+          {
+            "gt": 4873,
+            "raw": 4774,
+            "gate": 1640,
+            "final": 1639,
+            "detections": 6856,
+            "tp": 1622,
+            "raw_rate": 0.9796839729119639,
+            "gate_rate": 0.33654832751898217,
+            "final_rate": 0.3363431151241535,
+            "precision": 0.23658109684947493,
+            "recall": 0.3328545044120665,
+            "f1": 0.2765794185352545
+          }
+        ],
+        "auc": 0.7539981364826812,
+        "eligible": 270,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "f4b10413ec38cfb8",
+      "sha256": "5b78e8287ed6bce075af332016283f6fc10861b7b6dae6fc6a693b1b13ff5641",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.02,
+        "mask_iou": 0.5,
+        "nms_iou": 0.2,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1312,
+            "gate": 987,
+            "final": 971,
+            "detections": 3964,
+            "tp": 971,
+            "raw_rate": 0.8840970350404312,
+            "gate_rate": 0.6650943396226415,
+            "final_rate": 0.6543126684636119,
+            "precision": 0.24495459132189706,
+            "recall": 0.6543126684636119,
+            "f1": 0.3564610866372981
+          },
+          {
+            "gt": 4873,
+            "raw": 4307,
+            "gate": 1040,
+            "final": 1034,
+            "detections": 2519,
+            "tp": 1034,
+            "raw_rate": 0.8838497845269855,
+            "gate_rate": 0.21342089062179356,
+            "final_rate": 0.21218961625282168,
+            "precision": 0.4104803493449782,
+            "recall": 0.21218961625282168,
+            "f1": 0.27976190476190477
+          }
+        ],
+        "auc": 0.7563290837221927,
+        "eligible": 263,
+        "tiles": 274
+      }
+    },
+    {
+      "id": "f584d1344e848ddf",
+      "sha256": "c068c4f5d0b8749c9952389b31adf6b04fd8fd00008e6ffc8f2d6febb075a1a6",
+      "parameters": {
+        "model": "hyperace",
+        "seed": 17,
+        "bank": 1,
+        "shots": 3,
+        "confidence": 0.01,
+        "mask_iou": 0.11,
+        "nms_iou": 0.6,
+        "max_det": 150,
+        "ranking": "probability"
+      },
+      "summary": {
+        "classes": [
+          {
+            "gt": 1484,
+            "raw": 1465,
+            "gate": 1163,
+            "final": 1161,
+            "detections": 5525,
+            "tp": 1148,
+            "raw_rate": 0.9871967654986523,
+            "gate_rate": 0.7836927223719676,
+            "final_rate": 0.782345013477089,
+            "precision": 0.20778280542986424,
+            "recall": 0.7735849056603774,
+            "f1": 0.32757882722214293
+          },
+          {
+            "gt": 4873,
+            "raw": 4774,
+            "gate": 1640,
+            "final": 1634,
+            "detections": 3776,
+            "tp": 1601,
+            "raw_rate": 0.9796839729119639,
+            "gate_rate": 0.33654832751898217,
+            "final_rate": 0.33531705315001026,
+            "precision": 0.4239936440677966,
+            "recall": 0.3285450441206649,
+            "f1": 0.3702162099664701
+          }
+        ],
+        "auc": 0.7539981364826812,
+        "eligible": 270,
+        "tiles": 274
+      }
+    }
+  ]
+}
