@@ -4,7 +4,7 @@ import numpy as np
 import torch
 
 from candidate_score import auc
-from dashboard_engine import DEFAULT, one_tile, parameters
+from dashboard_engine import DEFAULT, one_tile, parameters as validate_parameters
 from model import Fusion, parameters
 from score import match, metrics
 from switch_audit import equal_counts
@@ -30,7 +30,7 @@ class StudyTests(unittest.TestCase):
         self.assertEqual(original["auc"], stricter["auc"])
         self.assertEqual(one_tile(DEFAULT | {"mask_iou":1.0}, boxes, prob, logits, iou, labels)["auc"], None)
         with self.assertRaises(ValueError):
-            parameters(DEFAULT | {"confidence":float("nan")})
+            validate_parameters(DEFAULT | {"confidence":float("nan")})
 
     def test_nucleus_ranking_ties_missing_types_and_swapped_prompt(self):
         i, e = np.array([2., 3.]), np.array([1., 2.])
