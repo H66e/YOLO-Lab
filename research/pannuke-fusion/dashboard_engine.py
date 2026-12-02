@@ -27,13 +27,13 @@ VERSION = 1
 
 
 def parameters(values):
-    if not isinstance(values, dict) or set(values) != set(DEFAULT):
+    if not isinstance(values, dict) or set(values) - {"confidence_epithelial"} != set(DEFAULT):
         raise ValueError("参数字段不完整或含未知字段")
     p = values.copy()
     for k, choices in OPTIONS.items():
         if type(p[k]) is not type(choices[0]) or p[k] not in choices:
             raise ValueError(f"无效的 {k}")
-    for k in ("confidence", "mask_iou", "nms_iou"):
+    for k in ("confidence", "mask_iou", "nms_iou", *(("confidence_epithelial",) if "confidence_epithelial" in p else ())):
         v = p[k]
         if type(v) not in (float,int) or not math.isfinite(v) or not 0 <= v <= 1:
             raise ValueError(f"{k} 必须在 0 和 1 之间")
@@ -41,6 +41,12 @@ def parameters(values):
     if type(p["max_det"]) is not int or not 1 <= p["max_det"] <= 3024:
         raise ValueError("max_det 必须是 1 到 3024 的整数")
     return p
+
+
+def retained_candidates(boxes, scores, confidence, nms_iou, max_det):
+    accepted = np.flatnonzero(scores > confidence)
+    kept = nms(torch.from_numpy(boxes[accepted]), torch.from_numpy(scores[accepted]), nms_iou).numpy()[:max_det]
+    return accepted, accepted[kept]
 
 
 def one_tile(p, boxes, prob, logits, iou, labels):
@@ -55,10 +61,8 @@ def one_tile(p, boxes, prob, logits, iou, labels):
     classes = []
     for c in range(2):
         target = labels == c
-        accepted = np.flatnonzero(prob[:,c] > p["confidence"])
-        kept = nms(torch.from_numpy(boxes[accepted]), torch.from_numpy(prob[accepted,c]),
-                   p["nms_iou"]).numpy()[:p["max_det"]]
-        retained = accepted[kept]
+        threshold = p.get("confidence_epithelial", p["confidence"]) if c == 1 else p["confidence"]
+        accepted, retained = retained_candidates(boxes, prob[:,c], threshold, p["nms_iou"], p["max_det"])
         _, gt = matched_indices(iou[retained], cutoff)
         hits = np.zeros(len(labels), bool)
         hits[gt] = True
