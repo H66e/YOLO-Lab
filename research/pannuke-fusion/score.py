@@ -26,14 +26,18 @@ def truth(key, category):
     return [rle(x["rle"]) for x in labels if x["type"] == category]
 
 
+def matched_indices(ious):
+    if not ious.size:
+        return np.empty(0, dtype=int), np.empty(0, dtype=int)
+    valid = ious > 0.5
+    # Maximize cardinality first, then IoU among the admissible matchings.
+    rewards = valid * (min(ious.shape) + 1 + ious)
+    i, j = linear_sum_assignment(rewards, maximize=True)
+    return i[valid[i, j]], j[valid[i, j]]
+
+
 def match(ious, n_pred, n_gt):
-    pairs = np.empty(0)
-    if n_pred and n_gt:
-        valid = ious > 0.5
-        # Maximize cardinality first, then IoU among the admissible matchings.
-        rewards = valid * (min(n_pred, n_gt) + 1 + ious)
-        i, j = linear_sum_assignment(rewards, maximize=True)
-        pairs = ious[i, j][valid[i, j]]
+    pairs = ious[matched_indices(ious)] if n_pred and n_gt else np.empty(0)
     tp = len(pairs)
     return [tp, n_pred-tp, n_gt-tp, float(pairs.sum()), abs(n_gt-n_pred), 1]
 

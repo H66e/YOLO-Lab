@@ -65,9 +65,14 @@ def source(fold, size, digest):
 
 
 def extract(fold, path, total, count):
+    ids = sorted(range(total), key=lambda i: rank(f"pannuke-pilot-v1/{fold}/{i}"))[:count]
+    return materialize(fold, path, total, ids)
+
+
+def materialize(fold, path, total, ids):
+    """Decode specified mirror rows using the same coordinate and instance conventions."""
     import pyarrow.parquet as pq
 
-    ids = sorted(range(total), key=lambda i: rank(f"pannuke-pilot-v1/{fold}/{i}"))[:count]
     selected = set(ids)
     pqfile = pq.ParquetFile(path)
     assert pqfile.metadata.num_rows == total
@@ -95,7 +100,7 @@ def extract(fold, path, total, count):
                              labels_sha256=file_hash(DATA / f"{key}.json"),
                              counts=[sum(t["type"] == c for t in labels) for c in TYPES]))
         offset += batch.num_rows
-    assert len(rows) == count
+    assert len(rows) == len(ids)
     return rows
 
 
