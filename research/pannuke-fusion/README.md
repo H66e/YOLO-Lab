@@ -23,8 +23,12 @@ PYENV
 .venv/bin/python prepare.py
 .venv/bin/python experiment.py smoke
 .venv/bin/python experiment.py fit
+.venv/bin/python experiment.py fit --lower-lr
 .venv/bin/python experiment.py test
+.venv/bin/python experiment.py test --lower-lr
 .venv/bin/python score.py --from-predictions
+.venv/bin/python score.py --from-predictions --lower-lr
+.venv/bin/python figure.py
 ```
 
 The three checksummed Parquet inputs total 833 MB. The runner caches features in CPU memory, fits on CUDA and keeps checkpoints under the ignored `runs/` directory. `score.py` with no arguments aggregates the committed per-tile statistics without loading a checkpoint or downloading the dataset. To match masks again from the prediction streams, prepare the tiles first and use `--from-predictions`.

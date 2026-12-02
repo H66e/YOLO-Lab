@@ -106,7 +106,7 @@ def tag(arm, seed):
     return f"{arm}-{seed}"
 
 
-def fit(arm, seed, cohort, smoke=False):
+def fit(arm, seed, cohort, learning_rate, evidence, runs, smoke=False):
     torch.manual_seed(seed)
     rng = random.Random(seed)
     model = open_model()
@@ -122,7 +122,7 @@ def fit(arm, seed, cohort, smoke=False):
                     (before[1][-1] - after[1][-1]).abs().max().item())
         assert error == 0, "Adapter changed initial decoded predictions"
     optimizer = torch.optim.AdamW([p for group in (head, fusion) for p in group.parameters() if p.requires_grad],
-                                  lr=0.001, weight_decay=0.01)
+                                  lr=learning_rate, weight_decay=0.01)
     loss_fn = v8SegmentationLoss(model)
     head.training = True
     history = []
@@ -144,15 +144,15 @@ def fit(arm, seed, cohort, smoke=False):
             losses.append(parts.detach().cpu().tolist())
         history.append(dict(epoch=epoch, mean_box_seg_cls_dfl=np.mean(losses, axis=0).tolist(), steps=len(losses)))
         print(arm, seed, epoch, history[-1]["mean_box_seg_cls_dfl"], flush=True)
-    record = dict(arm=arm, seed=seed, head_parameters=parameters(head), adapter_parameters=parameters(fusion),
+    record = dict(arm=arm, seed=seed, learning_rate=learning_rate, head_parameters=parameters(head), adapter_parameters=parameters(fusion),
                   initial_max_abs_error=error, history=history, seconds=time.monotonic()-started,
                   gates=fusion.gates.detach().tolist() if hasattr(fusion, "gates") else [])
     if smoke:
-        write_json(EVIDENCE / "smoke.json", record)
+        write_json(evidence / "smoke.json", record)
     else:
-        path = RUNS / (tag(arm, seed) + ".pt")
+        path = runs / (tag(arm, seed) + ".pt")
         torch.save(dict(head=head.state_dict(), fusion=fusion.state_dict()), path)
-        write_json(EVIDENCE / "training" / (tag(arm, seed) + ".json"), record)
+        write_json(evidence / "training" / (tag(arm, seed) + ".json"), record)
     return model, fusion
 
 
@@ -191,19 +191,24 @@ def main():
     parser.add_argument("stage", choices=("smoke", "fit", "test"))
     parser.add_argument("--arm", choices=ARMS)
     parser.add_argument("--seed", type=int, choices=SEEDS)
+    parser.add_argument("--lower-lr", action="store_true", help="Run the registered 0.0001 sensitivity comparison")
     args = parser.parse_args()
+    evidence = EVIDENCE / "lower-lr" if args.lower_lr else EVIDENCE
+    runs = RUNS / "lower-lr" if args.lower_lr else RUNS
+    lr = 0.0001 if args.lower_lr else 0.001
     torch.set_num_threads(2)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_tf32 = False
     split = json.loads((EVIDENCE / "split.json").read_text())
     folds = {"smoke": [1], "fit": [1, 2], "test": [3]}[args.stage]
-    RUNS.mkdir(exist_ok=True)
+    runs.mkdir(parents=True, exist_ok=True)
     tasks = [(a, s) for a in ARMS for s in SEEDS]
     if args.stage == "test":
-        for a, s in tasks:
-            if not (EVIDENCE / "calibration" / (tag(a,s)+".json")).is_file():
-                raise ValueError("Calibrate every comparator before opening fold 3")
+        for root in (EVIDENCE, EVIDENCE / "lower-lr"):
+            for a, s in tasks:
+                if not (root / "calibration" / (tag(a,s)+".json")).is_file():
+                    raise ValueError("Calibrate both learning rates and every comparator before opening fold 3")
     cohort = Cohort(open_model(), split, folds)
     if args.stage == "fit":
         pe = cohort.prompts
@@ -213,33 +218,33 @@ def main():
                    cuda=torch.version.cuda, gpu=torch.cuda.get_device_name(), input=SIZE,
                    yoloe_weight_sha256=file_hash(E / "weights/yoloe-v8s-seg.pt")))
     if args.stage == "smoke":
-        fit("hyperace", 17, cohort, smoke=True)
+        fit("hyperace", 17, cohort, lr, evidence, runs, smoke=True)
         return
     for arm, seed in tasks:
         if (args.arm and args.arm != arm) or (args.seed and args.seed != seed):
             continue
         name = tag(arm, seed)
-        cal = EVIDENCE / "calibration" / (name+".json")
+        cal = evidence / "calibration" / (name+".json")
         if args.stage == "fit":
-            model, fusion = fit(arm, seed, cohort)
-            val = RUNS / (name+"-val.jsonl.gz")
+            model, fusion = fit(arm, seed, cohort, lr, evidence, runs)
+            val = runs / (name+"-val.jsonl.gz")
             predict(model, fusion, cohort, cohort.ids[2], 0.05, val)
             calibration = calibrate(val, cohort.ids[2])
-            calibration["checkpoint_sha256"] = file_hash(RUNS / (name+".pt"))
+            calibration["checkpoint_sha256"] = file_hash(runs / (name+".pt"))
             calibration["split_sha256"] = file_hash(EVIDENCE / "split.json")
             write_json(cal, calibration)
         else:
             model = open_model()
             fusion = adapter(arm, model)
             saved = json.loads(cal.read_text())
-            if (saved["checkpoint_sha256"] != file_hash(RUNS / (name+".pt"))
+            if (saved["checkpoint_sha256"] != file_hash(runs / (name+".pt"))
                     or saved["split_sha256"] != file_hash(EVIDENCE / "split.json")):
                 raise ValueError("Inputs changed after calibration")
-            state = torch.load(RUNS / (name+".pt"), map_location="cuda", weights_only=True)
+            state = torch.load(runs / (name+".pt"), map_location="cuda", weights_only=True)
             model.model[-1].load_state_dict(state["head"])
             fusion.load_state_dict(state["fusion"])
             threshold = saved["threshold"]
-            predict(model, fusion, cohort, cohort.ids[3], threshold, EVIDENCE / "predictions" / (name+".jsonl.gz"))
+            predict(model, fusion, cohort, cohort.ids[3], threshold, evidence / "predictions" / (name+".jsonl.gz"))
 
 
 if __name__ == "__main__":

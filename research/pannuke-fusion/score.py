@@ -79,7 +79,7 @@ def calibrate(path, ids):
     return dict(threshold=GRID[best], grid=list(GRID), macro_pq=values.tolist(), tiles=len(ids))
 
 
-def score_fold():
+def score_fold(base):
     split = json.loads((EVIDENCE / "split.json").read_text())
     rows = [r for r in split["tiles"] if r["fold"] == 3]
     ids = [r["id"] for r in rows]
@@ -89,15 +89,15 @@ def score_fold():
     for arm in ARMS:
         for seed in SEEDS:
             name = f"{arm}-{seed}"
-            path = EVIDENCE / "predictions" / (name+".jsonl.gz")
-            threshold = json.loads((EVIDENCE / "calibration" / (name+".json")).read_text())["threshold"]
+            path = base / "predictions" / (name+".jsonl.gz")
+            threshold = json.loads((base / "calibration" / (name+".json")).read_text())["threshold"]
             arrays[name] = read_predictions(path, ids, [threshold], True)[0]
-    np.savez_compressed(EVIDENCE / "tile_scores.npz", ids=np.array(ids), components=np.array(COMPONENTS), **arrays)
+    np.savez_compressed(base / "tile_scores.npz", ids=np.array(ids), components=np.array(COMPONENTS), **arrays)
 
 
-def report():
+def report(base):
     split = json.loads((EVIDENCE / "split.json").read_text())
-    loaded = np.load(EVIDENCE / "tile_scores.npz")
+    loaded = np.load(base / "tile_scores.npz")
     ids = loaded["ids"].tolist()
     rows = {r["id"]: r for r in split["tiles"] if r["fold"] == 3}
     assert ids == list(rows)
@@ -118,7 +118,7 @@ def report():
             boot[name] = metrics(sums)["pq"].mean(axis=(1, 2))
             estimates[name] = pq[0, :, 1].mean()
             table[name] = dict(
-                threshold=json.loads((EVIDENCE/"calibration"/(name+".json")).read_text())["threshold"],
+                threshold=json.loads((base/"calibration"/(name+".json")).read_text())["threshold"],
                 three_shot_macro={k: float(v[0, :, 1].mean()) for k, v in values.items()},
                 three_shot_by_type={label: {k: float(v[0, :, 1, c].mean()) for k,v in values.items()}
                                     for c, label in enumerate(NAMES)},
@@ -135,7 +135,7 @@ def report():
                                                     ci95=interval, passes=min(differences)>0 and interval[0]>0)
     for v in contrasts.values():
         v["passes"] = bool(v["passes"])
-    write_json(EVIDENCE / "results.json", dict(tiles=len(ids), both_types_tiles=int(mixed.sum()),
+    write_json(base / "results.json", dict(tiles=len(ids), both_types_tiles=int(mixed.sum()),
                gt_by_type=dict(zip(NAMES, np.sum([r["counts"] for r in rows.values()], axis=0).tolist())),
                estimates=table, paired_contrasts=contrasts, supported=all(v["passes"] for v in contrasts.values())))
 
@@ -143,6 +143,9 @@ def report():
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--from-predictions", action="store_true")
-    if p.parse_args().from_predictions:
-        score_fold()
-    report()
+    p.add_argument("--lower-lr", action="store_true")
+    args = p.parse_args()
+    base = EVIDENCE / "lower-lr" if args.lower_lr else EVIDENCE
+    if args.from_predictions:
+        score_fold(base)
+    report(base)
