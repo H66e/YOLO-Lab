@@ -90,8 +90,24 @@ def image_tensor(bgr, device):
     return torch.from_numpy(rgb_chw).to(device).float().div_(255)[None]
 
 
-def visual_prototypes(model, manifest, support_root, letterbox, device):
+def encode_reference_box(model, transform, path, ref, letterbox, device):
     import cv2
+
+    bgr = cv2.imread(str(path))
+    if bgr is None or tuple(ref["size_wh"]) != bgr.shape[1::-1]:
+        raise ValueError(f"Unexpected support image geometry: {path}")
+    x, y, w, h = ref["box_xywh_normalized"]
+    coords = np.array([[x - w / 2, y - h / 2, x + w / 2, y + h / 2]], dtype=np.float32)
+    coords *= np.array([*ref["size_wh"], *ref["size_wh"]], dtype=np.float32)
+    label = transform.process_box_label(bgr, coords, np.array([0]), letterbox)
+    mask = label["visuals"].unsqueeze(0).to(device)
+    if not mask.any():
+        raise ValueError(f"Prompt vanished on the SAVPE grid: {path.name}")
+    vector = model.get_visual_pe(image_tensor(label["img"], device), mask)
+    return vector, coords
+
+
+def visual_prototypes(model, manifest, support_root, letterbox, device):
     import torch
     from ultralytics.models.yolo.yoloe.predict_vp import YOLOEVPSegPredictor
 
@@ -102,17 +118,7 @@ def visual_prototypes(model, manifest, support_root, letterbox, device):
         vectors = []
         for ref in manifest["support"][name]:
             path = support_root / "images/train2017" / ref["file_name"]
-            bgr = cv2.imread(str(path))
-            if bgr is None or tuple(ref["size_wh"]) != bgr.shape[1::-1]:
-                raise ValueError(f"Unexpected support image geometry: {path}")
-            x, y, w, h = ref["box_xywh_normalized"]
-            coords = np.array([[x - w / 2, y - h / 2, x + w / 2, y + h / 2]], dtype=np.float32)
-            coords *= np.array([*ref["size_wh"], *ref["size_wh"]], dtype=np.float32)
-            label = transform.process_box_label(bgr, coords, np.array([0]), letterbox)
-            mask = label["visuals"].unsqueeze(0).to(device)
-            if not mask.any():
-                raise ValueError(f"Prompt vanished on the SAVPE grid: {name} in {path.name}")
-            vector = model.get_visual_pe(image_tensor(label["img"], device), mask)
+            vector, coords = encode_reference_box(model, transform, path, ref, letterbox, device)
             if not reference_check:
                 model.predict(str(path), device=device, imgsz=640, verbose=False, save=False,
                               project=str(ROOT / "runs"), name="visual-api-check",

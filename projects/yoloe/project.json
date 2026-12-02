@@ -16,7 +16,9 @@
     "train-probe": "scripts/train_probe.py",
     "scratch": "scripts/scratch_diagnostic.py",
     "benchmark": "scripts/benchmark_prompt.py",
-    "figures": "scripts/replay_figures.py"
+    "figures": "scripts/replay_figures.py",
+    "prompt-banks-infer": "scripts/prompt_bank_infer.py",
+    "prompt-banks-score": "scripts/prompt_bank_score.py"
   },
   "tests": [
     "-m",

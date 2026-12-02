@@ -15,3 +15,22 @@
 主指标取每组的三例框 AP 减去该组**三次单例框 AP 的算术平均**，以 0–100 尺度的 AP 点报告。先在确认集看五组差值、中位数、范围和正向组数。事前约定，至少 4/5 组为正且中位数至少 +2.0 AP 点，才将平均单例对照下的收益称为在本轮范围内稳定。2 点是本轮用来区分微小差异的描述性标准。先导集用于和原实验衔接，逐类列出五组差值；另比较融合与同组三次单例中最高的 AP，以观察选到优质单例时的表现。该最高值使用同批查询标注事后确定。固定五组全部报告，组间共享支持和查询图，不用它们构造独立样本显著性检验。
 
 本轮只评价六类跨图 bbox 检测。每个条件保存逐图的原图坐标、分数和类别索引，以 CPU 重新计算五组差值和逐类指标。从确认结果追溯异常类别时保留探索性解释与实测数据的区别。
+
+## 从同一份输入重新推理
+
+按[环境与数据准备](reproduce.md)取得开放权重、MobileCLIP、COCO val2017 和带检测框的 COCO128。以下命令从 `projects/yoloe/` 执行。`COCO_ANN` 指向官方实例标注 JSON，`COCO_IMAGES` 指向 val2017 JPEG 目录，`SUPPORT` 指向含 `images/train2017` 和 `labels/train2017` 的 COCO128 目录。第一条命令从原图和标注重新抽样，第二条核对结果与登记清单逐字节一致。
+
+```bash
+.venv/bin/python scripts/plan_prompt_banks.py --annotations "$COCO_ANN" --images "$COCO_IMAGES" \
+  --support "$SUPPORT" --output runs/bank-manifest.json
+cmp runs/bank-manifest.json artifacts/prompt-banks/manifest.json
+
+.venv/bin/python scripts/prompt_bank_infer.py --manifest artifacts/prompt-banks/manifest.json \
+  --manifest-sha256 beafd3b32f78dc1282bf79e69a7a3acf8d097ace16feea95fa3e98d1a1a691be \
+  --images "$COCO_IMAGES" --support "$SUPPORT" --out runs/banks-repeat
+.venv/bin/python scripts/prompt_bank_score.py --annotations "$COCO_ANN" \
+  --manifest artifacts/prompt-banks/manifest.json --index runs/banks-repeat/inference.json \
+  --predictions runs/banks-repeat --output runs/banks-repeat/metrics.json
+```
+
+每跑完一个条件即归档压缩预测、图像数、检测框数和 SHA-256。中途恢复可以对同一推理命令加 `--resume`。模型权重、输入清单、软件实现和已完成的预测通过校验后才接续。重跑产生的索引另含本次运行时间，比较实验结果时请使用其中指向的逐图预测与数值指标。
