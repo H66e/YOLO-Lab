@@ -51,4 +51,4 @@ jobs:
       - run: python -m pip install pytest==8.3.4 numpy==1.26.4 pycocotools==2.0.8 matplotlib==3.9.2 opencv-python-headless==4.9.0.80
       - run: python -m pip install setuptools==79.0.1 wheel==0.45.1
       - run: python -m pip install --no-build-isolation --no-deps -e third_party/yoloe/third_party/lvis-api
-      - run: python -m pytest -q tests/test_lvis.py tests/test_coco.py
+      - run: python -m pytest -q
