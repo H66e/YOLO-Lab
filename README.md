@@ -7,7 +7,7 @@
 | 项目 | 当前状态 | 入口 |
 | --- | --- | --- |
 | YOLOv13 | 已结项，覆盖官方权重验证、小预算训练和推理评测 | [结论与复跑入口](projects/yolov13/README.md) |
-| YOLOE | 预留，等待明确开始指令；尚未启动复现 | [项目说明](projects/yoloe/README.md) |
+| YOLOE | 进行中，核对开放提示、实例分割和重参数化 | [项目说明](projects/yoloe/README.md) |
 | 后续研究 | 可新增论文复现，也可围绕已有基线建立独立研究课题；当前没有宣称已验证的创新结果 | [研究入口](research/README.md) |
 
 ## 仓库布局
@@ -15,7 +15,7 @@
 ```text
 projects/
   yolov13/          # 独立依赖、固定上游、代码、配置、测试与历史证据
-  yoloe/            # 仅 README 和项目登记，等待开始
+  yoloe/            # 开放词表检测、实例分割与提示实验
 research/           # 后续独立研究课题，可引用多个复现基线
   README.md
 shared/             # 共享组件的提取原则，暂不放模型代码

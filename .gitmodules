@@ -2,3 +2,7 @@
 	path = projects/yolov13/third_party/yolov13
 	url = https://github.com/iMoonLab/yolov13.git
 	ignore = untracked
+[submodule "projects/yoloe/third_party/yoloe"]
+	path = projects/yoloe/third_party/yoloe
+	url = https://github.com/THU-MIG/yoloe.git
+	ignore = untracked
