@@ -14,7 +14,7 @@ from calibration_study import OUT, SEEDS, arrays, inputs, overlap
 from prepare import ROOT, file_hash, write_json
 from score import matched_indices
 
-METHODS = ("raw", "rank")
+METHODS = ("raw", "rank", "rank-hard")
 THRESHOLDS = (.1, .2, .35, .5, .65)
 
 
@@ -22,7 +22,7 @@ def features(logits, method):
     logits = np.asarray(logits, dtype=np.float64)
     if method == "raw":
         return logits
-    assert method == "rank" and len(logits) > 1
+    assert method in ("rank", "rank-hard") and len(logits) > 1
     ranks = (rankdata(logits, axis=0, method="average") - 1) / (len(logits) - 1)
     return np.column_stack((logits, ranks))
 
@@ -96,6 +96,15 @@ def key(method, seed, bank):
     return f"{method}-{seed}-bank{bank+1}"
 
 
+def background_samples(background, logits, method, rng):
+    if method != "rank-hard":
+        return rng.choice(background, min(256, len(background)), replace=False)
+    order = np.argsort(-logits[background].max(1), kind="stable")
+    hard, remaining = background[order[:128]], background[order[128:]]
+    random = rng.choice(remaining, min(128, len(remaining)), replace=False)
+    return np.concatenate((hard, random))
+
+
 def fit():
     split, ground = inputs()
     fit_ids = {r["id"] for r in split["parts"]["fit"]}
@@ -114,7 +123,7 @@ def fit():
                     best, maximum = ious[i].argmax(1), ious[i].max(1)
                     positives, background = np.flatnonzero(maximum > .5), np.flatnonzero(maximum <= .1)
                     for b in fitting_banks:
-                        negatives = rng.choice(background, min(256, len(background)), replace=False)
+                        negatives = background_samples(background, data["logits"][i, :, b], method, rng)
                         keep = np.concatenate((positives, negatives))
                         xs.append(features(data["logits"][i, :, b], method)[keep])
                         ys.append(np.concatenate((ground[tile][0][best[positives]] + 1, np.zeros(len(negatives), int))))
@@ -143,7 +152,8 @@ def fit():
                 print(key(method, seed, bank), "threshold", fitted["threshold"], "min gain", gains[best].min(), flush=True)
     write_json(OUT / "fits.json", dict(split_sha256=file_hash(OUT / "split.json"),
                development_sha256=file_hash(OUT / "development.json"), models=models,
-               code_sha256=file_hash(ROOT / "calibrate_scores.py")))
+               code_sha256=file_hash(ROOT / "calibrate_scores.py"),
+               development_addendum_sha256=file_hash(ROOT / "calibration/DEVELOPMENT.md")))
 
 
 def evaluate():
@@ -153,6 +163,7 @@ def evaluate():
     assert manifest["frozen_fits_sha256"] == file_hash(OUT / "fits.json")
     assert fits["split_sha256"] == file_hash(OUT / "split.json")
     assert fits["code_sha256"] == file_hash(ROOT / "calibrate_scores.py")
+    assert fits["development_addendum_sha256"] == file_hash(ROOT / "calibration/DEVELOPMENT.md")
     ids = [r["id"] for r in split["parts"]["test"]]
     scores = {m: [] for m in ("baseline", *METHODS)}
     groups, coverage = [], []
@@ -202,6 +213,8 @@ def evaluate():
             ci9875=np.quantile(boot[method][:, :, 1:] - boot["baseline"][:, :, 1:], [.00625, .99375], axis=0).tolist())
     contrasts["rank_minus_raw_macro_f1"] = dict(delta=float((means["rank"][:, 2] - means["raw"][:, 2]).mean()),
         ci95=np.quantile((boot["rank"][:, :, 2] - boot["raw"][:, :, 2]).mean(1), [.025, .975]).tolist())
+    contrasts["rank_hard_minus_rank_macro_f1"] = dict(delta=float((means["rank-hard"][:, 2] - means["rank"][:, 2]).mean()),
+        ci95=np.quantile((boot["rank-hard"][:, :, 2] - boot["rank"][:, :, 2]).mean(1), [.025, .975]).tolist())
     totals = np.sum([r["counts"] for r in split["parts"]["test"]], axis=0)
     write_json(OUT / "results.json", dict(images=len(ids), gt_by_type=totals.tolist(), types=["inflammatory", "epithelial"],
         metric_order=["precision", "recall", "f1"], count_order=["tp", "fp", "fn"],

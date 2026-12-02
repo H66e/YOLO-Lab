@@ -4,7 +4,7 @@ import numpy as np
 import torch
 
 from candidate_score import auc
-from calibrate_scores import counts as calibrated_counts, features as score_features, optimize, predict, select
+from calibrate_scores import background_samples, counts as calibrated_counts, features as score_features, optimize, predict, select
 from dashboard_engine import DEFAULT, one_tile, parameters as validate_parameters
 from model import Fusion, parameters
 from score import match, metrics
@@ -13,6 +13,15 @@ from switch_score import paired_counts, statistics
 
 
 class StudyTests(unittest.TestCase):
+    def test_hard_background_sampling_excludes_positives_and_retains_random_examples(self):
+        logits = np.column_stack((np.arange(400), -np.arange(400)))
+        pool = np.arange(300)
+        sample = background_samples(pool, logits, "rank-hard", np.random.default_rng(1))
+        self.assertEqual(len(set(sample)), 256)
+        self.assertTrue(set(range(172, 300)) <= set(sample))
+        self.assertTrue(set(sample) <= set(pool))
+        self.assertTrue(np.any(sample < 172))
+
     def test_joint_scoring_removes_duplicate_type_outputs(self):
         boxes = np.array([[0, 0, 2, 2], [0, 0, 2, 2], [3, 3, 5, 5]], np.float32)
         logits = np.array([[3., 1.], [2., 1.], [1., 3.]])

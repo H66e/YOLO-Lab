@@ -74,7 +74,7 @@ def infer(part):
     fits_hash = None
     if part == "test":
         fits = json.loads((OUT / "fits.json").read_text())
-        assert len(fits["models"]) == 12
+        assert len(fits["models"]) == 18
         assert fits["split_sha256"] == file_hash(OUT / "split.json")
         assert fits["development_sha256"] == file_hash(OUT / "development.json")
         fits_hash = file_hash(OUT / "fits.json")
