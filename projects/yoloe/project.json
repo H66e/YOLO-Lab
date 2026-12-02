@@ -5,9 +5,23 @@
   "kind": "reproduction",
   "status": "active",
   "summary": "复现 YOLOE-v8-S 的开放提示、迁移基线与重参数化。",
-  "entrypoints": {},
-  "tests": [],
-  "evidence": [],
+  "entrypoints": {
+    "fetch": "scripts/fetch_assets.py",
+    "predict": "scripts/predict.py",
+    "coco-infer": "scripts/evaluate_text.py",
+    "coco-replay": "scripts/evaluate_coco.py",
+    "lvis-infer": "scripts/lvis_text.py",
+    "lvis-replay": "scripts/score_lvis.py"
+  },
+  "tests": [
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "evidence": [
+    "artifacts/coco-parity.json",
+    "artifacts/coco-text128/metrics.json"
+  ],
   "depends_on": [],
   "python": "3.11",
   "upstream": {

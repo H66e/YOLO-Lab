@@ -1,0 +1,19 @@
+{
+  "ids": [
+    21167,
+    107554,
+    210299,
+    230166,
+    260657
+  ],
+  "detections": 798,
+  "reference": "pinned upstream SegmentationValidator via YOLOE.val(batch=1)",
+  "exact_fields": [
+    "category_id",
+    "bbox",
+    "score",
+    "segmentation"
+  ],
+  "canonical_predictions_sha256": "80ae1cc2839a5a5dfa8a7f69c1e58f810f1c7aa0c65df085875508d4a4e2c00c",
+  "grouped_vs_unpartitioned_cocoeval": "12 bbox and 12 mask metrics match exactly"
+}

@@ -22,3 +22,9 @@ runs/
 # Active experiment logs and process lock; completed compressed logs remain evidence.
 /projects/yolov13/artifacts/round4-a/*.log
 /projects/yolov13/artifacts/round4-a/.budget.lock
+
+# Full YOLOE prediction streams are distributed in the experiment release.
+projects/yoloe/artifacts/coco-transfer5000/predictions.jsonl.gz
+projects/yoloe/artifacts/lvis-text4809/predictions.jsonl.gz
+projects/yoloe/artifacts/.coco-*/
+projects/yoloe/artifacts/.lvis-*/
