@@ -4,7 +4,7 @@
   "title": "Reference-guided nuclei segmentation on PanNuke",
   "kind": "study",
   "status": "completed",
-  "summary": "YOLOE + HyperACE PanNuke study with paired reference controls, candidate diagnostics and command-line parameter experiments. On 128 new mixed images with held-out scoring banks, three joint calibration variants failed to improve the frozen per-type threshold baseline; development revisions and all negative results are retained.",
+  "summary": "YOLOE + HyperACE PanNuke study with reference controls and command-line experiments. After joint calibration failed, a type-only diagnostic fixed baseline proposals, NMS and mask matches. A single cross-bank decision offset reduced conditional balanced accuracy from 53.06% to 50.46% on 128 reused images; all earlier evidence is retained.",
   "entrypoints": {
     "prepare": "prepare.py",
     "experiment": "experiment.py",
@@ -27,7 +27,9 @@
     "evaluate-candidates": "candidate_engine.py",
     "cache-candidates": "candidate_cache.py",
     "verify-candidates": "candidate_verify.py",
-    "parameter-history": "parameter_history.py"
+    "parameter-history": "parameter_history.py",
+    "typing-study": "typing_study.py",
+    "typing-figure": "typing_figure.py"
   },
   "tests": [
     "-m",
@@ -62,7 +64,13 @@
     "evidence/score-calibration/audit.json",
     "candidates/EVALUATION.md",
     "evidence/parameter-history/manifest.json",
-    "evidence/parameter-history/experiments.tar.gz"
+    "evidence/parameter-history/experiments.tar.gz",
+    "typing/PROTOCOL.md",
+    "typing/README.md",
+    "evidence/typing/proposals.json",
+    "evidence/typing/offsets.json",
+    "evidence/typing/results.json",
+    "evidence/typing/verification.json"
   ],
   "depends_on": [
     "yoloe",

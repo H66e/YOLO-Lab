@@ -1,0 +1,8 @@
+{
+  "results_sha256": "9a09ee31f68df2f933666a4262c2f8cc0945c4c1b67794eda36e1722da178247",
+  "proposal_records_rebuilt": 1344,
+  "audit_baseline_records_equal": 768,
+  "offsets_refitted": 6,
+  "types_only": true,
+  "original_sources_unchanged": true
+}

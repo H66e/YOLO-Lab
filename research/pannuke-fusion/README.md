@@ -14,6 +14,8 @@ A [confidence and NMS study](tuning/README.md) subsequently improved both classe
 
 The next [score-calibration experiment](calibration/README.md) reserved **128 new mixed images** and held one reference bank out of each scoring-model fit. Raw-logit, rank-augmented and hard-negative variants all reduced both classes' F1 relative to the frozen threshold policy. Inflammatory/epithelial F1 were **29.25/43.51** for the baseline and **9.31/19.33** for rank calibration. Increased false detections and lower inflammatory candidate coverage on the new images motivate separating foreground detection from type selection. The report preserves the development-led revision, all 18 fits, every group and the negative results.
 
+A narrower [type-only reanalysis](typing/README.md) then fixed the baseline proposals, NMS and mask matches and changed only one scalar offset in the two-logit type decision. On those same 128 images, conditional balanced accuracy fell from **53.06% to 50.46%**, with all six groups declining. The unchanged detector keeps its original instance metrics. This experiment isolates the failure of a cross-bank type offset and preserves a clear distinction between detecting a nucleus and typing an already matched nucleus.
+
 ## What happened on held-out tiles
 
 HyperACE improved the first training configuration. Lowering the learning rate brought the native YOLOE head up to the same performance range. On the more accurate configuration, switching between the two reference types often selected the same nuclei.

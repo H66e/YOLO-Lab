@@ -132,6 +132,8 @@ The first cross-paper study tests whether a reference nucleus can select inflamm
 
 A subsequent score-calibration study used another 128 previously unevaluated images and held out one reference bank per fit. Three learned scoring variants failed to improve on the frozen per-type threshold baseline. All fits, the development-led hard-negative revision, per-bank results and error decomposition are retained in the [negative-result report](research/pannuke-fusion/calibration/README.md).
 
+The next [type-only diagnostic](research/pannuke-fusion/typing/README.md) reused those images with proposals, NMS and mask matches fixed. A single learned decision offset reduced conditional balanced accuracy from 53.06% to 50.46%. This isolates one type-decision change without altering the underlying detector.
+
 Each paper lives under `projects/` with its own scripts, tests and measured results in `artifacts/`. Follow-up studies belong in `research/` and can reference a baseline by commit or release. Run `python3 tools/check_repository.py` and `python3 -m unittest discover -s tests -q` from the repository root to check the project registry, documentation links and launcher. [Repository layout](docs/architecture.md) · [Research workflow](docs/research-workflow.md) · [Reproduction template](templates/reproduction.md) · [Study template](templates/study.md)
 
 Independent experiment utilities and documentation use the MIT license. Upstream implementations, adapted files, model weights and COCO photographs retain their respective terms. [License](LICENSE) · [Third-party notices](NOTICE.md)
