@@ -1,0 +1,92 @@
+{
+  "dataset": "COCO128-seg training subset, eight images for both training and evaluation",
+  "ids": [
+    42,
+    109,
+    133,
+    208,
+    257,
+    307,
+    590,
+    650
+  ],
+  "instances": 55,
+  "classes_present": 15,
+  "batch": 8,
+  "imgsz": 320,
+  "updates": 200,
+  "model_scale": "s",
+  "precision": "FP32",
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ]
+  },
+  "init": "YOLOESegModel from pinned YAML; pretrained MobileCLIP text features frozen",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "results": {
+    "42": {
+      "zero_ap_pct": {
+        "bbox": 0.0,
+        "segm": 0.0
+      },
+      "final_ap_pct": {
+        "bbox": 27.669966996699667,
+        "segm": 22.673267326732674
+      },
+      "passes": false
+    },
+    "43": {
+      "zero_ap_pct": {
+        "bbox": 0.0,
+        "segm": 0.0
+      },
+      "final_ap_pct": {
+        "bbox": 49.04899720741305,
+        "segm": 36.27925869510028
+      },
+      "passes": false
+    },
+    "44": {
+      "zero_ap_pct": {
+        "bbox": 0.0,
+        "segm": 0.0
+      },
+      "final_ap_pct": {
+        "bbox": 44.85030645921735,
+        "segm": 32.7993085022788
+      },
+      "passes": false
+    }
+  },
+  "passed": 0,
+  "success_criterion": "final same-image COCOeval bbox AP >= 70 and segm AP >= 60, in percentage points",
+  "aggregate_final_pct": {
+    "bbox": {
+      "mean": 40.523090221110024,
+      "sample_std": 11.327370986515525
+    },
+    "segm": {
+      "mean": 30.583944841370585,
+      "sample_std": 7.068353937910717
+    }
+  },
+  "archive_sha256": "8219f78b7d5ec2a164b2f8bca873918c34d275bc94e3bd87cf01b15d97fe1cad",
+  "annotations_sha256": "24805c8c0918bb0529e6d176acf00df9620c569fee88aef8e05b17aa84442b61",
+  "yaml_sha256": "86cb1bfd56b774acf2e70e2c03f2e8c02fe26e79838ab3bfff7d20196dcae947",
+  "raw_text_sha256": "fa6db4a4a0a84eb4784a94a9aded08cb0abd3a3e2a654ff8b5f6840c696290be",
+  "encoder_sha256": "670844f7a886dd6eff7a9285adfc53f3d3c889c03bfc8354010cb5c6bf27441a",
+  "script_sha256": "2489838268805377387d8291a5c4c6c6f6991080b6a01bdf112bb9d2f2ab77e3",
+  "torch": "2.7.1+cu128",
+  "started_utc": "2026-12-02T04:12:26.318802+00:00",
+  "finished_utc": "2026-12-02T04:13:05.805333+00:00",
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+}

@@ -1,0 +1,15 @@
+{
+  "dataset": "COCO128-seg same-image 8",
+  "image_ids": [
+    42,
+    109,
+    133,
+    208,
+    257,
+    307,
+    590,
+    650
+  ],
+  "annotation_sha256": "24805c8c0918bb0529e6d176acf00df9620c569fee88aef8e05b17aa84442b61",
+  "predictions_sha256": "451c811a810af24e3c74da67ca055bc9a2631debd9e10a2de88d54dc946737a0"
+}

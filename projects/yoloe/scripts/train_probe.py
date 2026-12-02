@@ -33,7 +33,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
 
 
-def read_archive(path, category_ids, names):
+def read_archive(path, category_ids, names, *, all_annotations=False):
     if sha256(path) != ARCHIVE_SHA:
         raise ValueError("Expected the registered COCO128-seg.zip archive.")
     samples = {}
@@ -89,8 +89,8 @@ def read_archive(path, category_ids, names):
     heldout_ids = sorted(set(samples) - selected)
     gt = {
         "info": {"description": "COCO128-seg held-out polygons, converted from YOLO labels"},
-        "images": [im for im in images if im["id"] not in selected],
-        "annotations": [r for r in records if r["image_id"] not in selected],
+        "images": [im for im in images if all_annotations or im["id"] not in selected],
+        "annotations": [r for r in records if all_annotations or r["image_id"] not in selected],
         "categories": [{"id": i, "name": n} for i, n in zip(category_ids, names)],
     }
     return samples, train_ids, heldout_ids, gt
@@ -161,7 +161,7 @@ def train(model, samples, ids, seed, device):
 
 
 @torch.inference_mode()
-def save_predictions(model, samples, ids, categories, gt_path, folder, device):
+def save_predictions(model, samples, ids, categories, gt_path, folder, device, dataset="COCO128-seg held-out 32"):
     folder.mkdir()
     pred_path = folder / "predictions.jsonl.gz"
     with pred_path.open("wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as stream:
@@ -181,7 +181,7 @@ def save_predictions(model, samples, ids, categories, gt_path, folder, device):
                         records.append({"category_id": categories[int(cls)], "bbox": [x1, y1, x2 - x1, y2 - y1],
                                         "score": conf, "segmentation": {"size": rle["size"], "counts": rle["counts"].decode()}})
             stream.write(json.dumps({"image_id": image_id, "detections": records}, separators=(",", ":")).encode() + b"\n")
-    write_json(folder / "manifest.json", {"dataset": "COCO128-seg held-out 32", "image_ids": ids, "annotation_sha256": sha256(gt_path),
+    write_json(folder / "manifest.json", {"dataset": dataset, "image_ids": ids, "annotation_sha256": sha256(gt_path),
                                          "predictions_sha256": sha256(pred_path)})
     result = folder / "metrics.json"
     score(SimpleNamespace(run=folder, annotations=gt_path, count=None, verify=None, output=result))
