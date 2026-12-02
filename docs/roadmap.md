@@ -6,6 +6,6 @@
 | YOLOv13 | [登记范围已结项](../projects/yolov13/README.md) | 全 COCO 从零训练和充分训练后的模块消融属于开放问题，供后续独立课题选用 |
 | YOLOE | [v8-S 四阶段复现已完成](../projects/yoloe/README.md) | 已完成[五组参考图配对](../projects/yoloe/docs/prompt-banks.md)。全量开放词表预训练、LVIS 全验证集掩码 AP 和跨数据集提示效果仍待验证 |
 | 后续论文 | 尚未选定 | 确定论文后新增复现项目，不挤入已有项目目录 |
-| 后续研究 | 尚未登记具体课题或验证创新 | 从已有基线的问题出发，建立独立课题和受控比较 |
+| 组织切片提示分割 | [PanNuke 两类核融合试验](../research/pannuke-fusion/README.md)完成两档学习率与双种子对照 | 异类提示会重复选中同一实例，未见参考组和其他折仍待检验 |
 
 参考：[YOLOv13 四阶段记录](../projects/yolov13/docs/roadmap.md) · [研究入口](../research/README.md) · [研究流程](research-workflow.md)

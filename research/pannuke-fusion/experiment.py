@@ -227,9 +227,10 @@ def main():
         cal = evidence / "calibration" / (name+".json")
         if args.stage == "fit":
             model, fusion = fit(arm, seed, cohort, lr, evidence, runs)
-            val = runs / (name+"-val.jsonl.gz")
+            val = evidence / "validation" / (name+".jsonl.gz")
             predict(model, fusion, cohort, cohort.ids[2], 0.05, val)
             calibration = calibrate(val, cohort.ids[2])
+            calibration["validation_sha256"] = file_hash(val)
             calibration["checkpoint_sha256"] = file_hash(runs / (name+".pt"))
             calibration["split_sha256"] = file_hash(EVIDENCE / "split.json")
             write_json(cal, calibration)

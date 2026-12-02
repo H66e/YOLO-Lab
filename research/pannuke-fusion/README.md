@@ -4,6 +4,44 @@ This study combines a box prompt encoded by YOLOE's SAVPE with the YOLOv13 Hyper
 
 The [prespecified protocol](PROTOCOL.md) fixes the subset, comparisons, seeds and acceptance rule. The [study implementation](experiment.py) trains the unfused YOLOE segmentation head. [The adapter](model.py) runs the pinned upstream HyperACE on the three scales immediately before that head.
 
+## What happened on held-out tiles
+
+HyperACE improved the first training configuration. Lowering the learning rate brought the native YOLOE head up to the same performance range. On the more accurate configuration, switching between the two reference types often selected the same nuclei.
+
+| AdamW learning rate | YOLOE head | + Convolution | + HyperACE | HyperACE minus head, 95% interval | HyperACE minus convolution, 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.001, original protocol | 0.69 | 0.00 | 11.62 | +10.92 [8.84, 12.70] | +11.62 [9.48, 13.42] |
+| 0.0001, validation-led repeat | 23.53 | 23.65 | 23.60 | +0.07 [−0.09, 0.22] | −0.05 [−0.20, 0.08] |
+
+Values are **three-shot mask PQ on a 0–100 scale**. Each class pools matched IoU, true positives, false positives and false negatives over the 96 test tiles. We average the two classes equally, then the three reference banks and two training seeds. The intervals resample paired tiles 2,000 times and condition on these banks and seeds. The original setting passed both registered comparisons. At the lower learning rate both intervals include zero. [Primary results](evidence/results.json) · [Learning-rate check](evidence/lower-lr/results.json)
+
+![Prompt swaps and paired model differences for both learning rates](evidence/comparison.png)
+
+### How the experiment developed
+
+1. **Define a transfer test.** In the earlier COCO study, averaging three visual references usually improved on an average single reference. PanNuke introduces a harder distinction between visually similar instances. Each tile therefore gets both prompts, including when one or both targets are absent. We fixed the protocol before fitting. [COCO reference-bank study](../../projects/yoloe/docs/prompt-banks.md) · [Pilot protocol](PROTOCOL.md)
+2. **Check what actually changes.** Both adapters feed the same pretrained YOLOE head. The native head has 2,971,750 trainable parameters. The convolution and HyperACE add 80,125 and 80,131 respectively. Their zero gates gave identical decoded predictions and mask prototypes at initialization. A training-only smoke run verified finite losses and movement of the gates before the comparison. [Training records](evidence/training) · [Smoke run](evidence/smoke.json)
+3. **Revisit the apparent architectural gain.** At 0.001 one convolutional fit emitted two validation masks above 0.05 and the other emitted zero, across 576 queries each. The native head produced thousands. Before scoring fold 3, we registered a tenfold decrease in learning rate for **all three arms**. The data order, initial weights, losses, bank schedule, update count and calibration grid stayed fixed within each seed. All 12 fits are reported. [Sensitivity protocol](SENSITIVITY.md) · [Validation grids](evidence/lower-lr/calibration)
+4. **Check whether the masks follow the requested type.** At 0.0001 HyperACE scored 23.60 PQ with the correct three-shot reference and 22.23 with the opposite reference. On the eight test tiles containing both types, those figures were 27.70 and 28.27. In a post-hoc check, the two prompts shared 2,102 matched instances out of a union of 3,708 (56.7%, strict mask IoU > 0.5), pooled across tile, bank and seed. Predictions can have good outlines while selecting the wrong type. [Per-tile statistics](evidence/lower-lr/tile_scores.npz) · [Post-hoc error counts](evidence/error_audit.json)
+
+### An example where counting and typing disagree
+
+The panel uses the lowest-index test tile containing both classes, the first reference bank and seed 17. Black contours denote annotated nuclei of the requested type. Filled masks come from the fitted HyperACE model. At 0.0001 the inflammatory prompt returns seven instances for one annotated inflammatory nucleus. Several filled shapes reappear under the epithelial prompt. The original-rate model misses all 22 epithelial nuclei. [Figure and audit code](error_audit.py)
+
+![Predicted masks and annotation contours on PanNuke tile f3-0107](evidence/mixed-tile.png)
+
+Across the entire test subset, the lower-rate HyperACE model has 30.67 instance F1 points. Its mean absolute count error is 4.13 nuclei per tile and requested type. Always predicting zero gives 2.22 on these sparse queries. Three-shot and one-shot PQ are 23.60 and 23.84 respectively. The paired three-minus-one change varies from −7.36 to +5.41 points across the six bank/seed pairs. Counts and subtype selection both need work before this system could support image quantification. [Per-type and per-bank results](evidence/lower-lr/results.json)
+
+### What these data support
+
+| Fold | Query tiles | Tiles with both types | Inflammatory nuclei | Epithelial nuclei |
+| --- | ---: | ---: | ---: | ---: |
+| 1, head adaptation | 174 | 9 | 311 | 317 |
+| 2, threshold calibration | 48 | 4 | 294 | 122 |
+| 3, final scoring | 96 | 8 | 195 | 232 |
+
+Another 18 fold-1 tiles supply the reference boxes. None of the 336 selected tiles share a decoded RGB hash. The supervision includes every labelled instance of the two target classes in the training queries. The one- and three-shot counts describe **inference prompts**. The same three banks appear during adaptation and testing. The split supports a tile-level comparison on a subset of one official fold rotation. Patient identifiers and unseen-bank generalization were outside this evaluation. All six lower-rate validation runs chose 0.05, the bottom of the confidence grid. A new study could hold out reference banks entirely and enrich training batches for tiles containing both classes, then test prompt switching on a fresh fold. [Split and exact boxes](evidence/split.json) · [Reference embedding cosines](evidence/prompt_audit.json)
+
 ## Reproduction
 
 From the repository root, initialize both upstream submodules and set up the YOLOE environment and open `yoloe-v8s-seg.pt` checkpoint as described in the [YOLOE reproduction](../../projects/yoloe/README.md). The commands below create a small study environment that uses those installed packages. Run the heredoc from the study directory.
@@ -29,9 +67,10 @@ PYENV
 .venv/bin/python score.py --from-predictions
 .venv/bin/python score.py --from-predictions --lower-lr
 .venv/bin/python figure.py
+.venv/bin/python error_audit.py
 ```
 
-The three checksummed Parquet inputs total 833 MB. The runner caches features in CPU memory, fits on CUDA and keeps checkpoints under the ignored `runs/` directory. `score.py` with no arguments aggregates the committed per-tile statistics without loading a checkpoint or downloading the dataset. To match masks again from the prediction streams, prepare the tiles first and use `--from-predictions`.
+The three checksummed Parquet inputs total 833 MB. The runner caches features in CPU memory, fits on CUDA and keeps checkpoints under the ignored `runs/` directory. `score.py` with no arguments aggregates the committed per-tile statistics without loading a checkpoint or downloading the dataset. To match masks again, prepare the tiles first and use `--from-predictions`. This also verifies each saved validation stream against its SHA-256 and replays its entire calibration grid. Pass `--lower-lr` for the second comparison. Prediction JSONL rows contain tile ID, zero-based bank, shot count, PanNuke class ID and a list of confidence/COCO compressed-RLE pairs, all on the original 256 × 256 grid. The per-run score arrays use axes correct/swapped, bank, shot, class, tile, and additive statistic. The bundled `ids` and `components` arrays describe the last two axes. A class/bank with zero matches gets a zero placeholder for matched IoU in the JSON. Interpret that conditional metric alongside TP and recall.
 
 ## Dataset credit
 

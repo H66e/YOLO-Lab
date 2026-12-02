@@ -1,0 +1,259 @@
+{
+  "tiles": 96,
+  "both_types_tiles": 8,
+  "gt_by_type": {
+    "inflammatory": 195,
+    "epithelial": 232
+  },
+  "estimates": {
+    "head-17": {
+      "threshold": 0.05,
+      "three_shot_macro": {
+        "pq": 0.008280059213863503,
+        "f1": 0.012503631568533619,
+        "matched_iou": 0.5378358243836686,
+        "count_mae": 28.222222222222225,
+        "recall": 0.0869437076333628
+      },
+      "three_shot_by_type": {
+        "inflammatory": {
+          "pq": 0.012450158709597979,
+          "f1": 0.01785538868085453,
+          "matched_iou": 0.6941821135592434,
+          "count_mae": 51.420138888888886,
+          "recall": 0.1623931623931624
+        },
+        "epithelial": {
+          "pq": 0.0041099597181290266,
+          "f1": 0.0071518744562127125,
+          "matched_iou": 0.38148953520809376,
+          "count_mae": 5.024305555555555,
+          "recall": 0.011494252873563218
+        }
+      },
+      "one_shot_pq": 0.006037934201237216,
+      "swapped_three_shot_pq": 0.006908058307052392,
+      "mixed_tile_three_shot_pq": [
+        0.013797617640333324,
+        0.018153025188270396
+      ],
+      "three_minus_one_pq_by_bank": [
+        0.00457417198430587,
+        0.0025083241492529686,
+        -0.0003561210956799818
+      ]
+    },
+    "head-31": {
+      "threshold": 0.05,
+      "three_shot_macro": {
+        "pq": 0.005561083566013737,
+        "f1": 0.008587610500956662,
+        "matched_iou": 0.6472232163542618,
+        "count_mae": 147.59201388888889,
+        "recall": 0.2939692012967875
+      },
+      "three_shot_by_type": {
+        "inflammatory": {
+          "pq": 0.005138901725600004,
+          "f1": 0.007993605115907272,
+          "matched_iou": 0.6429092021918142,
+          "count_mae": 147.96875,
+          "recall": 0.2991452991452992
+        },
+        "epithelial": {
+          "pq": 0.0059832654064274704,
+          "f1": 0.009181615886006052,
+          "matched_iou": 0.6515372305167096,
+          "count_mae": 147.2152777777778,
+          "recall": 0.2887931034482758
+        }
+      },
+      "one_shot_pq": 0.011137533794969226,
+      "swapped_three_shot_pq": 0.005205253094545624,
+      "mixed_tile_three_shot_pq": [
+        0.023660763485527665,
+        0.023846233406198587
+      ],
+      "three_minus_one_pq_by_bank": [
+        -0.0066737194523933275,
+        -0.001997258501218051,
+        -0.008058372733255081
+      ]
+    },
+    "conv-17": {
+      "threshold": 0.5,
+      "three_shot_macro": {
+        "pq": 0.0,
+        "f1": 0.0,
+        "matched_iou": 0.0,
+        "count_mae": 2.223958333333333,
+        "recall": 0.0
+      },
+      "three_shot_by_type": {
+        "inflammatory": {
+          "pq": 0.0,
+          "f1": 0.0,
+          "matched_iou": 0.0,
+          "count_mae": 2.03125,
+          "recall": 0.0
+        },
+        "epithelial": {
+          "pq": 0.0,
+          "f1": 0.0,
+          "matched_iou": 0.0,
+          "count_mae": 2.4166666666666665,
+          "recall": 0.0
+        }
+      },
+      "one_shot_pq": 0.0,
+      "swapped_three_shot_pq": 0.0,
+      "mixed_tile_three_shot_pq": [
+        0.0,
+        0.0
+      ],
+      "three_minus_one_pq_by_bank": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "conv-31": {
+      "threshold": 0.5,
+      "three_shot_macro": {
+        "pq": 0.0,
+        "f1": 0.0,
+        "matched_iou": 0.0,
+        "count_mae": 2.223958333333333,
+        "recall": 0.0
+      },
+      "three_shot_by_type": {
+        "inflammatory": {
+          "pq": 0.0,
+          "f1": 0.0,
+          "matched_iou": 0.0,
+          "count_mae": 2.03125,
+          "recall": 0.0
+        },
+        "epithelial": {
+          "pq": 0.0,
+          "f1": 0.0,
+          "matched_iou": 0.0,
+          "count_mae": 2.4166666666666665,
+          "recall": 0.0
+        }
+      },
+      "one_shot_pq": 0.0,
+      "swapped_three_shot_pq": 0.0,
+      "mixed_tile_three_shot_pq": [
+        0.0,
+        0.0
+      ],
+      "three_minus_one_pq_by_bank": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hyperace-17": {
+      "threshold": 0.05,
+      "three_shot_macro": {
+        "pq": 0.12124782389878347,
+        "f1": 0.15763688200271217,
+        "matched_iou": 0.5350644865094187,
+        "count_mae": 2.4270833333333335,
+        "recall": 0.19217138225758915
+      },
+      "three_shot_by_type": {
+        "inflammatory": {
+          "pq": 0.2402787651636243,
+          "f1": 0.31281373940517837,
+          "matched_iou": 0.7697413761196126,
+          "count_mae": 2.336805555555556,
+          "recall": 0.3829059829059829
+        },
+        "epithelial": {
+          "pq": 0.0022168826339426183,
+          "f1": 0.0024600246002460025,
+          "matched_iou": 0.30038759689922484,
+          "count_mae": 2.517361111111111,
+          "recall": 0.0014367816091954023
+        }
+      },
+      "one_shot_pq": 0.14671558175585359,
+      "swapped_three_shot_pq": 0.07371980535946356,
+      "mixed_tile_three_shot_pq": [
+        0.10870750225748815,
+        0.12343796996318794
+      ],
+      "three_minus_one_pq_by_bank": [
+        -0.05409446668007557,
+        -0.003939722430020215,
+        -0.0183690844611146
+      ]
+    },
+    "hyperace-31": {
+      "threshold": 0.05,
+      "three_shot_macro": {
+        "pq": 0.1110895075539327,
+        "f1": 0.14548787678611944,
+        "matched_iou": 0.6284232721402728,
+        "count_mae": 2.232638888888889,
+        "recall": 0.11602564102564102
+      },
+      "three_shot_by_type": {
+        "inflammatory": {
+          "pq": 0.1535201085244759,
+          "f1": 0.20273016268777658,
+          "matched_iou": 0.5045624746866375,
+          "count_mae": 1.84375,
+          "recall": 0.14871794871794872
+        },
+        "epithelial": {
+          "pq": 0.0686589065833895,
+          "f1": 0.08824559088446228,
+          "matched_iou": 0.7522840695939083,
+          "count_mae": 2.621527777777778,
+          "recall": 0.08333333333333333
+        }
+      },
+      "one_shot_pq": 0.028824074649329415,
+      "swapped_three_shot_pq": 0.08219005168752963,
+      "mixed_tile_three_shot_pq": [
+        0.13063826334944137,
+        0.12607319830174907
+      ],
+      "three_minus_one_pq_by_bank": [
+        -0.0474185565212089,
+        0.09726229081058596,
+        0.19695256442443276
+      ]
+    }
+  },
+  "paired_contrasts": {
+    "hyperace_minus_conv": {
+      "per_seed": [
+        0.12124782389878347,
+        0.1110895075539327
+      ],
+      "mean": 0.11616866572635809,
+      "ci95": [
+        0.0948301822795949,
+        0.1341898347480984
+      ],
+      "passes": true
+    },
+    "hyperace_minus_head": {
+      "per_seed": [
+        0.11296776468491997,
+        0.10552842398791895
+      ],
+      "mean": 0.10924809433641947,
+      "ci95": [
+        0.08838021588610173,
+        0.12697999198235868
+      ],
+      "passes": true
+    }
+  },
+  "supported": true
+}

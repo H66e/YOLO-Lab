@@ -16,5 +16,6 @@
   ],
   "tiles": 48,
   "checkpoint_sha256": "13d5da8782c0c12e1fb9f2df4751bcf67a13e4ab4e639cfb7cc4bab9c5d7bdba",
-  "split_sha256": "f7c5ad18f2c52fb6e8652ea6994f8834f8f9706ec2bf08d457563be643782d31"
+  "split_sha256": "f7c5ad18f2c52fb6e8652ea6994f8834f8f9706ec2bf08d457563be643782d31",
+  "validation_sha256": "4a4f33623df34aed49c44f2818edb4484661c2f81902727c90fc495eca111081"
 }

@@ -1,0 +1,23 @@
+{
+  "example": "f3-0107",
+  "0.001": {
+    "shared": 161,
+    "only_inflammatory_prompt": 777,
+    "only_epithelial_prompt": 131,
+    "possible_merges": 12,
+    "predictions_matching_other_type": 235,
+    "predictions": 1230,
+    "repeated_tile_bank_pairs": 576,
+    "shared_over_union": 0.15060804490177737
+  },
+  "0.0001": {
+    "shared": 2102,
+    "only_inflammatory_prompt": 1216,
+    "only_epithelial_prompt": 390,
+    "possible_merges": 66,
+    "predictions_matching_other_type": 1177,
+    "predictions": 5810,
+    "repeated_tile_bank_pairs": 576,
+    "shared_over_union": 0.5668824163969794
+  }
+}

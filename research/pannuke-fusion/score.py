@@ -147,5 +147,17 @@ if __name__ == "__main__":
     args = p.parse_args()
     base = EVIDENCE / "lower-lr" if args.lower_lr else EVIDENCE
     if args.from_predictions:
+        tiles = json.loads((EVIDENCE / "split.json").read_text())["tiles"]
+        val_rows = [r for r in tiles if r["fold"] == 2]
+        val_ids = [r["id"] for r in val_rows]
+        for row in val_rows:
+            assert file_hash(DATA / (row["id"]+".json")) == row["labels_sha256"]
+        for arm in ARMS:
+            for seed in SEEDS:
+                name = f"{arm}-{seed}"
+                path = base / "validation" / (name+".jsonl.gz")
+                saved = json.loads((base / "calibration" / (name+".json")).read_text())
+                assert saved["validation_sha256"] == file_hash(path)
+                assert all(saved[k] == v for k, v in calibrate(path, val_ids).items())
         score_fold(base)
     report(base)

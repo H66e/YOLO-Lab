@@ -3,11 +3,33 @@
   "id": "pannuke-fusion",
   "title": "Reference-guided nuclei segmentation on PanNuke",
   "kind": "study",
-  "status": "active",
-  "summary": "Controlled comparison of an unfused YOLOE segmentation head, a convolutional residual and a YOLOv13 HyperACE residual for two prompted nucleus types.",
-  "entrypoints": {"prepare": "prepare.py", "experiment": "experiment.py", "score": "score.py"},
-  "tests": ["-m", "unittest", "-q", "test_study"],
-  "evidence": ["PROTOCOL.md", "evidence/smoke.json"],
-  "depends_on": ["yoloe", "yolov13"],
+  "status": "completed",
+  "summary": "Two-seed, two-learning-rate PanNuke pilot. At the lower rate YOLOE and YOLOE + HyperACE reached 23.53 and 23.60 macro mask PQ points. Prompt swaps exposed limited subtype selectivity.",
+  "entrypoints": {
+    "prepare": "prepare.py",
+    "experiment": "experiment.py",
+    "score": "score.py",
+    "figure": "figure.py",
+    "audit": "error_audit.py"
+  },
+  "tests": [
+    "-m",
+    "unittest",
+    "-q",
+    "test_study"
+  ],
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/smoke.json",
+    "SENSITIVITY.md",
+    "evidence/split.json",
+    "evidence/results.json",
+    "evidence/lower-lr/results.json",
+    "evidence/error_audit.json"
+  ],
+  "depends_on": [
+    "yoloe",
+    "yolov13"
+  ],
   "python": "3.11"
 }

@@ -11,8 +11,7 @@ from prepare import EVIDENCE
 
 
 def main():
-    fig, axes = plt.subplots(2, 2, figsize=(10, 5.4), width_ratios=(1.2, 1), layout="constrained",
-                             sharex="col")
+    fig, axes = plt.subplots(2, 2, figsize=(10, 5.4), width_ratios=(1.2, 1), layout="constrained")
     colors = ("#216b82", "#aa4c28")
     arms = ("head", "conv", "hyperace")
     for row, (folder, lr) in enumerate(((EVIDENCE, "0.001"), (EVIDENCE/"lower-lr", "0.0001"))):
@@ -42,9 +41,11 @@ def main():
             ax.tick_params(axis="y", length=0)
     axes[0,0].set_title("Correct (filled) and swapped (open) prompts", fontsize=11)
     axes[0,1].set_title("Paired 95% tile-bootstrap intervals", fontsize=11)
+    for scores in axes[:,0]:
+        scores.set_xlim(-1, 26)
     axes[1,0].set_xlabel("Three-shot macro mask PQ (points)")
     axes[1,1].set_xlabel("HyperACE difference (PQ points)")
-    axes[1,0].legend(handles=[Line2D([], [], color=c, lw=2, label=f"Seed {s}") for s,c in zip((17,31),colors)],
+    axes[0,0].legend(handles=[Line2D([], [], color=c, lw=2, label=f"Seed {s}") for s,c in zip((17,31),colors)],
                      loc="lower right", frameon=False, fontsize=8)
     fig.savefig(EVIDENCE/"comparison.png", dpi=165)
     plt.close(fig)
