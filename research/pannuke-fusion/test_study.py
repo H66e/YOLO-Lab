@@ -32,6 +32,22 @@ class StudyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_parameters(DEFAULT | {"confidence":float("nan")})
 
+    def test_independent_confidence_preserves_old_records_and_other_type(self):
+        self.assertEqual(validate_parameters(DEFAULT), DEFAULT)
+        p = validate_parameters(DEFAULT | {"confidence_epithelial":.8})
+        boxes = np.array([[0,0,2,2], [3,3,5,5]], dtype=np.float32)
+        prob = np.array([[.7,.3], [.2,.6]], dtype=np.float32)
+        logits = np.log(prob/(1-prob))
+        iou = np.array([[.8,0], [0,.8]])
+        labels = np.array([0,1])
+        before = one_tile(DEFAULT, boxes, prob, logits, iou, labels)
+        after = one_tile(p, boxes, prob, logits, iou, labels)
+        self.assertEqual(before["classes"][0], after["classes"][0])
+        self.assertEqual(after["classes"][1]["detections"], 0)
+        self.assertEqual(before["auc"], after["auc"])
+        with self.assertRaises(ValueError):
+            validate_parameters(DEFAULT | {"confidence_epithelial":-1})
+
     def test_nucleus_ranking_ties_missing_types_and_swapped_prompt(self):
         i, e = np.array([2., 3.]), np.array([1., 2.])
         self.assertEqual(auc(i, e), .875)

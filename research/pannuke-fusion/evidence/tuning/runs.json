@@ -1,0 +1,67 @@
+{
+  "decision_sha256": "abf63ce1931593053559b7eae02a86dac8b9db5b05ff2e35efc399163f6dd0ad",
+  "run_ids": {
+    "baseline": [
+      "06a83c400b76ef31",
+      "ab34c9ba371628da",
+      "e8bc74bee4319ecf",
+      "eebe6978f8bd208d",
+      "68202dbf7d90a418",
+      "dec3916c41001e47"
+    ],
+    "user_strict": [
+      "d50d35041542a79d",
+      "a0d02d986a46b2d1",
+      "ad637a55884013ad",
+      "56f9eea97df01dda",
+      "348b558d847f65a5",
+      "977a1f1168e92d65"
+    ],
+    "shared": [
+      "f4b10413ec38cfb8",
+      "8c99e7ecf1cbee3b",
+      "0b5369e8d2a6b1cf",
+      "6fab275a4db3cea7",
+      "79355b345f5bd7e5",
+      "58beb2b05ab705c4"
+    ],
+    "per_type": [
+      "ca0d6a2dfdd03c7a",
+      "165dc72e5b96dad3",
+      "9b457fe26875498d",
+      "cd2c7b5646b853f3",
+      "8e5a987198afa185",
+      "d7265c7db17d6831"
+    ]
+  },
+  "policies": {
+    "baseline": {
+      "confidence": [
+        0.05,
+        0.05
+      ],
+      "nms_iou": 0.5
+    },
+    "user_strict": {
+      "confidence": [
+        0.01,
+        0.01
+      ],
+      "nms_iou": 0.2
+    },
+    "shared": {
+      "confidence": [
+        0.02,
+        0.02
+      ],
+      "nms_iou": 0.2
+    },
+    "per_type": {
+      "confidence": [
+        0.02,
+        0.002
+      ],
+      "nms_iou": 0.2
+    }
+  }
+}

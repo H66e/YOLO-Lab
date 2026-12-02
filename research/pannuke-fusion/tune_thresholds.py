@@ -81,6 +81,7 @@ def audit():
     selected = json.loads((OUT/"selection.json").read_text())
     split = json.loads((OUT/"split.json").read_text())
     assert selected["split_sha256"]==file_hash(OUT/"split.json")
+    assert selected["grid_sha256"]==file_hash(OUT/"selection-counts.npz")
     policies = dict(baseline=selected["baseline"],user_strict={"confidence":[.01,.01],"nms_iou":.2})
     policies.update({k:v["parameters"] for k,v in selected["policies"].items()})
     arrays = {}
