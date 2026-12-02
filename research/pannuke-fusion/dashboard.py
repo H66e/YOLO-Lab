@@ -14,7 +14,7 @@ from PIL import Image
 from pycocotools import mask as coco
 
 from dashboard_engine import DEFAULT, RUNS, Engine
-from prepare import DATA, ROOT
+from prepare import DATA, EVIDENCE, ROOT
 
 
 def serve(port):
@@ -61,6 +61,10 @@ def serve(port):
                 if path in static:
                     name, kind = static[path]
                     return self.send(200,(ROOT/"web"/name).read_bytes(),kind+"; charset=utf-8")
+                if path == "/api/tuning":
+                    report = EVIDENCE/"tuning/results.json"
+                    data = json.loads(report.read_text()) if report.is_file() else None
+                    return self.send(200, json.dumps(data).encode(), "application/json")
                 if path == "/api/history":
                     return self.send(200,engine.recent(),"application/json")
                 if path == "/api/defaults":

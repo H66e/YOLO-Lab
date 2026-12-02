@@ -10,6 +10,8 @@ On the same 274 tiles, 88.71% of inflammatory and 88.65% of epithelial nuclei ha
 
 The [local parameter dashboard](web/README.md) runs new confidence, NMS, matching and ranking experiments on all 274 mixed tiles and saves each run with its parameters and per-tile results. Start it from the repository root with `python3 tools/lab.py run pannuke-fusion dashboard`.
 
+A [confidence and NMS study](tuning/README.md) subsequently improved both classes’ mean recall and F1 on a fixed 137-tile internal audit. The per-type policy uses confidence 0.02/0.002 and NMS 0.20, with all four improvements in three of six seed/bank groups. The dashboard includes the study table and reusable presets.
+
 ## What happened on held-out tiles
 
 HyperACE improved the first training configuration. Lowering the learning rate brought the native YOLOE head up to the same performance range. On the more accurate configuration, switching between the two reference types often selected the same nuclei.

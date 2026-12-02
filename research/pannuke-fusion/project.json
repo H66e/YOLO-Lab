@@ -18,7 +18,9 @@
     "candidate-infer": "candidate_infer.py",
     "candidate-score": "candidate_score.py",
     "candidate-figure": "candidate_figure.py",
-    "dashboard": "dashboard.py"
+    "dashboard": "dashboard.py",
+    "tune-thresholds": "tune_thresholds.py",
+    "tuning-figure": "tuning_figure.py"
   },
   "tests": [
     "-m",
@@ -42,7 +44,10 @@
     "candidates/README.md",
     "evidence/candidates/results.json",
     "web/README.md",
-    "evidence/candidates/dashboard-experiments.json"
+    "evidence/candidates/dashboard-experiments.json",
+    "tuning/PROTOCOL.md",
+    "evidence/tuning/selection.json",
+    "evidence/tuning/results.json"
   ],
   "depends_on": [
     "yoloe",

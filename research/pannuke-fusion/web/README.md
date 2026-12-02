@@ -13,10 +13,12 @@ Open [the local dashboard](http://127.0.0.1:8765/). For another port, append `--
 ## Read and change an experiment
 
 1. Select YOLOE + HyperACE or the native YOLOE head, seed 17 or 31, an unseen bank, and one or three reference boxes per class.
-2. Change the confidence cutoff, box NMS IoU, per-prompt output cap, or mask-matching IoU. Scores and matching use strict greater-than cutoffs. NMS runs separately for each reference type. The confidence and NMS controls affect the predictions. The mask IoU control changes the criterion used to judge them.
+2. Optionally enable **为上皮核使用独立置信度** to set different cutoffs for the two types. Change the confidence cutoff, box NMS IoU, per-prompt output cap, or mask-matching IoU. Scores and matching use strict greater-than cutoffs. NMS runs separately for each reference type. The confidence and NMS controls affect the predictions. The mask IoU control changes the criterion used to judge them.
 3. Choose probability or logit difference to read out class ordering on the **same geometrically matched candidates**, before confidence filtering. This selector changes the AUC calculation. The two prompt detection runs still apply their own sigmoid scores.
 4. Click **运行实验**. Compare raw, qualified and final mask coverage for each class. The precision/recall/F1 table uses one-to-one matches to the union of both types. AUROC gives equal weight to tiles containing a matched instance of each type. The preview shows annotated nuclei recovered or missed by the selected run. Local H&E tiles provide the image background when available.
 5. Select a prior row to restore its settings and results, or export JSON for the full per-tile readout. Results persist under `runs/candidate-dashboard/experiments/`. Identical parameters and inputs reuse the same saved run. Model weights and reference banks stay fixed during a dashboard experiment.
+
+The tuning panel reports the [confidence/NMS study](../tuning/README.md) over six groups. Its presets run on the single seed/bank selected below. Choose selection, internal audit, or all images in the study table. The image halves were both explored previously. History shows each type’s recall and F1, and exported JSON includes any separate epithelial cutoff.
 
 ## Experiments run through the page's API
 
