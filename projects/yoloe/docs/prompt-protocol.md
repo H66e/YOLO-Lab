@@ -20,8 +20,31 @@
 | 视觉 3 例 | 每类三个独立图像的框，分别编码，对向量取算术平均后做 L2 归一化 | 固定第一例时增加两例的影响 |
 | 免提示 | 作者 PF 权重、LRPC 和完整 RAM 词表。模型推理时无六类提示，完成 NMS 和每图截断后仅保留精确同名的六类 | 全词表预测与六类人工标注的交集 |
 
-前三种条件使用同一份官方 YOLOE-v8s-seg 权重。免提示有专用权重、不同的候选筛选和标签空间，这行仅作为另一种运行模式的观察。精确同名投影有意遗漏同义词，不能用六类 AP 评价开放词表中其他预测的正确性。三例聚合是本次跨图对照的选择。支持样本只有一个固定划分。
+前三种条件使用同一份官方 YOLOE-v8s-seg 权重。视觉路径把 SAVPE 向量直接交给分类头，类名只用于把输出索引映射回 COCO。免提示有专用权重、不同的候选筛选和标签空间，这行仅作为另一种运行模式的观察。精确同名投影有意遗漏同义词，不能用六类 AP 评价开放词表中其他预测的正确性。三例聚合是本次跨图对照的选择。支持样本只有一个固定划分。
 
 ## 评价和复核
 
-所有查询按 640×640 方形 letterbox、FP32、batch 1 推理，置信度阈值 0.001，分类别 NMS IoU 0.7，每个框取最高分类分数，每图最多保留 300 框。PF 内部的 LRPC 候选阈值 0.001，候选设置跟随作者示例的 1,000，上述 NMS 与截断对四种模式相同。六类 COCO bbox AP 使用原始标注及 crowd 规则，默认 maxDets=[1,10,100]。同时报告 AP50、AP75、各类别 AP、真值实例数与保留框数。八十类指标另见项目基线。保存六类未舍入的检测坐标与分数，CPU 从原始标注与已保存预测重新计算。评价结果用百分制表示，不以 AP 差值声称统计显著。
+所有查询按 640×640 方形 letterbox、FP32、batch 1 推理，置信度阈值 0.001，分类别 NMS IoU 0.7，每个框取最高分类分数，每图最多保留 300 框。PF 内部的 LRPC 候选阈值 0.001，头部属性沿用作者示例的 1,000。固定源码的 LRPC 按分数阈值筛选位置，上述 NMS 的 300 框上限对四种模式相同。六类 COCO bbox AP 使用原始标注及 crowd 规则，默认 maxDets=[1,10,100]。同时报告 AP50、AP75、各类别 AP、真值实例数与保留框数。八十类指标另见项目基线。保存六类未舍入的检测坐标与分数，CPU 从原始标注与已保存预测重新计算。评价结果用百分制表示，不以 AP 差值声称统计显著。
+
+## 复跑
+
+从本项目目录运行。先准备项目环境、官方 YOLOE-v8-S 通用与 PF 权重、MobileCLIP-B(LT) 权重。将 COCO 官方验证标注和查询图放在本地可读的位置。支持样本可以使用已有 COCO128，或按以下命令取得带检测框标签的压缩包。
+
+```bash
+.venv/bin/python scripts/fetch_assets.py model prompt-free encoder support
+unzip -nq data/coco128.zip -d data
+```
+
+`COCO_ANN` 指向原始 5,000 图的 `instances_val2017.json`，`COCO_IMAGES` 指向包含 val2017 JPEG 的目录。推理写入新的运行目录，脚本自动选择 128 张查询图。默认从本项目 `weights/` 读取权重。
+
+```bash
+.venv/bin/python scripts/compare_prompts.py --annotations "$COCO_ANN" --images "$COCO_IMAGES" \
+  --support data/coco128 --out runs/prompt-repeat
+```
+
+独立核对已提交的指标仅需 Python、NumPy、Pillow、pycocotools、固定版本的词表和原始验证标注。下列命令逐项检查四组归档预测的 SHA-256、框数、12 个 COCO 指标和六类 AP，再从复算结果绘图。移除 `--figure` 可跳过绘图和 Matplotlib 依赖。
+
+```bash
+.venv/bin/python scripts/compare_prompts.py --annotations "$COCO_ANN" \
+  --out artifacts/prompts --replay --figure runs/prompts-class-ap.png
+```
