@@ -1,0 +1,48 @@
+{
+  "previous_inference_sha256": "31a3278615463ebf960e891aa5eb18490f62e6787c86587039f8ca515914825f",
+  "split_sha256": "b1e978423632c1eac0622e517a4b64a1b8a95b55088669da8cc255c5c134ebf3",
+  "anchors_per_tile": 3024,
+  "bank_indices": [
+    0,
+    1,
+    2
+  ],
+  "pan_nuke_type_ids": [
+    1,
+    4
+  ],
+  "runs": {
+    "hyperace-17": {
+      "checkpoint_sha256": "11bdd6315d9d57d99aff91f6c6860673362f9c2c49627adf75a5c54f3cf9683c",
+      "evidence_sha256": "9e3212dc40d413c7393dd2a2fcaeb2542d9e20c07348e841420d066b84611f84",
+      "candidates": 828576,
+      "exact_geometry": true,
+      "max_score_permutation_error": 0.0,
+      "coco_iou_crosscheck_masks": 96
+    },
+    "hyperace-31": {
+      "checkpoint_sha256": "d6d09788f34bc35611a47aab53b63dc817a17b9e5aebc595efe62db788e4c452",
+      "evidence_sha256": "a0ba722f8f33250f023d1b67201ba888349ae6807e461559107dff584f84311a",
+      "candidates": 828576,
+      "exact_geometry": true,
+      "max_score_permutation_error": 0.0,
+      "coco_iou_crosscheck_masks": 96
+    },
+    "head-17": {
+      "checkpoint_sha256": "14d7617d37dc56aaad16cfe6908ab81c7b35566432ed31c592792ce7e9561817",
+      "evidence_sha256": "4228c0ae60393a9c1f671edb2a220b5774b4fea488853a87b33474d3739cb45f",
+      "candidates": 828576,
+      "exact_geometry": true,
+      "max_score_permutation_error": 0.0,
+      "coco_iou_crosscheck_masks": 96
+    },
+    "head-31": {
+      "checkpoint_sha256": "44539e9cb72526f27451e0290c145eebaa1b010d6b7aec4d50b61c17db003a4c",
+      "evidence_sha256": "8396a79c08e900dc5f25873c4eb4e583c35cace77463506bdfba03abe8807b03",
+      "candidates": 828576,
+      "exact_geometry": true,
+      "max_score_permutation_error": 0.0,
+      "coco_iou_crosscheck_masks": 96
+    }
+  }
+}
