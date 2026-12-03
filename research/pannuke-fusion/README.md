@@ -18,6 +18,8 @@ A narrower [type-only reanalysis](typing/README.md) then fixed the baseline prop
 
 The [prompt-conditioning stage report](prompt-conditioning-REPORT.md) follows the separate handoff protocol. Stage B tested a prompt-conditioned bias before the YOLOE contrastive head. Its paired AUROC gain missed the gate for FiLM, triggering the documented Stage D unfreezing comparison. This work uses previously evaluated fold-2 images for stage decisions.
 
+The [revised Stage C follow-up](prompt-conditioning-STAGE-C.md) ran eight FiLM comparison fits after the handoff changed the stage order. None cleared the +3-point AUROC gate under the specified inference policy. The prior D comparison was verified for the fallback and the full fold-3 test remained closed.
+
 ## What happened on held-out tiles
 
 HyperACE improved the first training configuration. Lowering the learning rate brought the native YOLOE head up to the same performance range. On the more accurate configuration, switching between the two reference types often selected the same nuclei.

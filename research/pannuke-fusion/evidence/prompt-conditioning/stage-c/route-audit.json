@@ -1,0 +1,93 @@
+{
+  "assessed_route": [
+    "c",
+    "d",
+    "stop"
+  ],
+  "reused_stage_d_checkpoint_sha256": {
+    "head+bias+unfreeze-17": "5a44b4e62beeb3c8fade0fbd41b0d3ed7b72571fc871b3d1b1c211a6937b6cc1",
+    "head+bias+unfreeze-31": "8bf099285ed9c4f9432b8c4a36bcc858f8eb13d6eaf1fe53b14a31eac12896fc",
+    "head+bias-17": "5008b82b01b665bb95a1bd515308e72b00e49a582a36a66b377021f3effd7aa4",
+    "head+bias-31": "aa50b5bb2c4302441e11ce3b7d0fdf8ba13b555d4452724d90e560fe97a8b26a"
+  },
+  "source_result_sha256": {
+    "b": "115af3d6778215b5bbec00be1c16c8b44f9fc6de368ca02666c887df128ab975",
+    "c": "ea928141f551754490e458e212a03ba3a1050d1c63cdb22687dd55448727f029",
+    "d": "db370745122354e9bedc32e790940ce8d16a333b7f8f49669392cf6e27a1571b"
+  },
+  "stage_d_minus_stage_b_frozen_head_bias": {
+    "delta": [
+      -0.05046843011274758,
+      -0.042926238640321634
+    ],
+    "ci95": [
+      [
+        -0.07914856293513212,
+        -0.01999741873224928
+      ],
+      [
+        -0.060906591489749716,
+        -0.023378461536608174
+      ]
+    ],
+    "paired_tiles": [
+      [
+        122,
+        122,
+        122
+      ],
+      [
+        122,
+        122,
+        122
+      ]
+    ],
+    "groups": [
+      [
+        [
+          -0.21885011521151448,
+          -0.06358878917500341
+        ],
+        [
+          0.020039140199485054,
+          -0.05076211360029406
+        ],
+        [
+          0.08268234010975921,
+          -0.045566559583939674
+        ]
+      ],
+      [
+        [
+          -0.2551277403166629,
+          -0.035508497115691665
+        ],
+        [
+          0.03303562746285514,
+          -0.024158193334768117
+        ],
+        [
+          0.03541016707959249,
+          -0.0379732790322329
+        ]
+      ]
+    ]
+  },
+  "descriptive_cross_stage_only": true,
+  "stage_b_head_bias_peak_lr": [
+    5e-05,
+    0.0005
+  ],
+  "stage_d_head_bias_peak_lr": [
+    5e-06,
+    5e-05
+  ],
+  "stage_b_selection_epoch": [
+    40,
+    40
+  ],
+  "stage_d_selection_epoch": [
+    8,
+    14
+  ]
+}

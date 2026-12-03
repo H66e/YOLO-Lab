@@ -1,5 +1,7 @@
 # Prompt conditioning stage results
 
+This report records the original A → B → D route. The revised handoff later opened Stage C, with its results and final gate recorded in the [Stage C follow-up](prompt-conditioning-STAGE-C.md).
+
 The [handoff](claude_with_codex.md) defines an initial identity check, a direct bias test, two conditional branches and a gated full-cohort evaluation. The executed route is **A → B → D**. The [execution protocol](prompt-conditioning-PROTOCOL.md) records the development cohort, scoring definition and stage gates.
 
 | Stage | Status |

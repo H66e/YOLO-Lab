@@ -1,0 +1,103 @@
+{
+  "runs": {
+    "head-17": {
+      "steps": 880,
+      "prompt_dropout_steps": 183,
+      "fusion_parameters": 0,
+      "bias_parameters": 0,
+      "checkpoint_sha256": "7fbe1bef10a2d45d8f07df15aae6c0e290956971215d65203d2506f90d1872f3"
+    },
+    "film-17": {
+      "steps": 880,
+      "prompt_dropout_steps": 183,
+      "fusion_parameters": 187683,
+      "bias_parameters": 0,
+      "checkpoint_sha256": "1174f82e5b45faee35a0f71993e33bd8fcb143fe3a06e8fd362c26deb8899a46",
+      "gates": [
+        0.014747312292456627,
+        0.07638505101203918,
+        0.0682867094874382
+      ],
+      "gamma_projection_max_abs": 0.06260432302951813,
+      "beta_projection_max_abs": 0.07019798457622528
+    },
+    "hyperace+film-17": {
+      "steps": 880,
+      "prompt_dropout_steps": 183,
+      "fusion_parameters": 219715,
+      "bias_parameters": 0,
+      "checkpoint_sha256": "aa2ae8b13e3daccf352aed8b37e4fe018159cc5a732f42fbc03658d684572ad7",
+      "gates": [
+        -0.013057412579655647,
+        -0.08401837944984436,
+        -0.06807363033294678
+      ],
+      "gamma_projection_max_abs": 0.06928850710391998,
+      "beta_projection_max_abs": 0.07456673681735992
+    },
+    "hyperace+film+bias-17": {
+      "steps": 880,
+      "prompt_dropout_steps": 183,
+      "fusion_parameters": 219715,
+      "bias_parameters": 262913,
+      "checkpoint_sha256": "bf0f94d65ac0fed8dff89ea85958ff08b94fd1e7637fed6abfbbf1f4eca24d77",
+      "gates": [
+        -0.01342849899083376,
+        -0.08466798812150955,
+        -0.06891471147537231
+      ],
+      "gamma_projection_max_abs": 0.06693776696920395,
+      "beta_projection_max_abs": 0.07089050114154816
+    },
+    "head-31": {
+      "steps": 880,
+      "prompt_dropout_steps": 175,
+      "fusion_parameters": 0,
+      "bias_parameters": 0,
+      "checkpoint_sha256": "756520443f2c1e834b4b80d507fd940faeaf9e74a9bd7dc150ce2a42f0996d3a"
+    },
+    "film-31": {
+      "steps": 880,
+      "prompt_dropout_steps": 175,
+      "fusion_parameters": 187683,
+      "bias_parameters": 0,
+      "checkpoint_sha256": "7678fc5565be3b70024ef1acd4c8f2c453554245f7eac8d1cc2b0d471dd8e767",
+      "gates": [
+        -0.026556644588708878,
+        0.08382150530815125,
+        -0.06609100848436356
+      ],
+      "gamma_projection_max_abs": 0.07002590596675873,
+      "beta_projection_max_abs": 0.0908360555768013
+    },
+    "hyperace+film-31": {
+      "steps": 880,
+      "prompt_dropout_steps": 175,
+      "fusion_parameters": 219715,
+      "bias_parameters": 0,
+      "checkpoint_sha256": "9a899103118bb35d13f8d4ebac472274d1d030ba1b24f83e623819f8ea5a4a84",
+      "gates": [
+        -0.031159432604908943,
+        -0.07263650745153427,
+        0.07362087070941925
+      ],
+      "gamma_projection_max_abs": 0.060504209250211716,
+      "beta_projection_max_abs": 0.06529614329338074
+    },
+    "hyperace+film+bias-31": {
+      "steps": 880,
+      "prompt_dropout_steps": 175,
+      "fusion_parameters": 219715,
+      "bias_parameters": 262913,
+      "checkpoint_sha256": "579ce99ea210c8620f697713f9ea854af91cc8bfaecffb9f02e7ed6840b6495e",
+      "gates": [
+        -0.03113424964249134,
+        -0.07345511764287949,
+        0.07400393486022949
+      ],
+      "gamma_projection_max_abs": 0.06012091785669327,
+      "beta_projection_max_abs": 0.06500568985939026
+    }
+  },
+  "paired_schedules": true
+}
