@@ -16,6 +16,8 @@ The next [score-calibration experiment](calibration/README.md) reserved **128 ne
 
 A narrower [type-only reanalysis](typing/README.md) then fixed the baseline proposals, NMS and mask matches and changed only one scalar offset in the two-logit type decision. On those same 128 images, conditional balanced accuracy fell from **53.06% to 50.46%**, with all six groups declining. The unchanged detector keeps its original instance metrics. This experiment isolates the failure of a cross-bank type offset and preserves a clear distinction between detecting a nucleus and typing an already matched nucleus.
 
+The [prompt-conditioning stage report](prompt-conditioning-REPORT.md) follows the separate handoff protocol. Stage B tested a prompt-conditioned bias before the YOLOE contrastive head. Its paired AUROC gain missed the gate for FiLM, triggering the documented Stage D unfreezing comparison. This work uses previously evaluated fold-2 images for stage decisions.
+
 ## What happened on held-out tiles
 
 HyperACE improved the first training configuration. Lowering the learning rate brought the native YOLOE head up to the same performance range. On the more accurate configuration, switching between the two reference types often selected the same nuclei.

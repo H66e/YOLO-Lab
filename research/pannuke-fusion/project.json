@@ -29,7 +29,9 @@
     "verify-candidates": "candidate_verify.py",
     "parameter-history": "parameter_history.py",
     "typing-study": "typing_study.py",
-    "typing-figure": "typing_figure.py"
+    "typing-figure": "typing_figure.py",
+    "prompt-stages": "prompt_stages.py",
+    "prompt-stage-figure": "prompt_stage_figure.py"
   },
   "tests": [
     "-m",
@@ -70,7 +72,13 @@
     "evidence/typing/proposals.json",
     "evidence/typing/offsets.json",
     "evidence/typing/results.json",
-    "evidence/typing/verification.json"
+    "evidence/typing/verification.json",
+    "prompt-conditioning-PROTOCOL.md",
+    "evidence/prompt-conditioning/stage-a/smoke.json",
+    "evidence/prompt-conditioning/stage-b/results.json",
+    "prompt-conditioning-REPORT.md",
+    "evidence/prompt-conditioning/stage-d/results.json",
+    "evidence/prompt-conditioning/stage-contrasts.png"
   ],
   "depends_on": [
     "yoloe",

@@ -199,13 +199,13 @@ def train(stage, arm, seed, cohort):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("a", "b", "c", "d"))
-    parser.add_argument("action", nargs="?", default="fit", choices=("fit", "evaluate"))
+    parser.add_argument("action", nargs="?", default="fit", choices=("fit", "evaluate", "replay"))
     args = parser.parse_args()
     configure()
     verify_route(args.stage)
-    if args.action == "evaluate":
+    if args.action in ("evaluate", "replay"):
         from prompt_stage_score import evaluate
-        evaluate(args.stage)
+        evaluate(args.stage, replay=args.action == "replay")
         return
     pilot = json.loads(PILOT.read_text())
     cohort = Cohort(open_model(), pilot, [1])

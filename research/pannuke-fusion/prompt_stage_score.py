@@ -154,13 +154,14 @@ def contrast(control, experimental, weights):
                 paired_tiles=usable[:, :, :, 0].sum(1).tolist(), groups=group.tolist())
 
 
-def evaluate(stage):
+def evaluate(stage, *, replay=False):
     split, labels = inputs()
     query = split["parts"]["test"]
-    verify_supports(split["banks"], split["supports"])
-    spec = dict(tiles=query, banks=split["banks"])
-    cohort = Cohort(open_model(), spec, [2])
-    cohort.prompt_split = spec
+    if not replay:
+        verify_supports(split["banks"], split["supports"])
+        spec = dict(tiles=query, banks=split["banks"])
+        cohort = Cohort(open_model(), spec, [2])
+        cohort.prompt_split = spec
     ground = {r["id"]: labels[r["id"]] for r in query}
     out = OUT / f"stage-{stage}"
     seeds = SEEDS
@@ -169,11 +170,14 @@ def evaluate(stage):
         records[arm] = []
         for seed in seeds:
             path = out / "predictions" / f"{arm}-{seed}.json"
-            if path.is_file():
+            if replay or path.is_file():
                 saved = json.loads(path.read_text())
-                checkpoint = RUNS / f"stage-{stage}" / f"{arm}-{seed}.pt"
-                if saved["checkpoint_sha256"] != file_hash(checkpoint):
+                training = json.loads((out / "training" / f"{arm}-{seed}.json").read_text())
+                if saved["checkpoint_sha256"] != training["checkpoint_sha256"]:
                     raise ValueError(f"Stale prediction: {path}")
+                if not replay:
+                    checkpoint = RUNS / f"stage-{stage}" / f"{arm}-{seed}.pt"
+                    assert saved["checkpoint_sha256"] == file_hash(checkpoint)
             else:
                 saved = collect(stage, arm, seed, cohort, ground)
                 write_json(path, saved)
@@ -212,7 +216,11 @@ def evaluate(stage):
     else:
         route = "stop"
     source = EVIDENCE / "score-calibration/split.json"
-    write_json(out / "results.json", dict(images=len(ground), fold=2, reused_development_images=True,
+    report = dict(images=len(ground), fold=2, reused_development_images=True,
         source_sha256=file_hash(source), auc_order=["within_tile_probability_margin", "within_tile_logit_margin"],
-        seeds=list(seeds), banks=[1, 2, 3], estimates=estimates, contrasts=contrasts, next_stage=route))
+        seeds=list(seeds), banks=[1, 2, 3], estimates=estimates, contrasts=contrasts, next_stage=route)
+    if replay:
+        assert report == json.loads((out / "results.json").read_text())
+    else:
+        write_json(out / "results.json", report)
     print(stage, "next", route, json.dumps(primary), flush=True)
