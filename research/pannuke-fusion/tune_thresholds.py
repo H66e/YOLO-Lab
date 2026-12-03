@@ -143,9 +143,19 @@ def report():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage",choices=["scan","select","audit","report"])
+    p.add_argument("stage", nargs="?", choices=["scan","select","audit","report"])
+    p.add_argument("--confidence", help="Appendix-I confidence range")
+    p.add_argument("--nms", help="Appendix-I box NMS range")
     args = p.parse_args()
     torch.set_num_threads(1)
+    if args.confidence is not None or args.nms is not None:
+        if args.stage or (args.confidence, args.nms) != ("0.001:0.1", "0.05:0.3"):
+            p.error("This diagnostic run requires --confidence 0.001:0.1 --nms 0.05:0.3")
+        from diagnostic import DetectionDiagnostic
+        DetectionDiagnostic(q4_nms=.20).tune(CONF)
+        return
+    if args.stage is None:
+        p.error("Specify a stage or the confirmed appendix-I ranges")
     if args.stage=="scan":
         split=json.loads((OUT/"split.json").read_text())
         assert split["source_sha256"]==file_hash(SWITCH/"split.json")

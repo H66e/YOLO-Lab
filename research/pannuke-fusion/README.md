@@ -20,6 +20,8 @@ The [prompt-conditioning stage report](prompt-conditioning-REPORT.md) follows th
 
 The [revised Stage C follow-up](prompt-conditioning-STAGE-C.md) ran eight FiLM comparison fits after the handoff changed the stage order. None cleared the +3-point AUROC gate under the specified inference policy. The prior D comparison was verified for the fallback and the full fold-3 test remained closed.
 
+The [Appendix I diagnosis and parameter scan](diagnostic-REPORT.md) revisits the 274 mixed tiles. The selected threshold raised paired conditional AUROC by 3.71 points while dropping geometric matches and both classes' instance F1.
+
 ## What happened on held-out tiles
 
 HyperACE improved the first training configuration. Lowering the learning rate brought the native YOLOE head up to the same performance range. On the more accurate configuration, switching between the two reference types often selected the same nuclei.

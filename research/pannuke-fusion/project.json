@@ -31,7 +31,8 @@
     "typing-study": "typing_study.py",
     "typing-figure": "typing_figure.py",
     "prompt-stages": "prompt_stages.py",
-    "prompt-stage-figure": "prompt_stage_figure.py"
+    "prompt-stage-figure": "prompt_stage_figure.py",
+    "diagnostic": "diagnostic.py"
   },
   "tests": [
     "-m",
@@ -81,7 +82,10 @@
     "evidence/prompt-conditioning/stage-contrasts.png",
     "prompt-conditioning-STAGE-C.md",
     "evidence/prompt-conditioning/stage-c/results.json",
-    "evidence/prompt-conditioning/stage-c/route-audit.json"
+    "evidence/prompt-conditioning/stage-c/route-audit.json",
+    "diagnostic-REPORT.md",
+    "evidence/diagnostic_274_mixed_unseen_ref/diagnostic_report.json",
+    "evidence/diagnostic_274_mixed_unseen_ref/parameter_tuning/results.json"
   ],
   "depends_on": [
     "yoloe",

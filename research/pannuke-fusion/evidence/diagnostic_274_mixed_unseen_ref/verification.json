@@ -1,0 +1,35 @@
+{
+  "handoff_files_sha256": {
+    "BIO_EXPERIMENT_FINAL_REPORT.md": "e84a7ea8ebf078d0fa4f9f55ed3403117b51b00176a08a8238f3fa9c5d12ebc0",
+    "CODEX_EXECUTION_SUMMARY.md": "3c613858088f49dc98e56f6bd09a3cb2bc1a0ed2f6d2cd6b18259e16a86be87e",
+    "FILE_STRUCTURE.txt": "fa357f03e5a4962c776210ef8c25e16b9dc84ef8391f418bcb05be32fef14c2d",
+    "HANDOFF_TO_CODEX.md": "52b418c2c4a40d7dc3a14ee5135badb66c9722c37fa2bf3e6b32a4f0677f1d09",
+    "README.md": "06d1c697a048c7584fe8bea27638c7e6f961009481a2767cc2bde58ccc43becb",
+    "TRANSFER_CHECKLIST.txt": "df11247e38d4b557bb552cc520078770e6b01483b34957f5bfb87b8b83ce2112",
+    "claude_with_codex.md": "b0055d6ae502abb61952ed950ee3824b5c416b920907b42acf4a2cf4ac927c7b"
+  },
+  "matched_direct_nms_grid_cells": 660,
+  "tile_seed_bank_records": 1644,
+  "paired_auc_delta": 0.037102988155703204,
+  "independent_stream_micro_f1_by_type": {
+    "baseline": [
+      0.33644935127729875,
+      0.366806470940683
+    ],
+    "selected": [
+      0.2834073475979007,
+      0.16494845360824742
+    ]
+  },
+  "source_artifact_sha256": {
+    "q4_tile_counts.jsonl.gz": "9b71535e0e82b833d72e3f4df8ed0ab0cab47483e2d11e37713ede709317002d",
+    "q1_confidence_distribution.png": "c11ee993fabed27e17a18ca2b9447eaf8f9828547afb4f5a6e3c87107b24e299",
+    "q2_failure_patterns.png": "d0104030ecf6e4b30d3e6a8f26f654970ec66569ce179d1ec4062b4f87eae0c6",
+    "diagnostic_report.json": "ccbc4d5bb61d0f369cb1dd69e08374a73553798d67a05f3dc0cdc79a808b79d8",
+    "q3_tile_grid.npz": "fe7ea82b96393dfd1c0b599dc00b8285840b0236d472fa03823dc0acc10614be",
+    "gt_geometry.jsonl.gz": "5808cb5c31d66985862f4bbc87b9f2f0e7ecd545bc5996ec1c61a81516595556",
+    "parameter_tuning/results.json": "80e0a9b27ab8c877f59ede265ae85f829dc6e43e5afba0be6aee48787bd571f6",
+    "parameter_tuning/paired_tile_scores.jsonl.gz": "3c2e845a508a33f486015783663d943d95c09a9b9f41415781757d81b49418e0",
+    "parameter_tuning/tile_grid.npz": "fdc0ed3800ce0fedddc216d18dbf66cda42041dc7c4cc69c6efab488c54f41a6"
+  }
+}
