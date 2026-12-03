@@ -88,11 +88,15 @@ class Fusion(nn.Module):
                 for x, gate, proj in zip(features, self.gates, self.expand)]
 
 
-def adapter(arm, model):
+def adapter(arm, model, enable_film=False):
     if arm == "head":
-        return nn.Identity().cuda()
+        class Identity(nn.Module):
+            def forward(self, x, prompts=None):
+                return x
+        return Identity().cuda()
+    from promptfusion import PromptFusion
     channels = [layer[0].conv.in_channels for layer in model.model[-1].savpe.cv1]
-    return Fusion(arm, channels).cuda().eval()
+    return PromptFusion(arm, channels, enable_film=enable_film).cuda().eval()
 
 
 @torch.no_grad()

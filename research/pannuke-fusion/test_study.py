@@ -7,6 +7,7 @@ from candidate_score import auc
 from calibrate_scores import background_samples, counts as calibrated_counts, features as score_features, optimize, predict, select
 from candidate_engine import DEFAULT, one_tile, parameters as validate_parameters
 from model import Fusion, parameters
+from promptfusion import PromptChannelBias, condition_bias
 from score import match, metrics
 from switch_audit import equal_counts
 from switch_score import paired_counts, statistics
@@ -14,6 +15,25 @@ from typing_study import assign, confusion, fit_offset, proposal_union, recalls
 
 
 class StudyTests(unittest.TestCase):
+    def test_prompt_bias_is_identity_and_can_learn_on_each_scale(self):
+        head = torch.nn.Module()
+        head.cv3 = torch.nn.ModuleList([torch.nn.Identity() for _ in range(3)])
+        bias = PromptChannelBias()
+        prompts = torch.randn(2, 1, 512)
+        features = torch.randn(2, 512, 2, 2)
+        with condition_bias(head, bias, prompts):
+            outputs = [tower(features) for tower in head.cv3]
+            self.assertTrue(all(torch.equal(x, features) for x in outputs))
+            sum(x.square().mean() for x in outputs).backward()
+        self.assertGreater(bias.lam.grad.abs().item(), 0)
+        with torch.no_grad():
+            bias.lam.fill_(1)
+        with condition_bias(head, bias, prompts):
+            conditioned = [tower(features) for tower in head.cv3]
+            self.assertTrue(all(not torch.equal(x, features) for x in conditioned))
+            self.assertFalse(torch.equal(conditioned[0][0]-features[0], conditioned[0][1]-features[1]))
+        self.assertTrue(all(torch.equal(tower(features), features) for tower in head.cv3))
+
     def test_typing_union_preserves_original_streams_and_shared_identity(self):
         streams = [np.array([4, 1]), np.array([1, 7])]
         anchors, flags = proposal_union(streams)

@@ -86,7 +86,7 @@ class Cohort:
     def features_for(self, ids):
         return [torch.stack([self.features[key][i] for key in ids]).cuda() for i in range(3)]
 
-    def train_batch(self, ids, rng):
+    def train_batch(self, ids, rng, *, return_indices=False):
         boxes, masks, indices, prompts = [], [], [], []
         for key in ids:
             bank, shots = rng.randrange(3), rng.choice(SHOTS)
@@ -99,6 +99,8 @@ class Cohort:
         idx = torch.cat(indices).cuda()
         batch = dict(batch_idx=idx, cls=torch.zeros_like(idx), masks=torch.cat(masks).cuda(),
                      bboxes=torch.cat(boxes).cuda())
+        if return_indices:
+            return batch, prompts
         return batch, self.prompts[prompts, None, :]
 
 
@@ -106,18 +108,18 @@ def tag(arm, seed):
     return f"{arm}-{seed}"
 
 
-def fit(arm, seed, cohort, learning_rate, evidence, runs, smoke=False):
+def fit(arm, seed, cohort, learning_rate, evidence, runs, smoke=False, *, enable_film=False):
     torch.manual_seed(seed)
     rng = random.Random(seed)
     model = open_model()
     head = model.model[-1]
-    fusion = adapter(arm, model)
+    fusion = adapter(arm, model, enable_film=enable_film)
     ids = cohort.ids[1][:8] if smoke else cohort.ids[1]
     features = cohort.features_for(ids[:1])
     with torch.no_grad():
-        pe = cohort.prompts[:1][None]
+        pe = cohort.prompts[:1][None]  # (1, 1, 512) — single prompt, works as FiLM input
         before = head(features.copy(), pe)
-        after = head(fusion(features).copy(), pe)
+        after = head(fusion(features, pe).copy(), pe)
         error = max((before[0] - after[0]).abs().max().item(),
                     (before[1][-1] - after[1][-1]).abs().max().item())
         assert error == 0, "Adapter changed initial decoded predictions"
@@ -134,7 +136,13 @@ def fit(arm, seed, cohort, learning_rate, evidence, runs, smoke=False):
         for start in range(0, len(order), 8):
             keys = order[start:start+8]
             batch, prompts = cohort.train_batch(keys, rng)
-            levels = [x.repeat_interleave(2, dim=0) for x in fusion(cohort.features_for(keys))]
+            # prompts: (B×2, 1, 512) — one prompt per cell type for each of B keys
+            # Expand features from (B, c, h, w) to (B×2, c, h, w) BEFORE fusion
+            features = cohort.features_for(keys)
+            if enable_film:
+                levels = fusion([x.repeat_interleave(2, dim=0) for x in features], prompts)
+            else:
+                levels = [x.repeat_interleave(2, dim=0) for x in fusion(features)]
             optimizer.zero_grad(set_to_none=True)
             loss, parts = loss_fn(head(levels, prompts), batch)
             if not torch.isfinite(loss):
@@ -165,7 +173,9 @@ def predict(model, fusion, cohort, ids, threshold, path):
     with tmp.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as out:
         for start in range(0, len(ids), 4):
             keys = ids[start:start+4]
-            levels = fusion(cohort.features_for(keys))
+            # Inference: fusion receives features (B, c, h, w) with no batch doubling
+            # prompts expanded to (B, 12, 512) for all query types
+            levels = fusion(cohort.features_for(keys), None)
             decoded, (_, _, proto) = head(levels, cohort.prompts[None].expand(len(keys), -1, -1))
             for j, (bank, shots, category) in enumerate(QUERIES):
                 one = torch.cat([decoded[:, :4], decoded[:, 4+j:5+j], decoded[:, 4+len(QUERIES):]], 1)
