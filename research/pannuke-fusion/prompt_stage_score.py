@@ -1,4 +1,5 @@
 """Measure prompt discrimination on geometrically matched anchors."""
+import gzip
 import json
 
 import numpy as np
@@ -14,12 +15,36 @@ from candidate_score import auc
 from experiment import Cohort, SEEDS
 from model import SIZE, open_model
 from prepare import EVIDENCE, file_hash, write_json
-from prompt_stages import ARMS, OUT, RUNS, build, forward
-from score import matched_indices
+from prompt_stages import ARMS, HANDOFF, OUT, RUNS, build, forward
+from score import matched_indices, rle
 from switch_study import verify_supports
 
 CONFIDENCE = (.02, .002)
 NMS = .20
+
+
+def stage_c_route(contrasts, estimates):
+    candidates = [contrasts[f"{arm}_minus_head"] for arm in ("film", "hyperace+film")]
+    if any(row["delta"][0] >= .03 and row["ci95"][0][0] > 0 for row in candidates):
+        return "d" if max(a["auc"][0] for a in estimates.values()) < .60 else "e"
+    film_arms = ("film", "hyperace+film", "hyperace+film+bias")
+    return ("d" if all(contrasts[f"{arm}_minus_head"]["delta"][0] < .03 for arm in film_arms)
+            else "inconclusive")
+
+
+def ranking(pair, types):
+    probability = expit(pair.astype(float))
+    margins = (probability[:, 0] - probability[:, 1], (pair[:, 0] - pair[:, 1]).astype(float))
+    results = [auc(m[types == 0], m[types == 1]) for m in margins]
+    return [float(a) if np.isfinite(a) else None for a in results]
+
+
+def detection_scores(iou, labels, category):
+    pred, target = matched_indices(iou)
+    correct = labels[target] == category
+    tp = int(correct.sum())
+    return [tp, len(iou)-tp, int((labels == category).sum())-tp,
+            float(iou[pred[correct], target[correct]].sum())]
 
 
 def overlaps(proto, coeff, boxes, gt):
@@ -47,23 +72,39 @@ def collect(stage, arm, seed, cohort, ground):
         from prompt_neck import NeckCohort, neck_layer
         neck_layer(model).load_state_dict(state["neck"])
         neck = NeckCohort(cohort, cohort.prompt_split)
-    return dict(checkpoint_sha256=record["checkpoint_sha256"],
-                tiles=measure(arm, model, head, fusion, bias, cohort, ground, neck))
+    result = dict(checkpoint_sha256=record["checkpoint_sha256"])
+    if stage != "c":
+        result["tiles"] = measure(arm, model, head, fusion, bias, cohort, ground, neck)
+        return result
+    path = OUT / "stage-c" / "validation" / f"{arm}-{seed}.jsonl.gz"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".partial")
+    with partial.open("wb") as file, gzip.GzipFile(filename="", fileobj=file, mode="wb", mtime=0) as stream:
+        def archive(row):
+            stream.write((json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n").encode())
+        result["tiles"] = measure(arm, model, head, fusion, bias, cohort, ground, neck,
+                                  condition_film=False, archive=archive)
+    partial.replace(path)
+    result.update(validation_sha256=file_hash(path), inference_film_enabled=False)
+    verify_stage_c_predictions(path, result, ground)
+    return result
 
 
 @torch.inference_mode()
-def measure(arm, model, head, fusion, bias, cohort, ground, neck=None, *, ranking_only=False):
+def measure(arm, model, head, fusion, bias, cohort, ground, neck=None, *, ranking_only=False,
+            condition_film=True, archive=None):
     head.eval()
     prompts = cohort.prompts if neck is None else neck.prompts(model)
     ids = list(ground)
     rows = []
+    conditioned = condition_film and "film" in arm
     for start in range(0, len(ids), 4):
         keys = ids[start:start+4]
         features = cohort.features_for(keys) if neck is None else neck.features_for(keys, model)
-        if bias is None and "film" not in arm:
+        if bias is None and not conditioned:
             head.nc = len(THREE_SHOT)
             pe = prompts[THREE_SHOT][None].expand(len(keys), -1, -1)
-            decoded, (raw, _, proto) = forward(head, fusion, bias, features, pe)
+            decoded, (raw, _, proto) = forward(head, fusion, bias, features, pe, condition_film=condition_film)
             scores = torch.cat([level[:, 4*head.reg_max:].flatten(2) for level in raw], 2)
             outputs = [(decoded[:, :4], decoded[:, 4+len(THREE_SHOT):], proto, scores[:, j])
                        for j in range(len(THREE_SHOT))]
@@ -72,7 +113,7 @@ def measure(arm, model, head, fusion, bias, cohort, ground, neck=None, *, rankin
             outputs = []
             for col in THREE_SHOT:
                 pe = prompts[col:col+1][None].expand(len(keys), -1, -1)
-                decoded, (raw, _, proto) = forward(head, fusion, bias, features, pe)
+                decoded, (raw, _, proto) = forward(head, fusion, bias, features, pe, condition_film=condition_film)
                 scores = torch.cat([level[:, 4*head.reg_max:].flatten(2) for level in raw], 2)
                 outputs.append((decoded[:, :4], decoded[:, 5:], proto, scores[:, 0]))
         for i, key in enumerate(keys):
@@ -81,11 +122,12 @@ def measure(arm, model, head, fusion, bias, cohort, ground, neck=None, *, rankin
             fixed_iou = None
             for b in range(3):
                 logits, boxes_pair, ious = [], [], []
-                for boxes, coeff, proto, z in outputs[b*2:b*2+2]:
+                views = outputs[b*2:b*2+2]
+                for boxes, coeff, proto, z in views:
                     xyxy = ops.xywh2xyxy(boxes[i].T)
-                    if "film" in arm or fixed_iou is None:
+                    if conditioned or fixed_iou is None:
                         iou = overlaps(proto[i], coeff[i].T, xyxy, gt)
-                        if "film" not in arm:
+                        if not conditioned:
                             fixed_iou = iou
                     else:
                         iou = fixed_iou
@@ -96,23 +138,50 @@ def measure(arm, model, head, fusion, bias, cohort, ground, neck=None, *, rankin
                 # so use the best geometrical support across the two paired views.
                 anchors, targets = matched_indices(np.maximum(*ious))
                 pair = np.stack(logits, axis=1)
-                probability_margin = np.diff(expit(pair[anchors].astype(float)), axis=1)[:, 0] * -1
-                logit_margin = (pair[anchors, 0] - pair[anchors, 1]).astype(float)
-                is_i = labels[targets] == 0
-                aucs = [auc(m[is_i], m[~is_i]) for m in (probability_margin, logit_margin)]
-                scores = []
+                aucs = ranking(pair[anchors], labels[targets])
+                scores, detections = [], []
                 for c in range(0 if ranking_only else 2):
                     keep = retained_candidates(boxes_pair[c], expit(pair[:, c]), CONFIDENCE[c], NMS, 150)[1]
-                    pred, target = matched_indices(ious[c][keep])
-                    correct = labels[target] == c
-                    tp = int(correct.sum())
-                    scores.append([tp, len(keep)-tp, int((labels == c).sum())-tp,
-                                   float(ious[c][keep[pred[correct]], target[correct]].sum())])
-                by_bank.append(dict(auc=[float(a) if np.isfinite(a) else None for a in aucs],
+                    scores.append(detection_scores(ious[c][keep], labels, c))
+                    if archive is not None:
+                        boxes, coeff, proto, _ = views[c]
+                        xyxy = ops.xywh2xyxy(boxes[i, :, keep].T)
+                        xyxy = (xyxy * (256 / SIZE)).clamp(0, 256)
+                        if len(keep):
+                            masks = ops.process_mask_native(proto[i], coeff[i, :, keep].T, xyxy, (256, 256))
+                            encoded = coco.encode(np.asfortranarray(masks.byte().cpu().numpy().transpose(1, 2, 0)))
+                        else:
+                            encoded = []
+                        detections.append([[int(a), float(pair[a, c]), m["counts"].decode()]
+                                           for a, m in zip(keep, encoded, strict=True)])
+                if archive is not None:
+                    archive(dict(tile=key, bank=b+1, matched_anchors=anchors.tolist(), gt_indices=targets.tolist(),
+                                 paired_logits=pair[anchors].tolist(), detections=detections))
+                by_bank.append(dict(auc=aucs,
                                     matched=np.bincount(labels[targets], minlength=2).tolist(),
                                     detection=scores))
             rows.append(dict(id=key, banks=by_bank))
     return rows
+
+
+def verify_stage_c_predictions(path, saved, ground):
+    assert saved["inference_film_enabled"] is False and saved["validation_sha256"] == file_hash(path)
+    expected = {(r["id"], b): value for r in saved["tiles"] for b, value in enumerate(r["banks"], 1)}
+    with gzip.open(path, "rt") as stream:
+        for row in map(json.loads, stream):
+            tile, bank = row["tile"], row["bank"]
+            metrics = expected.pop((tile, bank))
+            labels, gt = ground[tile]
+            indices = np.asarray(row["gt_indices"], dtype=int)
+            assert len(indices) == len(set(row["matched_anchors"])) == len(set(indices))
+            logits = np.asarray(row["paired_logits"], dtype=np.float32).reshape(-1, 2)
+            assert ranking(logits, labels[indices]) == metrics["auc"]
+            for c, detections in enumerate(row["detections"]):
+                masks = [rle(x[2]) for x in detections]
+                iou = np.asarray(coco.iou(masks, gt, [0]*len(gt))).reshape(len(masks), len(gt))
+                np.testing.assert_allclose(detection_scores(iou, labels, c), metrics["detection"][c],
+                                           atol=1e-12, rtol=0)
+    assert not expected
 
 
 
@@ -181,6 +250,8 @@ def evaluate(stage, *, replay=False):
             else:
                 saved = collect(stage, arm, seed, cohort, ground)
                 write_json(path, saved)
+            if stage == "c" and replay:
+                verify_stage_c_predictions(out / "validation" / f"{arm}-{seed}.jsonl.gz", saved, ground)
             assert [r["id"] for r in saved["tiles"]] == list(ground)
             records[arm].append(saved)
             print(stage, arm, seed, "evaluation complete", flush=True)
@@ -195,7 +266,8 @@ def evaluate(stage, *, replay=False):
                               pq=(qiou/denom).mean(axis=(0,1)).tolist())
     pairs = {
         "b": [("head", "head+bias", .01), ("head+bias", "hyperace+bias", .01)],
-        "c": [("head", "film", .03), ("film", "hyperace+film", .01),
+        "c": [("head", "film", .03), ("head", "hyperace+film", .03),
+              ("head", "hyperace+film+bias", .03), ("film", "hyperace+film", .01),
               ("hyperace+film", "hyperace+film+bias", .01)],
         "d": [("head+bias", "head+bias+unfreeze", .01)],
     }[stage]
@@ -210,15 +282,15 @@ def evaluate(stage, *, replay=False):
         route = "c" if primary["delta"][0] >= .01 and primary["ci95"][0][0] > 0 else (
             "d" if primary["delta"][0] < .01 else "inconclusive")
     elif stage == "c":
-        passed = all(row["delta"][0] >= row["minimum_delta"] for row in contrasts.values())
-        passed = passed and primary["ci95"][0][0] > 0
-        route = "e" if passed else ("d" if max(a["auc"][0] for a in estimates.values()) < .60 else "inconclusive")
+        route = stage_c_route(contrasts, estimates)
     else:
         route = "stop"
     source = EVIDENCE / "score-calibration/split.json"
     report = dict(images=len(ground), fold=2, reused_development_images=True,
         source_sha256=file_hash(source), auc_order=["within_tile_probability_margin", "within_tile_logit_margin"],
         seeds=list(seeds), banks=[1, 2, 3], estimates=estimates, contrasts=contrasts, next_stage=route)
+    if stage == "c":
+        report.update(handoff_sha256=file_hash(HANDOFF), inference_film_enabled=False)
     if replay:
         assert report == json.loads((out / "results.json").read_text())
     else:

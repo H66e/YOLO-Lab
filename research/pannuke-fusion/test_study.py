@@ -8,6 +8,7 @@ from calibrate_scores import background_samples, counts as calibrated_counts, fe
 from candidate_engine import DEFAULT, one_tile, parameters as validate_parameters
 from model import Fusion, parameters
 from promptfusion import PromptChannelBias, condition_bias
+from prompt_stage_score import stage_c_route
 from score import match, metrics
 from switch_audit import equal_counts
 from switch_score import paired_counts, statistics
@@ -15,6 +16,19 @@ from typing_study import assign, confusion, fit_offset, proposal_union, recalls
 
 
 class StudyTests(unittest.TestCase):
+    def test_revised_film_gate_accepts_either_prespecified_head_contrast(self):
+        def result(change, lower):
+            return dict(delta=[change], ci95=[[lower, change+.01]])
+        contrasts = {"film_minus_head": result(.02, .01),
+                     "hyperace+film_minus_head": result(.03, .01),
+                     "hyperace+film+bias_minus_head": result(.01, -.01)}
+        estimates = {"head": {"auc": [.58]}, "hyperace+film": {"auc": [.61]}}
+        self.assertEqual(stage_c_route(contrasts, estimates), "e")
+        contrasts["hyperace+film_minus_head"] = result(.03, -.01)
+        self.assertEqual(stage_c_route(contrasts, estimates), "inconclusive")
+        contrasts["hyperace+film_minus_head"] = result(.029, .01)
+        self.assertEqual(stage_c_route(contrasts, estimates), "d")
+
     def test_prompt_bias_is_identity_and_can_learn_on_each_scale(self):
         head = torch.nn.Module()
         head.cv3 = torch.nn.ModuleList([torch.nn.Identity() for _ in range(3)])

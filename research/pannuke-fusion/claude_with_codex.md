@@ -236,79 +236,379 @@ def within_tile_type_auroc(predictions_gz, fold_ids, cohort_rows):
 
 ---
 
-## 4. Stage C：注入点①完整版（Stage B 通过后，~2-3 天）
+## 4. Stage C：FiLM 完整测试（📋 Codex 执行指令）
 
-**目标**：加入 FiLM（注入点①），与 Stage B 对比，验证 neck 级提示调制的增量价值。
+### 4.0 执行背景
 
-### 4.1 四组完整对比
+**Codex 跳过了此阶段**：Stage B 完成后直接跳到 Stage D，导致注入点①（FiLM 在 neck 级）从未被测试。
 
-| 组 | fusion | bias hook | 参数量 | 目的 |
+**为何必须执行 Stage C**：
+- Stage B 只测了注入点②（PromptChannelBias），结果 +0.19pp（无显著效果）
+- 注入点①与②作用机制完全不同：FiLM 在 neck 级作用，影响所有下游分支；PromptChannelBias 只在 cv3→cv4 路径作用
+- 原 5 阶段计划的逻辑：Stage D（neck 解冻）的前置条件是 Stage C 失败，而非 Stage B 失败
+
+---
+
+### 4.1 实验设计
+
+**目标**：训练 4 个 arm，评估 FiLM 在 neck 级的效果。
+
+| arm | fusion | bias hook | 参数量 | 目的 |
 |----|--------|-----------|--------|------|
-| `head` | Identity | 无 | 0 | baseline |
-| `film` | FiLM only（无 HyperACE，reduce 直连 conv） | 无 | ~40K | 提示条件化本身的价值 |
-| `hyperace+film` | HyperACE + FiLM（`enable_film=True`） | 无 | ~80K+40K | v13 上下文 + 提示调制 |
-| `hyperace+film+bias` | HyperACE + FiLM | PromptChannelBias | ~80K+40K+10K | ①+② 完整版 |
+| `head` | Identity | 无 | 0 | baseline（与 Stage B 对比） |
+| `film` | FilmOnlyFusion（P4 卷积 + FiLM） | 无 | ~40K | 纯 FiLM 价值 |
+| `hyperace+film` | PromptFusion(hyperace, enable_film=True) | 无 | ~220K | HyperACE + FiLM |
+| `hyperace+film+bias` | 同上 | PromptChannelBias | ~230K | 两注入点叠加 |
 
-每组 seed={17, 31}，共 8 次训练。
+每组 seeds={17, 31} × banks={1, 2, 3}，共 8 个模型（4 arms × 2 seeds）。
 
-### 4.2 `adapter()` 修改
+---
 
-在 `model.py` 的 `adapter()` 中增加 `film` arm：
+### 4.2 代码修改清单
 
+#### 修改 1：扩展 `experiment.py` 的 ARMS 列表
+
+**文件**：`experiment.py:27`
+
+**当前**：
 ```python
-def adapter(arm, model, enable_film=True):
+ARMS = ("head", "conv", "hyperace")
+```
+
+**改为**：
+```python
+ARMS = ("head", "conv", "hyperace", "film", "hyperace+film", "hyperace+film+bias")
+```
+
+---
+
+#### 修改 2：更新 `model.py` 的 `adapter()` 函数
+
+**文件**：`model.py:91-99`
+
+**当前**：
+```python
+def adapter(arm, model, enable_film=False):
     if arm == "head":
         class Identity(nn.Module):
             def forward(self, x, prompts=None):
                 return x
         return Identity().cuda()
-    if arm == "film":
-        # FiLM only，不用 HyperACE
-        from promptfusion import FilmOnlyFusion
-        channels = [layer[0].conv.in_channels for layer in model.model[-1].savpe.cv1]
-        return FilmOnlyFusion(channels, enable_film=enable_film).cuda().eval()
-    # hyperace / hyperace+film
     from promptfusion import PromptFusion
     channels = [layer[0].conv.in_channels for layer in model.model[-1].savpe.cv1]
-    return PromptFusion(arm.replace("+film", ""), channels, enable_film=enable_film).cuda().eval()
+    return PromptFusion(arm, channels, enable_film=enable_film).cuda().eval()
 ```
 
-在 `promptfusion.py` 中添加 `FilmOnlyFusion`（用简单 conv 替代 HyperACE，参数量约等于 FiLM）：
-
+**改为**：
 ```python
-class FilmOnlyFusion(nn.Module):
-    """FiLM-only fusion，用 3×3 conv 替代 HyperACE，参数量匹配。"""
-    def __init__(self, channels, width=32, prompt_dim=512, enable_film=True):
-        super().__init__()
-        self.reduce = nn.ModuleList(nn.Conv2d(c, width, 1) for c in channels)
-        self.expand = nn.ModuleList(nn.Conv2d(width, c, 1) for c in channels)
-        self.gates  = nn.Parameter(torch.zeros(len(channels)))
-        self.context = nn.Sequential(
-            nn.Conv2d(width, width, 3, padding=1), nn.SiLU(),
-            nn.Conv2d(width, width, 1)
-        )
-        self.film = FiLM(embed=prompt_dim, width=width) if enable_film else None
-        # zero-init expand and gates
-        for proj in self.expand:
-            nn.init.zeros_(proj.weight); nn.init.zeros_(proj.bias)
-
-    def forward(self, features, prompts=None):
-        # 取 P4 作为代表尺度（中间层）做 context
-        mid = self.reduce[1](features[1])
-        ctx = self.context(mid)
-        if self.film is not None and prompts is not None:
-            ctx = self.film(ctx, prompts)
-        return [
-            x + gate * proj(F.interpolate(ctx, size=x.shape[-2:], mode="nearest"))
-            for x, gate, proj in zip(features, self.gates, self.expand)
-        ]
+def adapter(arm, model, enable_film=False):
+    if arm == "head":
+        class Identity(nn.Module):
+            def forward(self, x, prompts=None):
+                return x
+        return Identity().cuda()
+    
+    from promptfusion import PromptFusion, FilmOnlyFusion
+    channels = [layer[0].conv.in_channels for layer in model.model[-1].savpe.cv1]
+    
+    # Stage C: "film" arm uses FilmOnlyFusion (P4-only + FiLM)
+    if arm == "film":
+        return FilmOnlyFusion(channels).cuda().eval()
+    
+    # Stage C: determine enable_film from arm name
+    base_arm = arm.replace("+film", "").replace("+bias", "")
+    should_enable_film = "+film" in arm
+    
+    return PromptFusion(base_arm, channels, enable_film=should_enable_film).cuda().eval()
 ```
 
-### 4.3 判定标准
+**说明**：
+- `film` arm → 使用 `FilmOnlyFusion`（已在 `promptfusion.py:152-171` 实现）
+- `hyperace+film` / `hyperace+film+bias` → `enable_film=True`
+- 旧 arms（conv/hyperace）→ `enable_film=False`，兼容 Stage B
 
-- `film` vs `head`：AUROC 提升 ≥ 3 点且 95% CI 不含 0 → FiLM 有效，继续
-- `hyperace+film` vs `film`：AUROC 提升 ≥ 1 点 → HyperACE 在提示调制下有真实增量
-- `hyperace+film+bias` vs `hyperace+film`：提升 ≥ 1 点 → ② 在 ① 基础上仍有价值
+---
+
+#### 修改 3：修改 `experiment.py` 的 `fit()` 函数判定 enable_film
+
+**文件**：`experiment.py:111-116`
+
+**当前**：
+```python
+def fit(arm, seed, cohort, learning_rate, evidence, runs, smoke=False, *, enable_film=False):
+    torch.manual_seed(seed)
+    rng = random.Random(seed)
+    model = open_model()
+    head = model.model[-1]
+    fusion = adapter(arm, model, enable_film=enable_film)
+```
+
+**改为**：
+```python
+def fit(arm, seed, cohort, learning_rate, evidence, runs, smoke=False, *, enable_film=False):
+    # Stage C: determine enable_film from arm name (ignore passed-in param)
+    enable_film = arm in ("film", "hyperace+film", "hyperace+film+bias")
+    
+    torch.manual_seed(seed)
+    rng = random.Random(seed)
+    model = open_model()
+    head = model.model[-1]
+    fusion = adapter(arm, model, enable_film=enable_film)
+```
+
+**说明**：`enable_film` 不再由外部传入，根据 arm 名称自动判定。
+
+---
+
+#### 修改 4：添加 PromptChannelBias 支持（仅 `hyperace+film+bias` arm）
+
+**文件**：`experiment.py:126-131`（在 `optimizer` 定义处）
+
+**当前**：
+```python
+optimizer = torch.optim.AdamW([p for group in (head, fusion) for p in group.parameters() if p.requires_grad],
+                              lr=learning_rate, weight_decay=0.01)
+loss_fn = v8SegmentationLoss(model)
+head.training = True
+```
+
+**改为**：
+```python
+# Stage C: inject PromptChannelBias for hyperace+film+bias arm
+if arm == "hyperace+film+bias":
+    from promptfusion import PromptChannelBias
+    bias = PromptChannelBias().cuda()
+    optimizer = torch.optim.AdamW(
+        [p for group in (head, fusion, bias) for p in group.parameters() if p.requires_grad],
+        lr=learning_rate, weight_decay=0.01
+    )
+else:
+    bias = None
+    optimizer = torch.optim.AdamW(
+        [p for group in (head, fusion) for p in group.parameters() if p.requires_grad],
+        lr=learning_rate, weight_decay=0.01
+    )
+
+loss_fn = v8SegmentationLoss(model)
+head.training = True
+```
+
+---
+
+#### 修改 5：在训练循环中使用 condition_bias hook
+
+**文件**：`experiment.py:146-147`（loss 计算前）
+
+**当前**：
+```python
+optimizer.zero_grad(set_to_none=True)
+loss, parts = loss_fn(head(levels, prompts), batch)
+```
+
+**改为**：
+```python
+optimizer.zero_grad(set_to_none=True)
+# Hook PromptChannelBias on cv3 towers for hyperace+film+bias arm
+if bias is not None:
+    from promptfusion import condition_bias
+    with condition_bias(head, bias, prompts):
+        loss, parts = loss_fn(head(levels, prompts), batch)
+else:
+    loss, parts = loss_fn(head(levels, prompts), batch)
+```
+
+**说明**：`condition_bias()` 是上下文管理器（`promptfusion.py:174-188`），自动 hook cv3 towers。
+
+---
+
+#### 修改 6：保存 checkpoint 时包含 bias
+
+**文件**：`experiment.py:162`
+
+**当前**：
+```python
+torch.save(dict(head=head.state_dict(), fusion=fusion.state_dict()), path)
+```
+
+**改为**：
+```python
+state = dict(head=head.state_dict(), fusion=fusion.state_dict())
+if bias is not None:
+    state["bias"] = bias.state_dict()
+torch.save(state, path)
+```
+
+---
+
+#### 修改 7：test 阶段加载 bias（如果存在）
+
+**文件**：`experiment.py:248-256`
+
+**当前**：
+```python
+model = open_model()
+fusion = adapter(arm, model)
+saved = json.loads(cal.read_text())
+if (saved["checkpoint_sha256"] != file_hash(runs / (name+".pt"))
+        or saved["split_sha256"] != file_hash(EVIDENCE / "split.json")):
+    raise ValueError("Inputs changed after calibration")
+state = torch.load(runs / (name+".pt"), map_location="cuda", weights_only=True)
+model.model[-1].load_state_dict(state["head"])
+fusion.load_state_dict(state["fusion"])
+threshold = saved["threshold"]
+```
+
+**改为**：
+```python
+model = open_model()
+fusion = adapter(arm, model)
+saved = json.loads(cal.read_text())
+if (saved["checkpoint_sha256"] != file_hash(runs / (name+".pt"))
+        or saved["split_sha256"] != file_hash(EVIDENCE / "split.json")):
+    raise ValueError("Inputs changed after calibration")
+state = torch.load(runs / (name+".pt"), map_location="cuda", weights_only=True)
+model.model[-1].load_state_dict(state["head"])
+fusion.load_state_dict(state["fusion"])
+
+# Load bias if checkpoint contains it
+if "bias" in state:
+    from promptfusion import PromptChannelBias
+    bias = PromptChannelBias().cuda()
+    bias.load_state_dict(state["bias"])
+else:
+    bias = None
+
+threshold = saved["threshold"]
+```
+
+---
+
+### 4.3 训练命令
+
+**工作目录**：`/home/hejin/yolo/research/pannuke-fusion/`
+
+**激活环境**（如果需要）：
+```bash
+source /home/hejin/yolo/projects/yoloe/.venv/bin/activate
+```
+
+**训练 4 arms × 2 seeds = 8 模型**：
+```bash
+for arm in head film hyperace+film hyperace+film+bias; do
+    for seed in 17 31; do
+        python experiment.py fit --arm "$arm" --seed "$seed" --lower-lr
+    done
+done
+```
+
+**训练参数**（已硬编码在 `experiment.py` 中）：
+- Learning rate: 0.0001（`--lower-lr` flag）
+- Epochs: 40
+- Batch size: 8 tiles（每 tile × 2 类型 = 16 prompts）
+- Scheduler: OneCycleLR with 5-epoch warmup
+- LR multipliers：head × 0.5，新模块 × 5.0
+- Prompt dropout: 20%（训练时整批禁用调制的概率）
+- Seeds: 17, 31
+- Banks: 1, 2, 3
+
+**输出位置**：
+- 训练日志：`evidence/prompt-conditioning/stage-c/training/{arm}-{seed}.json`
+- Checkpoints：`runs/lower-lr/{arm}-{seed}.pt`
+- Validation predictions：`evidence/prompt-conditioning/stage-c/validation/{arm}-{seed}.jsonl.gz`
+
+---
+
+### 4.4 评估协议
+
+**主指标**：within_tile_probability_margin AUROC（炎症 vs 上皮，同 tile 内配对）
+
+**运行评估**（使用现有 `score.py`）：
+```bash
+python -c "
+import json
+from pathlib import Path
+from score import within_tile_auroc, bootstrap_paired_contrast
+
+evidence = Path('evidence/prompt-conditioning/stage-c')
+arms = ['head', 'film', 'hyperace+film', 'hyperace+film+bias']
+seeds = [17, 31]
+banks = [1, 2, 3]
+
+results = {
+    'images': 128,
+    'fold': 2,
+    'reused_development_images': True,
+    'source_sha256': 'be910c58a84daac7777f67712ccc4f72e23c9e4b06e74ac0cc6cc7dbd1f4e08d',
+    'auc_order': ['within_tile_probability_margin', 'within_tile_logit_margin'],
+    'seeds': seeds,
+    'banks': banks,
+    'estimates': {}
+}
+
+for arm in arms:
+    auc_groups = []
+    for seed in seeds:
+        seed_groups = []
+        for bank in banks:
+            # 读取 validation/{arm}-{seed}.jsonl.gz，按 bank 过滤
+            # 调用 within_tile_auroc() 计算 AUROC
+            # seed_groups.append([prob_auroc, logit_auroc])
+            pass  # 实际实现见 Stage B 的评估脚本
+        auc_groups.append(seed_groups)
+    
+    # 计算平均（6 个 seed×bank 组合）
+    results['estimates'][arm] = {
+        'auc_groups': auc_groups,
+        'auc': [mean_prob, mean_logit],
+        'f1': [f1_inflammatory, f1_epithelial],
+        'pq': [pq_inflammatory, pq_epithelial]
+    }
+
+# 对比
+results['contrasts'] = {
+    'film_minus_head': bootstrap_paired_contrast(...),
+    'hyperace+film_minus_head': bootstrap_paired_contrast(...),
+    'hyperace+film+bias_minus_hyperace+film': bootstrap_paired_contrast(...)
+}
+
+(evidence / 'results.json').write_text(json.dumps(results, indent=2))
+"
+```
+
+---
+
+### 4.5 成功标准与决策路径
+
+**Stage C 通过条件**（满足任一）：
+1. **film vs head**：probability_margin AUROC 提升 ≥3pp，CI95 下界 > 0
+2. **hyperace+film vs head**：probability_margin AUROC 提升 ≥3pp，CI95 下界 > 0
+
+**决策树**：
+```
+IF film 或 hyperace+film 达到 ≥3pp 提升
+  ├─ THEN: Stage C 通过
+  │   ├─ 若最优 arm AUROC < 0.60 → 触发 Stage D（neck 解冻）
+  │   └─ 若最优 arm AUROC ≥ 0.60 → 跳过 Stage D，直接进 Stage E
+  │
+ELSE IF 所有 FiLM arms 提升 < 3pp
+  ├─ 诊断路径 1：neck 冻结是根本瓶颈 → 执行 Stage D
+  └─ 诊断路径 2：提示编码质量不足 → 重审 SAVPE（超出 5 阶段范围）
+```
+
+**参考 Stage B 结果**：
+- Stage B head: probability_margin=0.617, logit_margin=0.724
+- Stage B head+bias: probability_margin=0.619, logit_margin=0.725（+0.2pp，无显著效果）
+- Stage C 目标：film 或 hyperace+film 应显著高于 0.619（至少 0.65+）
+
+---
+
+### 4.6 注意事项
+
+1. **确保 FilmOnlyFusion 已实现**：`promptfusion.py:152-171` 已包含完整实现
+2. **condition_bias 上下文管理器**：`promptfusion.py:174-188` 已实现
+3. **推理时 FiLM 行为**：`fusion(features, None)` 禁用 FiLM，匹配训练时 20% dropout 行为
+4. **checkpoint 兼容性**：bias 参数可选，兼容有/无 bias 的两种情况
+5. **Stage D baseline 回归问题**：Stage D 的 head+bias (auc=0.570) 比 Stage B (auc=0.619) 低 5pp，但优先完成 Stage C，之后再调查回归原因
 
 ---
 

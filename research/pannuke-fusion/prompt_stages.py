@@ -44,6 +44,12 @@ def verify_route(stage):
             raise ValueError("Stage A smoke evidence did not pass")
         return
     b = json.loads((OUT / "stage-b/results.json").read_text())
+    if stage == "c":
+        # The revised handoff §4 explicitly schedules C after the recorded B/D runs.
+        d = json.loads((OUT / "stage-d/results.json").read_text())
+        if d["next_stage"] != "stop":
+            raise ValueError("Close the existing Stage D record before starting Stage C")
+        return
     route = b["next_stage"]
     if stage == "d" and route == "c":
         route = json.loads((OUT / "stage-c/results.json").read_text())["next_stage"]
@@ -66,9 +72,9 @@ def build(arm, seed):
     return model, head, fusion, bias
 
 
-def forward(head, fusion, bias, features, prompts, active=True):
+def forward(head, fusion, bias, features, prompts, active=True, *, condition_film=True):
     active_prompts = prompts if active else None
-    levels = fusion(features, active_prompts)
+    levels = fusion(features, active_prompts if condition_film else None)
     with condition_bias(head, bias, active_prompts):
         return head(levels.copy(), prompts)
 
