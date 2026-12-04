@@ -4,7 +4,7 @@
   "title": "Reference-guided nuclei segmentation on PanNuke",
   "kind": "study",
   "status": "completed",
-  "summary": "YOLOE + HyperACE PanNuke study with reference controls and command-line experiments. After joint calibration failed, a type-only diagnostic fixed baseline proposals, NMS and mask matches. A single cross-bank decision offset reduced conditional balanced accuracy from 53.06% to 50.46% on 128 reused images; all earlier evidence is retained.",
+  "summary": "Completed YOLO4Bio study of reference-guided inflammatory and epithelial nuclei segmentation on PanNuke. The documented YOLOE + HyperACE baseline, paired reference tests, negative conditioning results and threshold diagnostics remain available for replay.",
   "entrypoints": {
     "prepare": "prepare.py",
     "experiment": "experiment.py",
